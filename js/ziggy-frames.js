@@ -84,8 +84,11 @@ export const FRAME_HEAD = {
   // gait test asks, though the walk's 76 is only 4 from HEAD.happy.
   'happy-walk1': 76, 'happy-walk2': 78, 'happy-walk3': 76, 'happy-walk4': 76,
   'happy-run1': 79, 'happy-run2': 79, 'happy-run3': 78,
-  // Head down at the ball: the top row there is his back or tail, so these are read off the head itself.
-  'happy-pin': 64, 'happy-carry': 75, 'happy-nudge1': 79, 'happy-nudge2': 81,
+  // The ball poses, re-read on the rebuilt frames (rebuild batch 4, 2026-11-29). Their top row is his tail or back, so
+  // these are read off the head itself: over the face's columns, the topmost row there, its middle rounded up. The bow
+  // (78) and the pounce (80, the top of his raised ear) are new entries; the pin (71) and the carry (74) are within 4 of
+  // HEAD.happy but stay listed, as their grids' top row is not his head.
+  'happy-bow': 78, 'happy-pounce': 80, 'happy-pin': 71, 'happy-carry': 74, 'happy-nudge1': 79, 'happy-nudge2': 78,
   // v55: lying to chew, and the tug (the crouch read in front of his raised tail; the pull-back and the shake by eye,
   // as the top row there is an ear).
   'happy-chew1': 82, 'happy-chew2': 82, 'happy-hold': 83, 'happy-tug1': 78, 'happy-tug2': 36, 'happy-tug3': 63,
@@ -107,16 +110,20 @@ export const SLEEP_TOP = {
 export const ZEES = [['zee-s', 5, 8, 12], ['zee-m', 7, 14, 22], ['zee-l', 9, 21, 34]];
 
 // The ball (props sheet): its centre sits at this point of its 16 × 16 cell, and its bottom on the cell's last row.
-export const BALL_CENTRE = [8, 9];
+// Rebuild batch 4 (the owner, 2026-11-29): the ball is 9 across (it was 13), the size Leonardo drew it at the teen's
+// scale, so its rolling frames span columns 4-12 and rows 7-15.
+export const BALL_CENTRE = [8, 11];
 
 // Where the ball's centre is when it is in his mouth, in cell px: the carry pose's own ball, and for the walk and the
 // gallop the same place under each frame's nose (rebuild batch 3: each frame's snout tip plus one offset per cycle,
-// the gallop's carried from v64's, the walk's read by eye with the ball drawn under the teen's smaller jaw). Only these
-// frames may show him holding it.
+// the gallop's carried from v64's, the walk's read by eye with the ball drawn under the teen's smaller jaw). Rebuild
+// batch 4: the carry is the rebuilt frame's, Leonardo's ball with its top held under his upper jaw (row 36); with the
+// 9-across ball every point is re-read so the ball hangs from the same top row as before (the walk and the gallop: 2
+// px higher than the 13-across ball's centre). Only these frames may show him holding it.
 export const FRAME_MOUTH = {
-  'happy-carry': [82, 45],
-  'happy-walk1': [84, 46], 'happy-walk2': [84, 47], 'happy-walk3': [84, 47], 'happy-walk4': [84, 46],
-  'happy-run1': [83, 51], 'happy-run2': [83, 63], 'happy-run3': [83, 61],
+  'happy-carry': [84, 41],
+  'happy-walk1': [84, 44], 'happy-walk2': [84, 45], 'happy-walk3': [84, 45], 'happy-walk4': [84, 44],
+  'happy-run1': [83, 49], 'happy-run2': [83, 61], 'happy-run3': [83, 59],
   'happy-hold': [90, 55],   // v55: lying with the toy across his mouth
 };
 
@@ -133,10 +140,12 @@ export const anchorOf = (frame) => PROP_ANCHOR[frame] ?? (frame.startsWith('shor
 export const FRAME_TOY = { 'happy-chew1': 92, 'happy-chew2': 92 };
 
 // Where the rope's knot is when it is in his mouth (or, nudge1, at his nose on the ground): its centre in cell px.
-// Only these frames may show him holding the rope (v55).
+// Only these frames may show him holding the rope (v55). The knot is unchanged by the smaller ball, so the walk's stay
+// where the 13-across ball's centre was; rebuild batch 4 re-read the carry's the same way (the 13-across ball's centre
+// with its top under his jaw) and nudge1's one past his nose's front, as v64's.
 export const FRAME_KNOT = {
-  'happy-tug1': [95, 66], 'happy-tug2': [44, 42], 'happy-tug3': [80, 43], 'happy-carry': [82, 45], 'happy-nudge1': [99, 82],
-  'happy-walk1': [84, 46], 'happy-walk2': [84, 47], 'happy-walk3': [84, 47], 'happy-walk4': [84, 46],   // the walk's FRAME_MOUTH
+  'happy-tug1': [95, 66], 'happy-tug2': [44, 42], 'happy-tug3': [80, 43], 'happy-carry': [84, 43], 'happy-nudge1': [93, 82],
+  'happy-walk1': [84, 46], 'happy-walk2': [84, 47], 'happy-walk3': [84, 47], 'happy-walk4': [84, 46],   // the walk's 13-across ball point
 };
 
 // The short rope's knots are this far apart, centre to centre.
@@ -150,8 +159,10 @@ export function shortFrom(deg) {
 }
 
 // Where the ball lies on the ground in front of him, as the x of its centre in cell px: before his paws in the
-// bow, under them in the pin, at his nose in the nudge.
-export const FRAME_BALL = { 'happy-bow': 104, 'happy-pin': 78, 'happy-nudge1': 98, 'happy-nudge2': 99 };
+// bow, under them in the pin, at his nose in the nudge. Rebuild batch 4: read off Leonardo's ball on each rebuilt frame,
+// for the 9-across ball: its back edge where Leonardo's touched him (the bow: before his paws; the nudge: at his nose),
+// the pin's centred between his paws; nudge2 one on from nudge1, as before.
+export const FRAME_BALL = { 'happy-bow': 110, 'happy-pin': 81, 'happy-nudge1': 94, 'happy-nudge2': 95 };
 
 // Frames drawn this many px above the ground (the grids all stand on the bottom row): in the gallop he leaves the
 // ground as he gathers, tucks and (since rebuild batch 3) stretches, and his walk bobs on the passing steps. The owner's pick C, 2026-11-28. Rebuild batch 3

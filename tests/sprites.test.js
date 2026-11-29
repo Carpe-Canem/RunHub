@@ -212,13 +212,14 @@ test('the ball rests on the bottom row of its cell, round about its centre, in t
   for (const name of SHEETS.props.frames.filter((n) => n.startsWith('ball'))) {
     const rows = readFrame('props', name);
     assert.match(rows.at(-1), /[^.]/, `${name} sits on the bottom row`);
-    assert.ok(count(rows, 'f') > 20, `${name} is mostly ball`);
+    // the 9-across ball (rebuild batch 4, the owner, 2026-11-29): its squash holds 15 fill cells, its round frames 23-27
+    assert.ok(count(rows, 'f') > 12, `${name} is mostly ball`);
     if (!/roll/.test(name)) continue;
-    // a rolling ball is 13 across, its middle column and row at the centre
+    // a rolling ball is 9 across (13 until rebuild batch 4), its middle column and row at the centre
     const cols = rows.map((r) => [r.search(/[^.]/), r.length - 1 - [...r].reverse().join('').search(/[^.]/)]).filter(([a]) => a >= 0);
     const x0 = Math.min(...cols.map(([a]) => a)), x1 = Math.max(...cols.map(([, b]) => b));
     const y0 = rows.findIndex((r) => /[^.]/.test(r));
-    assert.deepEqual([x1 - x0 + 1, (x0 + x1) / 2, (y0 + rows.length - 1) / 2], [13, cx, cy], name);
+    assert.deepEqual([x1 - x0 + 1, (x0 + x1) / 2, (y0 + rows.length - 1) / 2], [9, cx, cy], name);
   }
 });
 
@@ -287,6 +288,7 @@ const REBUILT = [
   'asleep', 'asleep-breathe', 'asleep-ear', 'asleep-paw',
   'happy-sniff1', 'happy-sniff2', 'happy-look1', 'happy-look2', 'happy-scratch1', 'happy-scratch2',
   'happy-walk1', 'happy-walk2', 'happy-walk3', 'happy-walk4', 'happy-run1', 'happy-run2', 'happy-run3',
+  'happy-bow', 'happy-pounce', 'happy-pin', 'happy-carry', 'happy-nudge1', 'happy-nudge2',
 ];
 const OPEN_EYES = {
   happy: 2, 'happy-talk': 2, 'happy-ear': 2, 'happy-wag': 2, 'happy-blink': 0, 'happy-yawn': 0, 'happy-shake1': 0, 'happy-shake2': 0, 'happy-tilt': 2,
@@ -297,6 +299,7 @@ const OPEN_EYES = {
   asleep: 0, 'asleep-breathe': 0, 'asleep-ear': 0, 'asleep-paw': 0,
   'happy-sniff1': 2, 'happy-sniff2': 2, 'happy-look1': 2, 'happy-look2': 2, 'happy-scratch1': 2, 'happy-scratch2': 2,
   'happy-walk1': 2, 'happy-walk2': 2, 'happy-walk3': 2, 'happy-walk4': 2, 'happy-run1': 2, 'happy-run2': 2, 'happy-run3': 2,
+  'happy-bow': 2, 'happy-pounce': 2, 'happy-pin': 2, 'happy-carry': 2, 'happy-nudge1': 2, 'happy-nudge2': 2,
 };
 const near = (rows, x, y, d, letters) => { for (let j = -d; j <= d; j++) for (let i = -d; i <= d; i++) if (letters.includes(rows[y + j]?.[x + i])) return true; return false; };
 function eyesOf(rows) {
