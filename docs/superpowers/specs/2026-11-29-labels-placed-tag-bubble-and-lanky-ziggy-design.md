@@ -90,6 +90,20 @@ Round 1 shows six directions, each on four shapes (sit, walk, lie, curled), each
 5. Stands by default: sitting hides his legs, so standing becomes his resting pose. Combines with any other.
 6. Jointed Ziggy: head, body, legs and tail as pieces put together by code, proportions tuned live.
 
+Picked 2026-11-29: round 1's direction 4, the gangly teenager (a fresh Leonardo base: long neck, small head, slim chest, long thin legs, big paws, long whip tail). The round 1 trace sat in a 112 × 100 cell at 4.4 source px per cell. The cell size, his face (the v52 muzzle) and whether Leonardo can keep his build the same across sheets are for the variants round.
+
+Colour patterns get their own review with the owner (asked 2026-11-29), and the owner signs them off before any rebuild batch starts. Their notes on round 1's teen:
+- "too much white in the muzzle": the v52 rule stands (white only in front of the slanted edge from the foot of the stripe to the mouth corner, with a black cheek and lip line);
+- "The whites of the paws come up a bit too high on the legs": the socks stay short, with a black leg, a thin tan band, then white low on the paw.
+
+Each round shows the forehead stripe, brow dots, muzzle, bib, sock height, tan bands and tail tip beside today's v64 frames.
+
+The owner shared two more photos on 2026-11-29 for this review. They are kept local only and never committed. Points to confirm with the owner:
+- The muzzle's front reads grey-white and speckled rather than pure white.
+- The front socks are shorter than the hind ones: white on the paw only, with a tan band at the wrist. The hind socks reach up toward the hock.
+- The paws are speckled.
+- The tail is long and thin, carried in a hook.
+
 Then a variants round on the pick, then the rebuild in the batches the frames were first made in (stills, fidgets, walk and run, ball, chew and tug, rest, the side dog's sit and nap), then anchors, sprite tests and the fit check. Phase 3 gets its own design doc once the direction is picked.
 
 ## Phase 4: Ziggy's exclamations
