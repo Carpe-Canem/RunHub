@@ -62,6 +62,14 @@ export function agePlace(description) {
   return x ? +x[1] : null;
 }
 
+export const ordinal = (n) => {
+  const t = n % 100, o = n % 10;
+  return `${n}${t >= 11 && t <= 13 ? 'th' : o === 1 ? 'st' : o === 2 ? 'nd' : o === 3 ? 'rd' : 'th'}`;
+};
+
+// The tag for a top-three age-group place, '2nd AG'; '' for any other place, or none.
+export const podiumTag = (ag) => (ag === 1 || ag === 2 || ag === 3 ? `${ordinal(ag)} AG` : '');
+
 export const isVirtual = (sportType, description) =>
   sportType === 'VirtualRun' || /\bvirtual\b/i.test(description || '');
 

@@ -1,6 +1,6 @@
 // Pure race model: turns cached Strava summaries and details into rows, records and series.
 import { UNIT_M, RUN_TYPES } from './core.js';
-import { STANDARDS, classColour, classify, seriesKey, agePlace, isVirtual } from './race-rules.js';
+import { STANDARDS, classColour, classify, seriesKey, agePlace, isVirtual, podiumTag } from './race-rules.js';
 import { pointKey } from './places.js';
 
 // Strava's encoded polyline to [[lat, lng], ...].
@@ -102,7 +102,7 @@ export function hubStats(model) {
     .map((cls) => model.byId[recs[cls]]).filter(Boolean);
   return {
     count: rows.length,
-    podiums: rows.filter((r) => r.ag >= 1 && r.ag <= 3).length,
+    podiums: rows.filter((r) => podiumTag(r.ag)).length,
     metres: rows.reduce((t, r) => t + (r.official > 0 ? r.official : 0), 0),
     latest: rows.slice(0, 10),
     records,

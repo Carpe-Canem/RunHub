@@ -85,3 +85,11 @@ test('runUpAt: eased, so it is past half-way at half time', async () => {
   assert.ok(runUpAt(1000, 0.5) > 800);
   assert.equal(runUpAt(0, 0.5), 0);
 });
+
+test('podiumTag: top three in the age group, as "2nd AG"; anything else is no tag', async () => {
+  const { podiumTag, ordinal } = await import('../js/race-rules.js');
+  assert.deepEqual([1, 2, 3].map(podiumTag), ['1st AG', '2nd AG', '3rd AG']);
+  for (const ag of [null, undefined, 0, 4, 11, -1, 2.5, '2']) assert.equal(podiumTag(ag), '', String(ag));
+  assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 22, 101, 111].map(ordinal),
+    ['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '22nd', '101st', '111th']);
+});

@@ -357,6 +357,7 @@ button.zs-say { cursor: pointer; }
 .rr-name { display: block; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rr-meta, .rc-meta { display: block; font-size: 12px; color: var(--mut); }
 .rr-pr { color: var(--go); font-weight: 700; }
+.rr-ag { color: var(--led); font-weight: 700; }
 .rr-time { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .rr-time .led { font-size: 20px; }
 .rr-pace { font-size: 12px; color: var(--mut); white-space: nowrap; }

@@ -3,7 +3,8 @@
 import { S, bus, units, RateLimited } from './core.js';
 import { $, h, led, motionOK } from './dom.js';
 import { contextLine, fmtTime, fmtPace, fmtDist, clockLike } from './races-model.js';
-import { runUpAt, easeOut } from './race-rules.js';
+import { runUpAt, easeOut, ordinal } from './race-rules.js';
+import { agTag } from './races-view.js';
 import { ziggy } from './ziggy.js';
 import { fetchProfile, saveRaceDet } from './races-sync.js';
 import { fmtTemp, weatherLines } from './weather.js';
@@ -101,11 +102,6 @@ function step() {
   $('finishDog').replaceChildren(dogFor(ph));
 }
 
-const ordinal = (n) => {
-  const t = n % 100, o = n % 10;
-  return `${n}${t >= 11 && t <= 13 ? 'th' : o === 1 ? 'st' : o === 2 ? 'nd' : o === 3 ? 'rd' : 'th'}`;
-};
-
 // Date and start time come straight from start_date_local, read as UTC so no time zone shifts them.
 export function when(r) {
   const day = new Date(`${r.date}T00:00:00Z`);
@@ -191,7 +187,7 @@ function others(r, model, unit) {
         h('strong', { class: 'or-year' }, o.year),
         h('span', { class: 'rr-main' },
           h('span', { class: 'rr-name' }, o.n || 'Race'),
-          h('span', { class: 'rr-meta' }, fmtPace(o.pace, unit), o.wx ? ` · ${fmtTemp(o.wx.t, unit)}` : null, o.record ? h('span', { class: 'rr-pr' }, ' · Record') : null)),
+          h('span', { class: 'rr-meta' }, fmtPace(o.pace, unit), o.wx ? ` · ${fmtTemp(o.wx.t, unit)}` : null, o.record ? h('span', { class: 'rr-pr' }, ' · Record') : null, agTag(o))),
         h('span', { class: 'rr-time' }, led(fmtTime(o.t))))))));
 }
 
