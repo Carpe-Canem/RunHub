@@ -283,22 +283,11 @@ test("each bark sticker fills exactly the size BARK_SIZE says, from the cell's t
 });
 
 // The new model's eyes (rebuild, 2026-11-29): dark brown, one grey glint per open eye, no white in an eye, and
-// eye amber nowhere but the eyes. REBUILT grows batch by batch until it is every frame. An eye is a cluster of
-// eye-amber cells (two cells join within 2 of each other); its glints are the grey cells touching it, diagonals too.
-const REBUILT = [
-  'happy', 'happy-talk', 'happy-ear', 'happy-wag', 'happy-blink', 'happy-yawn', 'happy-shake1', 'happy-shake2', 'happy-tilt',
-  'thrilled', 'thrilled-talk', 'thrilled-wag', 'thrilled-blink', 'thrilled-ear',
-  'eager', 'eager-talk', 'eager-trot', 'eager-blink', 'eager-ear', 'eager-tail',
-  'curious', 'curious-talk', 'curious-tilt', 'curious-blink', 'curious-ear',
-  'worried', 'worried-talk', 'worried-low', 'worried-glance',
-  'asleep', 'asleep-breathe', 'asleep-ear', 'asleep-paw',
-  'happy-sniff1', 'happy-sniff2', 'happy-look1', 'happy-look2', 'happy-scratch1', 'happy-scratch2',
-  'happy-walk1', 'happy-walk2', 'happy-walk3', 'happy-walk4', 'happy-run1', 'happy-run2', 'happy-run3',
-  'happy-bow', 'happy-pounce', 'happy-pin', 'happy-carry', 'happy-nudge1', 'happy-nudge2',
-  'happy-chew1', 'happy-chew2', 'happy-hold', 'happy-tug1', 'happy-tug2', 'happy-tug3',
-  'happy-lie', 'happy-lie-blink', 'happy-nap1', 'happy-nap2', 'happy-dream1', 'happy-dream2', 'happy-roll1', 'happy-roll2', 'happy-roll3',
-  'worried-pace1', 'worried-pace2', 'worried-pace3', 'worried-pace4',
-];
+// eye amber nowhere but the eyes. Since batch 7 (the side dog) every frame is the new model, so the test reads every
+// frame of the hub and side sheets. An eye is a cluster of eye-amber cells (two cells join within 2 of each other);
+// its glints are the grey cells touching it, diagonals too. OPEN_EYES keys hub frames by name, side frames as 'side/<name>'.
+const REBUILT = [...HUB.map((n) => ['hub', n]), ...SIDE.map((n) => ['side', n])];
+const eyeKey = (sheet, name) => (sheet === 'hub' ? name : `${sheet}/${name}`);
 const OPEN_EYES = {
   happy: 2, 'happy-talk': 2, 'happy-ear': 2, 'happy-wag': 2, 'happy-blink': 0, 'happy-yawn': 0, 'happy-shake1': 0, 'happy-shake2': 0, 'happy-tilt': 2,
   thrilled: 2, 'thrilled-talk': 2, 'thrilled-wag': 2, 'thrilled-blink': 0, 'thrilled-ear': 2,
@@ -315,6 +304,8 @@ const OPEN_EYES = {
   'happy-lie': 2, 'happy-lie-blink': 0, 'happy-nap1': 0, 'happy-nap2': 0, 'happy-dream1': 0, 'happy-dream2': 0,
   'happy-roll1': 0, 'happy-roll2': 0, 'happy-roll3': 0,
   'worried-pace1': 2, 'worried-pace2': 2, 'worried-pace3': 2, 'worried-pace4': 2,
+  // batch 7: the side dog, sitting by an empty list with both eyes open, napping with them shut
+  'side/sit': 2, 'side/nap': 0,
 };
 const near = (rows, x, y, d, letters) => { for (let j = -d; j <= d; j++) for (let i = -d; i <= d; i++) if (letters.includes(rows[y + j]?.[x + i])) return true; return false; };
 function eyesOf(rows) {
@@ -328,8 +319,8 @@ function eyesOf(rows) {
   });
 }
 test('rebuilt frames: one grey glint per open eye, no white in an eye, amber only by a pupil', () => {
-  for (const name of REBUILT) {
-    const rows = readFrame('hub', name), eyes = eyesOf(rows);
+  for (const [sheet, frame] of REBUILT) {
+    const name = eyeKey(sheet, frame), rows = readFrame(sheet, frame), eyes = eyesOf(rows);
     assert.equal(eyes.length, OPEN_EYES[name], `${name}: ${eyes.length} eyes`);
     eyes.forEach((e, i) => assert.equal(e.glints, 1, `${name}: eye ${i + 1} has ${e.glints} glints`));
     let whiteInEye = 0, stray = 0;
