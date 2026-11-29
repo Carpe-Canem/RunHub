@@ -40,7 +40,8 @@ const open = (r) => { const c = current(); return c.view === 'race' && c.id === 
 export const agTag = (r) => (podiumTag(r.ag) ? h('span', { class: 'rr-ag' }, ` · ${podiumTag(r.ag)}`) : null);
 const shortTag = (r) => (r.short ? h('span', { class: 'tag' }, 'Short') : null);
 
-const wxText = (r, unit) => (r.wx ? ` · ${[fmtTemp(r.wx.t, unit), skyText(r.wx.c)].filter(Boolean).join(' ')}` : null);
+// A placed race leaves the sky word out: with its tag, a long one wraps the line on a phone.
+export const wxText = (r, unit) => (r.wx ? ` · ${[fmtTemp(r.wx.t, unit), podiumTag(r.ag) ? '' : skyText(r.wx.c)].filter(Boolean).join(' ')}` : null);
 
 function row(r, unit) {
   return h('li', null, h('a', { class: 'race-row', href: `#race/${r.id}`, 'data-focus': `race-${r.id}`, 'aria-current': open(r) },

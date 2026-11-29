@@ -22,3 +22,13 @@ test('the countdown is labelled Next race, and only the changelog still says nex
   assert.doesNotMatch(read('index.html'), /next start/i);
   assert.doesNotMatch(read('README.md'), /next start/i);
 });
+
+// With the tag, a long sky word ("Partly cloudy") wraps the row's meta line at 440 px.
+test('a placed race\'s row gives the temperature without the sky word', async () => {
+  const { wxText } = await import('../js/races-view.js');
+  const wx = { t: 8, c: 2 };
+  assert.match(wxText({ wx, ag: null }, 'mi'), /^ · 46°F Partly cloudy$/);
+  assert.match(wxText({ wx, ag: 4 }, 'mi'), /^ · 46°F Partly cloudy$/);
+  assert.match(wxText({ wx, ag: 3 }, 'mi'), /^ · 46°F$/);
+  assert.equal(wxText({ wx: null, ag: 3 }, 'mi'), null);
+});
