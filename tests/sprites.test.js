@@ -102,10 +102,11 @@ test('the collar is in every side frame', () => {
 });
 
 test('every talking, blink and ear frame differs from its still only in a small box', () => {
-  // Measured from the frames as drawn: the widest mouth is happy's (12 × 9), the widest pair of eyes 17 × 7,
-  // the longest ear curious's (14 × 19, and happy's is 16 wide). Curious has his head cocked, so one eye sits
-  // well above the other and his blink spans 16 × 14.
-  const LIMIT = { talk: [12, 9], blink: [17, 7], ear: [16, 19], 'curious-blink': [16, 14] };
+  // Measured from the rebuilt frames as drawn (rebuild batch 1, 2026-11-29): the widest mouth is thrilled's (10 × 6),
+  // the widest pair of eyes 13 wide, and eager's blink 8 rows tall (the lid line sits on the eye's bottom row and lays
+  // a row of gloss under it, so the box runs a row past the eye); the longest ear curious's (14 × 15). Curious has his
+  // head cocked, so one eye sits above the other and his blink spans 13 × 9.
+  const LIMIT = { talk: [10, 6], blink: [13, 8], ear: [14, 15], 'curious-blink': [13, 9] };
   for (const name of HUB) {
     const [mood, move] = name.split('-');
     if (!LIMIT[move]) continue;
@@ -119,9 +120,10 @@ test('the approved happy frames keep their boxes', () => {
   const still = readFrame('hub', 'happy');
   const talk = diffBox(still, readFrame('hub', 'happy-talk'));
   const ear = diffBox(still, readFrame('hub', 'happy-ear'));
-  // The owner approved these on 2026-11-27: the mouth shut is 12 × 9, the ear swung out is 16 × 18.
-  assert.ok(talk.w > 0 && talk.w <= 12 && talk.h <= 9, `talk differs in a ${talk.w} × ${talk.h} box`);
-  assert.ok(ear.w > 0 && ear.w <= 16 && ear.h <= 18, `ear differs in a ${ear.w} × ${ear.h} box`);
+  // The owner approved these 2026-11-29 (rebuild batch 1): the mouth shut is 6 × 5 (the tongue in), the ear swung out
+  // is 11 × 13.
+  assert.ok(talk.w > 0 && talk.w <= 6 && talk.h <= 5, `talk differs in a ${talk.w} × ${talk.h} box`);
+  assert.ok(ear.w > 0 && ear.w <= 11 && ear.h <= 13, `ear differs in a ${ear.w} × ${ear.h} box`);
 });
 
 test('every frame but the still differs from its still', () => {
@@ -242,7 +244,8 @@ test('the toy is the rawhide bone and the rope red and cream (owner, 2026-11-28)
 
 test('facing left, his nose is ringed in white as it is facing right, not set in black fur (v57)', () => {
   // The nose's box in each left-facing still (the owner saw a black patch on the muzzle there, 2026-11-28).
-  const NOSE = { worried: [29, 34, 41, 45], 'worried-low': [29, 34, 43, 47], asleep: [31, 36, 77, 82] };
+  // Re-read on the rebuilt frames (rebuild batch 1, 2026-11-29).
+  const NOSE = { worried: [26, 29, 59, 61], 'worried-low': [26, 29, 61, 63], asleep: [48, 52, 75, 78] };
   for (const [name, [x0, x1, y0, y1]] of Object.entries(NOSE)) {
     const rows = readFrame('hub', name);
     let white = 0, black = 0;
@@ -268,4 +271,52 @@ test("each bark sticker fills exactly the size BARK_SIZE says, from the cell's t
     // only the white letters and the blue-grey outline
     assert.ok(rows.join('').split('').every((ch) => '.wo'.includes(ch)), name);
   }
+});
+
+// The new model's eyes (rebuild, 2026-11-29): dark brown, one grey glint per open eye, no white in an eye, and
+// eye amber nowhere but the eyes. REBUILT grows batch by batch until it is every frame. An eye is a cluster of
+// eye-amber cells (two cells join within 2 of each other); its glints are the grey cells touching it, diagonals too.
+const REBUILT = [
+  'happy', 'happy-talk', 'happy-ear', 'happy-wag', 'happy-blink', 'happy-yawn', 'happy-shake1', 'happy-shake2', 'happy-tilt',
+  'thrilled', 'thrilled-talk', 'thrilled-wag', 'thrilled-blink', 'thrilled-ear',
+  'eager', 'eager-talk', 'eager-trot', 'eager-blink', 'eager-ear', 'eager-tail',
+  'curious', 'curious-talk', 'curious-tilt', 'curious-blink', 'curious-ear',
+  'worried', 'worried-talk', 'worried-low', 'worried-glance',
+  'asleep', 'asleep-breathe', 'asleep-ear', 'asleep-paw',
+];
+const OPEN_EYES = {
+  happy: 2, 'happy-talk': 2, 'happy-ear': 2, 'happy-wag': 2, 'happy-blink': 0, 'happy-yawn': 0, 'happy-shake1': 0, 'happy-shake2': 0, 'happy-tilt': 2,
+  thrilled: 2, 'thrilled-talk': 2, 'thrilled-wag': 2, 'thrilled-blink': 0, 'thrilled-ear': 2,
+  eager: 2, 'eager-talk': 2, 'eager-trot': 2, 'eager-blink': 0, 'eager-ear': 2, 'eager-tail': 2,
+  curious: 2, 'curious-talk': 2, 'curious-tilt': 2, 'curious-blink': 0, 'curious-ear': 2,
+  worried: 2, 'worried-talk': 2, 'worried-low': 2, 'worried-glance': 2,
+  asleep: 0, 'asleep-breathe': 0, 'asleep-ear': 0, 'asleep-paw': 0,
+};
+const near = (rows, x, y, d, letters) => { for (let j = -d; j <= d; j++) for (let i = -d; i <= d; i++) if (letters.includes(rows[y + j]?.[x + i])) return true; return false; };
+function eyesOf(rows) {
+  const amber = []; rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === 'e') amber.push([x, y]); }));
+  const eye = amber.map((_, i) => i), root = (i) => (eye[i] === i ? i : (eye[i] = root(eye[i])));
+  amber.forEach(([x, y], i) => amber.forEach(([u, v], j) => { if (j > i && Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2) eye[root(i)] = root(j); }));
+  const eyes = new Map(); amber.forEach((c, i) => { const k = root(i); eyes.set(k, [...(eyes.get(k) ?? []), c]); });
+  return [...eyes.values()].map((cells) => {
+    const glints = new Set(); for (const [x, y] of cells) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (rows[y + j]?.[x + i] === 's') glints.add(`${x + i},${y + j}`);
+    return { cells, glints: glints.size };
+  });
+}
+test('rebuilt frames: one grey glint per open eye, no white in an eye, amber only by a pupil', () => {
+  for (const name of REBUILT) {
+    const rows = readFrame('hub', name), eyes = eyesOf(rows);
+    assert.equal(eyes.length, OPEN_EYES[name], `${name}: ${eyes.length} eyes`);
+    eyes.forEach((e, i) => assert.equal(e.glints, 1, `${name}: eye ${i + 1} has ${e.glints} glints`));
+    let whiteInEye = 0, stray = 0;
+    rows.forEach((r, y) => [...r].forEach((ch, x) => {
+      if (ch === 'e' && !near(rows, x, y, 2, 'n')) stray++;
+      if (ch === 'h' && near(rows, x, y, 1, 'e')) whiteInEye++;
+    }));
+    assert.equal(whiteInEye, 0, `${name}: white in an eye`);
+    assert.equal(stray, 0, `${name}: ${stray} eye-amber cells away from a pupil`);
+  }
+});
+test('eye amber is dark brown', () => {
+  assert.equal(readPalette().find((c) => c.letter === 'e').hex, '#5C3318');
 });

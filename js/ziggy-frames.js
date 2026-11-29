@@ -73,7 +73,8 @@ export function sheetUrl(sheet, base = import.meta.url) {
 
 // For each mood's still, the x in the cell (px from its left) of the top of his head, read off the grid.
 // The bubble's pointer aims there. Asleep is curled up, so its point is the blaze, not the top of his back.
-export const HEAD = { happy: 70, thrilled: 71, eager: 81, curious: 63, worried: 39, asleep: 33 };
+// Re-read on the rebuilt stills (rebuild batch 1, 2026-11-29).
+export const HEAD = { happy: 72, thrilled: 73, eager: 76, curious: 71, worried: 33, asleep: 41 };
 
 // Frames whose head sits more than 4 px from their mood's still: the middle of the topmost row of the grid, rounded up
 // (the same rule that gives the stills above). Every other frame uses its mood's HEAD.
@@ -93,7 +94,8 @@ export const FRAME_HEAD = {
 };
 
 // The z's while he sleeps (v57, the owner's pick Z3): the top row of his head in the frames he sleeps in, so the z's
-// start just over it whichever way he lies. The asleep frames all share the curl's.
+// start just over it whichever way he lies. The asleep frames all share the curl's (re-read on the rebuilt curl,
+// batch 1: its top over his head, columns 22-50, is row 45, as before).
 export const SLEEP_TOP = {
   asleep: 45, 'asleep-breathe': 45, 'asleep-paw': 45, 'asleep-ear': 45,
   'happy-nap1': 56, 'happy-nap2': 56, 'happy-dream1': 54, 'happy-dream2': 56,

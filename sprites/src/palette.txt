@@ -7,7 +7,7 @@ c #D5C8B8 cream shade
 s #A69889 grey shade on white
 t #CF9A52 tan
 u #8F6638 dark tan
-e #A8652A eye amber
+e #5C3318 eye amber
 n #040305 nose and pupil
 b #1478C8 collar blue
 l #35A5EA collar light

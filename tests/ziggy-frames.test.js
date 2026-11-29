@@ -185,12 +185,12 @@ test('on a strip too narrow for either side, the bark stays on it', () => {
 
 test('a bark sticker is placed in front of his face on the side he faces, 22 px past his head point', () => {
   const [w] = BARK_SIZE.woof;
-  // Faces right (happy, as drawn): head 62 in the cell, dog at 100 on a 408 strip.
-  assert.deepEqual(barkPlace('woof', 'happy', false, 100, 408), { left: 100 + 70 + 22, top: 4 });
-  // Faces left (worried): head 31, so it ends 22 px before it.
-  assert.deepEqual(barkPlace('woof', 'worried', false, 200, 408), { left: 200 + 39 - 22 - w, top: 4 });
+  // Faces right (happy, as drawn): head 72 in the cell (rebuild batch 1), dog at 100 on a 408 strip.
+  assert.deepEqual(barkPlace('woof', 'happy', false, 100, 408), { left: 100 + 72 + 22, top: 4 });
+  // Faces left (worried): head 33, so it ends 22 px before it.
+  assert.deepEqual(barkPlace('woof', 'worried', false, 200, 408), { left: 200 + 33 - 22 - w, top: 4 });
   // Drawn flipped after a trip, the same frame faces the other way and its head is mirrored.
-  assert.deepEqual(barkPlace('woof', 'happy', true, 200, 408), { left: 200 + (111 - 70) - 22 - w, top: 4 });
+  assert.deepEqual(barkPlace('woof', 'happy', true, 200, 408), { left: 200 + (111 - 72) - 22 - w, top: 4 });
 });
 
 test('a bark that would leave the strip goes behind his head instead', () => {
