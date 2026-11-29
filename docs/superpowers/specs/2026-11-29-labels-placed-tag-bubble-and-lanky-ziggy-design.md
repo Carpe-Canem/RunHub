@@ -47,7 +47,7 @@ The owner has not said why for each. My reading, not theirs: 1 and 2 are plainer
 How to deliver the six:
 
 - **One release.** Everything in v62. Rejected: the two look decisions need rounds of mock-ups, and the model rebuild is weeks of frames; the quick fixes would wait on them.
-- **Three phases (my pick; shown to the owner on 2026-11-29, who raised no objection).** Quick fixes first, then the bubble, then the model. Each ships on its own. On 2026-11-29 the owner added a fourth, his exclamations (Phase 4); it does not depend on the model and can run before it.
+- **Three phases (my pick; shown to the owner on 2026-11-29, who raised no objection).** Quick fixes first, then the bubble, then the model. Each ships on its own. On 2026-11-29 the owner added a fourth, his exclamations (Phase 4); it does not depend on the model, and the owner chose on 2026-11-29 to run it before phase 3.
 - **Model first.** Rejected: it is the longest and the riskiest, and nothing else depends on it.
 
 ## Phase 1: quick fixes (v62)
