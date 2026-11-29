@@ -276,9 +276,11 @@ button.zs-say { cursor: pointer; }
 .zs[data-mood="thrilled"] .zs-say:focus-visible { outline-color: var(--tx); }
 .zs[data-mood="thrilled"] .zs-say .go { color: inherit; }
 .zs[data-mood="thrilled"] .zs-tail { background: var(--led); clip-path: polygon(0 0, 100% 0, 40% 100%); }
-.zs[data-mood="thrilled"] .zs-spark { display: block; left: -7px; top: 26px; width: 4px; height: 4px; background: var(--led); }
-.zs[data-mood="thrilled"] .zs-spark + .zs-spark { left: auto; right: -5px; top: 20px; background: var(--go); }
-.zs[data-mood="thrilled"] .zs-spark + .zs-spark + .zs-spark { right: -9px; top: 50px; background: var(--led); }
+/* The sparks keep v64's gaps to his outline in the 112 px cell: the left one 20 px before his body's leftmost column (44),
+   the right ones 20 and 22 px past his body's right edge at their rows (88 and 79). */
+.zs[data-mood="thrilled"] .zs-spark { display: block; left: 24px; top: 26px; width: 4px; height: 4px; background: var(--led); }
+.zs[data-mood="thrilled"] .zs-spark + .zs-spark { left: auto; right: 4px; top: 20px; background: var(--go); }
+.zs[data-mood="thrilled"] .zs-spark + .zs-spark + .zs-spark { right: 11px; top: 50px; background: var(--led); }
 /* Eager: a square balloon with a hard blue "pop" shadow, that bounces as he starts to speak, pointer and all. */
 .zs[data-mood="eager"] .zs-say { border-radius: 8px; box-shadow: 4px 4px 0 #35A5EA; }
 @media (prefers-reduced-motion: no-preference) { .zs[data-mood="eager"][data-state="typing"] :is(.zs-say, .zs-tail) { animation: zs-bounce .5s steps(5) 1; } }

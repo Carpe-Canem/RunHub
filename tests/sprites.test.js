@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SHEETS, HEAD, FRAME_LIFT, BALL_CENTRE, BALL_D, BARK_SIZE, framePos, sheetSize, anchorOf } from '../js/ziggy-frames.js';
+import { SHEETS, HEAD, FRAME_HEAD, FRAME_MOUTH, FRAME_KNOT, SLEEP_TOP, headAt, FRAME_LIFT, BALL_CENTRE, BALL_D, BARK_SIZE, framePos, sheetSize, anchorOf } from '../js/ziggy-frames.js';
 import { POUNCE_ARC, ROLL_PX } from '../js/ziggy-play.js';
 import { readPalette, paletteOf, readFrame, parseGrid, sheetIndices, buildSheet } from '../scripts/build-sprites.mjs';
 import { decodePng } from '../scripts/sprite-png.mjs';
@@ -104,15 +104,39 @@ test('the collar is in every side frame', () => {
 test('every talking, blink and ear frame differs from its still only in a small box', () => {
   // Measured from the rebuilt frames as drawn (rebuild batch 1, 2026-11-29): the widest mouth is thrilled's (10 × 6),
   // the widest pair of eyes 13 wide, and eager's blink 8 rows tall (the lid line sits on the eye's bottom row and lays
-  // a row of gloss under it, so the box runs a row past the eye); the longest ear curious's (14 × 15). Curious has his
+  // a row of gloss under it, so the box runs a row past the eye; the happy and thrilled blinks stay within 6 rows); the longest ear curious's (14 × 15). Curious has his
   // head cocked, so one eye sits above the other and his blink spans 13 × 9.
-  const LIMIT = { talk: [10, 6], blink: [13, 8], ear: [14, 15], 'curious-blink': [13, 9] };
+  const LIMIT = { talk: [10, 6], blink: [13, 6], 'eager-blink': [13, 8], ear: [14, 15], 'curious-blink': [13, 9] };
   for (const name of HUB) {
     const [mood, move] = name.split('-');
     if (!LIMIT[move]) continue;
     const box = diffBox(readFrame('hub', mood), readFrame('hub', name));
     const [w, h] = LIMIT[name] ?? LIMIT[move];
     assert.ok(box.w > 0 && box.w <= w && box.h <= h, `${name} differs in a ${box.w} × ${box.h} box, and the limit is ${w} × ${h}`);
+  }
+});
+
+// A cheap guard that the anchors are on the drawing: a typo or a stale number from an older cell would put the bubble's
+// pointer, the ball or the zees in the air. Each point is within 4 cells of a filled cell, as x, y are cell px from the
+// frame's top left.
+const filledNear = (rows, x, y, r) => rows.some((row, yy) => Math.abs(yy - y) <= r && [...row].some((ch, xx) => ch !== '.' && Math.abs(xx - x) <= r));
+
+test('the head points, mouth points and knots lie on the drawing, and the zees start over the head', () => {
+  for (const [name, x] of Object.entries(FRAME_HEAD)) {
+    // x only: his head sits low in the bow, pin, nap and roll (its first filled row there is 51 to 67), so any row counts.
+    assert.ok(readFrame('hub', name).some((row) => [...row].some((ch, xx) => ch !== '.' && Math.abs(xx - x) <= 4)), `${name}: no filled cell within 4 columns of the head point ${x}`);
+  }
+  for (const [label, table] of [['mouth', FRAME_MOUTH], ['knot', FRAME_KNOT]]) {
+    for (const [name, [x, y]] of Object.entries(table)) {
+      assert.ok(filledNear(readFrame('hub', name), x, y, 4), `${name}: no filled cell within 4 of the ${label} point ${x},${y}`);
+    }
+  }
+  for (const [name, y] of Object.entries(SLEEP_TOP)) {
+    // roll1's row is its raised forepaw's top (columns 65-69 on row 58), which stands 11 columns back from the head point (80).
+    const reach = name === 'happy-roll1' ? 12 : 8;
+    const x = headAt(name, false);
+    const rows = readFrame('hub', name);
+    assert.ok(rows[y] && [...rows[y]].some((ch, xx) => ch !== '.' && Math.abs(xx - x) <= reach), `${name}: row ${y} has no filled cell within ${reach} columns of the head ${x}`);
   }
 });
 

@@ -230,6 +230,7 @@ function planBall(mood, { x, room, rnd, flip, routine }) {
     plan.push(gallop(home));
     at = home;
   } else {
+    // 126 is where the ball lands in his cell (v64's 118 plus the cell's 8 px padding), so the hop is 126 less the pin's x.
     const hopTo = canMove ? ahead(126 - FRAME_BALL['happy-pin']) : at;
     const hop = Math.abs(hopTo - at) >= 24;
     const to = hop ? ballAt(hopTo, 'happy-pin') : ballAt(at, 'happy-nudge1');

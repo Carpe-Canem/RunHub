@@ -135,7 +135,7 @@ test('where the ball sits: in his mouth on the carry, walk and gallop frames, on
   for (const name of ['happy-carry', ...SHEETS.hub.frames.filter((n) => /^happy-(walk|run)/.test(n))]) assert.ok(Object.hasOwn(FRAME_MOUTH, name), name);
   for (const [name, x] of Object.entries(FRAME_BALL)) {
     assert.ok(SHEETS.hub.frames.includes(name), name);
-    assert.ok(Number.isInteger(x) && x >= 0 && x <= 116, `${name}: ${x}`);
+    assert.ok(Number.isInteger(x) && x >= 0 && x <= CELL + 4, `${name}: ${x}`);   // a ball's centre may sit up to 4 px past the cell's right edge
   }
 });
 
