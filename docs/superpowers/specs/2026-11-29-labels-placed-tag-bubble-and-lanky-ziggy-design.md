@@ -1,0 +1,96 @@
+# Labels, the placed tag, a quieter bubble and a lankier Ziggy: design
+
+Date: 2026-11-29. Status: approved by the owner on 2026-11-29.
+
+## Intent
+
+Six changes the owner asked for on 2026-11-29, in their words:
+
+1. Hub page: change "NEXT START" to "NEXT RACE".
+2. Hub page: change bottom switcher "HUB" to "HOME".
+3. Hub page: Ziggy's text box background colour "needs to be more subtle. Offer ideas."
+4. Races page: for finished races that were placed (award), "add tag similar to how 'record' appears".
+5. Races: "Remove the racing ziggy animation".
+6. Ziggy's appearance: "His colorations are good." The model changes: "He needs to be more lanky and have a longer tail. Offer ideas. Think outside the box. Be creative."
+
+The owner has not said why for each. My reading, not theirs: 1 and 2 are plainer words; 3 is the paper-white bubble shouting on a dark page; 6 is the sprite still reading stockier than the real dog, whose frame is narrow with long thin legs and a long tail.
+
+## Goals
+
+- Items 1, 2, 4 and 5 ship together as one small release.
+- Items 3 and 6 are look decisions: the owner picks from about six rendered options at 440 × 956 (their iPhone 16 Pro Max), then asks for variants, before anything ships.
+- Ziggy's colours, markings, palette and pixel style stay exactly as they are.
+
+## Non-goals
+
+- No change to the `#hub` address, the app's name "Run Hub", or the changelog's past entries.
+- No new source of race placings: the tag uses the age-group place already read from the Strava description (`agePlace` in `js/race-rules.js`). Overall places and other awards are not parsed.
+- No change to what Ziggy says, his moods or his activities.
+
+## Anti-goals
+
+- **A plain bubble.** The owner chose the comic balloon on 2026-11-28 because the bubble "feels plain". Quieter must not mean plain: every option keeps the balloon shape and its pointer.
+- **A recoloured Ziggy.** A new model that shifts his markings (more tan, more white on the muzzle) fails even if it is lankier.
+- **A model that only works sitting.** He has 71 hub frames in very different shapes. An option is only real if it holds up sitting, walking, lying and curled.
+
+## Constraints
+
+- The repo is public: no photos, no personal data, mock-ups stay in `.claude/mockups/` (ignored).
+- The connected Hub does not scroll at 440 × 956 today (stage 157 px, strip 88 px). Anything that makes Ziggy taller must be re-checked for this.
+- The hub cell is 96 × 88. `happy` (the sit) fills rows 8 to 87 and columns 15 to 79. `happy-lie` and `worried-pace1` fill columns 0 to 95; `happy-run2` 8 to 94. So there is no spare height for the sit and no spare width for a longer tail on the low, long frames.
+- Every frame's anchors live in `js/ziggy-frames.js` (head, mouth, lift, facing) and are tested; the sprite tests hold the outline to one colour and tan under 1.5%.
+- Uploading the owner's photos to Leonardo was approved for one round on 2026-11-27. A new upload needs a new yes.
+
+## Approaches
+
+How to deliver the six:
+
+- **One release.** Everything in v62. Rejected: the two look decisions need rounds of mock-ups, and the model rebuild is weeks of frames; the quick fixes would wait on them.
+- **Three phases (my pick; shown to the owner on 2026-11-29, who raised no objection).** Quick fixes first, then the bubble, then the model. Each ships on its own.
+- **Model first.** Rejected: it is the longest and the riskiest, and nothing else depends on it.
+
+## Phase 1: quick fixes (v62)
+
+- **Next race.** `js/hub.js`: the section's label and `aria-label` read "Next race". Comments and test titles that say "Next start" follow.
+- **Home.** `index.html`: the nav link reads "Home" (CSS upper-cases it on phones). The view's `aria-label` and the hidden heading in `js/hub.js` read "Home" too. My call: the names a screen reader hears should match the tab.
+- **Placed tag.** A race with an age-group place of 1, 2 or 3 (the owner's answer, 2026-11-29: "Top 3 age group"; the same rule as the Hub's podium count) shows " · 2nd AG" after the date:
+  - on Races rows, next to " · Record" (`row` in `js/races-view.js`);
+  - on route tiles (`routeCard`), which today show no Record either. My call: tiles get the placed tag only if the line still fits; otherwise tiles stay as they are and that is said in the release note.
+  - on "Same race, other years" rows (`others` in `js/race-view.js`).
+  - Colour: `--led` amber, weight 700, so it reads apart from the green Record. My call.
+  - A race with both shows " · Record · 1st AG". The meta line must still fit one row at 440 px, checked in the browser.
+  - `ordinal()` moves from `js/race-view.js` to a shared module. The race page's own tag, "2nd in age group", stays as it is, for any place.
+- **Racing Ziggy goes.** The strip under the race clock is removed: `finishStrip`, `dogFor`, `.finish`, `.fin-dog`, `.fin-post`, `zg-hop`. My call: the clock still counts up and a record still flashes green, timed as today (the `hop` phase stays as the flash's 600 ms, renamed if that reads better). `trot1` and `trot2` leave the side sheet, `SIDE.trot` leaves `js/ziggy.js`, and their tests go, so phase 3 never redraws them. The side dog's sit and nap stay.
+- Done when: the tests pass, the four changes are seen in the browser at 440 × 956 and on the wide layout, and v62 is stamped with its changelog entry.
+
+## Phase 2: the bubble's colour
+
+Six options rendered on a real Hub capture, with a recommendation:
+
+1. Night card: the Hub's panel colour, light text, thin edge.
+2. Dimmed paper: the same cream, several steps darker.
+3. Outline only: no fill, cream edge, light text.
+4. Navy tint: deep blue-grey fill, white text.
+5. Board: dark fill with amber text, like the clocks.
+6. Bright, then quiet: paper while he types, fading to a quiet look after.
+
+Carried by whichever is picked: the pointer (`.zs-tail` shares the fill), the highlight colour (`.zs-say .go`), the white bark stickers, the focus ring, and each mood's own shape. Thrilled keeps its amber burst unless the owner says otherwise. The contrast and one-row fit probes (`.claude/mockups/voice/look.sh`) are re-run on the pick.
+
+## Phase 3: Ziggy's model
+
+Round 1 shows six directions, each on four shapes (sit, walk, lie, curled), each card saying what it costs:
+
+1. Stretch in place: smaller head, thinner body, longer legs, same cell. Cheapest; least tail gain.
+2. Bigger cell: truly longer legs and tail; the strip grows, so the no-scroll fit is re-checked.
+3. Tail as its own layer: drawn by code like the rope, so it can be very long, sway, curl when curious and droop when worried. Each frame needs a tail anchor and its drawn tail removed.
+4. Gangly teenager: a fresh Leonardo base (long neck, big paws, knobbly knees); all frames retraced.
+5. Stands by default: sitting hides his legs, so standing becomes his resting pose. Combines with any other.
+6. Jointed Ziggy: head, body, legs and tail as pieces put together by code, proportions tuned live.
+
+Then a variants round on the pick, then the rebuild in the batches the frames were first made in (stills, fidgets, walk and run, ball, chew and tug, rest, the side dog's sit and nap), then anchors, sprite tests and the fit check. Phase 3 gets its own design doc once the direction is picked.
+
+## Left to the builder
+
+- Where `ordinal()` lives, and the exact class name of the placed tag.
+- Whether the `hop` phase keeps its name once nothing hops.
+- The wording of the v62 changelog entry.
