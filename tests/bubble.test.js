@@ -33,3 +33,13 @@ test('every shaped part carries its bubble\'s fill and edge', () => {
   assert.doesNotMatch(rule('.zs-tail'), /clip-path/);
   assert.ok(rule('.zs[data-mood="thrilled"] .zs-tail').includes('background: var(--led); clip-path:'));
 });
+
+// A raw # in a data URI starts the URL's fragment, so the browser drops the rest of the SVG and draws nothing.
+test('no SVG data URI has a raw #', () => {
+  const uris = [...css.join('\n').matchAll(/url\("data:image\/svg\+xml,([^"]*)"\)/g)].map((m) => m[1]);
+  assert.ok(uris.length >= 4, `found ${uris.length} SVG data URIs`);
+  for (const uri of uris) {
+    assert.ok(!uri.includes('#'), `raw # in ${uri.slice(0, 60)}…`);
+    assert.match(uri, /%23[0-9A-F]{6}/i, 'colours are written as %23');
+  }
+});
