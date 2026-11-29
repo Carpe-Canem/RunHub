@@ -162,7 +162,7 @@ A sheet's cuts are its two gaps from the calibration sit. They are applied per p
 | Family | Poses | Cut |
 |---|---|---|
 | Upright | sits, stands, the walk and pace, the trot, scratch, the moods' stills | Rows in the shank band, above the tan bands, as `variants.mjs` reads them. The ground is kept and what is above moves. Neck: rows between the head and the collar, only where the neck is near vertical. |
-| Forelegs forward | the lie, chew, hold, nap, the bow's front | Columns of forearm behind the paws (the lie rule). The cut is the row cut × the sit's leg-to-forearm ratio, rounded, at least 1. |
+| Forelegs forward | the lie, chew, hold, nap, the bow's front | Columns of forearm behind the paws (the lie rule), as many columns as the legs gap is rows (ruled 2026-11-29 in the build: that is the lie round 2 showed and the owner picked; a leg-to-forearm ratio gave half of it). |
 | Diagonal or tucked | the gallop, the pounce, the tug's pulls, the roll, the curl, the dream | No cut. A band cut on a slanted leg breaks it. The calibration sit already sets their size, and the build check catches a stocky sheet. |
 
 The bands are hand-read once per pose on its trace, and recorded with the pose's marking spec.

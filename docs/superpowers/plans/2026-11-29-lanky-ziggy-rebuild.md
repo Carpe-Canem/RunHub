@@ -141,7 +141,7 @@
     - the gaps are against 23 and 53.
   - **`cutPose(rows, family: 'upright'|'forward'|'none', bands: { legs?: {rows}|{cols,y}, neck?: {rows,x} }, gaps: { neck, legs }) => rows`**
     - `upright`: row cuts in the shank and neck bands;
-    - `forward`: column cuts of `round(legsGap × the sit's forearm ÷ legs)`, at least 1;
+    - `forward`: column cuts of `legsGap` columns (ruled in the build, matching round 2's lie);
     - `none`: unchanged.
 
     It uses `model/ops.js`'s `rowsCut`, `colsCut` and `spread`, top down, as `shapeOne` does.
@@ -202,7 +202,7 @@ test('rebuilt frames: one grey glint per open eye, no white in an eye, amber onl
     let glints = 0, whiteInEye = 0, stray = 0, amber = 0;
     rows.forEach((r, y) => [...r].forEach((ch, x) => {
       if (ch === 'e') { amber++; if (!near(rows, x, y, 2, 'n')) stray++; }
-      if (ch === 's' && [[1,0],[-1,0],[0,1],[0,-1]].some(([i, j]) => rows[y + j]?.[x + i] === 'e')) glints++;
+      if (ch === 's' && near(rows, x, y, 1, 'e')) glints++; // touching includes diagonals (ruled in the build)
       if (ch === 'h' && [[1,0],[-1,0],[0,1],[0,-1]].some(([i, j]) => rows[y + j]?.[x + i] === 'e')) whiteInEye++;
     }));
     assert.equal(glints, OPEN_EYES[name], `${name}: ${glints} glints`);
