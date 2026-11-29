@@ -4,7 +4,7 @@ Date: 2026-11-29. Status: approved by the owner on 2026-11-29.
 
 ## Intent
 
-Six changes the owner asked for on 2026-11-29, in their words:
+Seven changes the owner asked for on 2026-11-29, in their words (the seventh added later that day):
 
 1. Hub page: change "NEXT START" to "NEXT RACE".
 2. Hub page: change bottom switcher "HUB" to "HOME".
@@ -12,6 +12,7 @@ Six changes the owner asked for on 2026-11-29, in their words:
 4. Races page: for finished races that were placed (award), "add tag similar to how 'record' appears".
 5. Races: "Remove the racing ziggy animation".
 6. Ziggy's appearance: "His colorations are good." The model changes: "He needs to be more lanky and have a longer tail. Offer ideas. Think outside the box. Be creative."
+7. Ziggy's exclamations: "Revisit the exclamations that Ziggy makes. The added words should be more dog-centric, almost cartoony in nature."
 
 The owner has not said why for each. My reading, not theirs: 1 and 2 are plainer words; 3 is the paper-white bubble shouting on a dark page; 6 is the sprite still reading stockier than the real dog, whose frame is narrow with long thin legs and a long tail.
 
@@ -25,7 +26,7 @@ The owner has not said why for each. My reading, not theirs: 1 and 2 are plainer
 
 - No change to the `#hub` address, the app's name "Run Hub", or the changelog's past entries.
 - No new source of race placings: the tag uses the age-group place already read from the Strava description (`agePlace` in `js/race-rules.js`). Overall places and other awards are not parsed.
-- No change to what Ziggy says, his moods or his activities.
+- No change to his moods or his activities, or to the facts his lines carry. Phase 4 changes only his exclamations (added 2026-11-29).
 
 ## Anti-goals
 
@@ -46,7 +47,7 @@ The owner has not said why for each. My reading, not theirs: 1 and 2 are plainer
 How to deliver the six:
 
 - **One release.** Everything in v62. Rejected: the two look decisions need rounds of mock-ups, and the model rebuild is weeks of frames; the quick fixes would wait on them.
-- **Three phases (my pick; shown to the owner on 2026-11-29, who raised no objection).** Quick fixes first, then the bubble, then the model. Each ships on its own.
+- **Three phases (my pick; shown to the owner on 2026-11-29, who raised no objection).** Quick fixes first, then the bubble, then the model. Each ships on its own. On 2026-11-29 the owner added a fourth, his exclamations (Phase 4); it does not depend on the model and can run before it.
 - **Model first.** Rejected: it is the longest and the riskiest, and nothing else depends on it.
 
 ## Phase 1: quick fixes (v62)
@@ -90,6 +91,24 @@ Round 1 shows six directions, each on four shapes (sit, walk, lie, curled), each
 6. Jointed Ziggy: head, body, legs and tail as pieces put together by code, proportions tuned live.
 
 Then a variants round on the pick, then the rebuild in the batches the frames were first made in (stills, fidgets, walk and run, ball, chew and tug, rest, the side dog's sit and nap), then anchors, sprite tests and the fit check. Phase 3 gets its own design doc once the direction is picked.
+
+## Phase 4: Ziggy's exclamations
+
+The owner's words: "Revisit the exclamations that Ziggy makes. The added words should be more dog-centric, almost cartoony in nature."
+
+What counts as an exclamation (my reading, to confirm with round 1): both places he exclaims.
+- **The bark stickers** (v58): the pixel words at his mouth, by mood, in `BARKS` (`js/ziggy-says.js`) and the barks sheet (`js/ziggy-frames.js`). Today: happy woof, arf; thrilled yip, awoo, zoom; eager ruff, woof, bark; curious hmm, sniff, ooh; worried huff, mm; asleep none.
+- **The added words in his lines**: the bits tacked on after the fact, such as "Wow!", "Good boy!", "Good human!", "Tail wags!", "Please?", "Hmm?" and "zzz". The facts themselves (distances, times, race names) do not change.
+
+Cartoony and dog-centric means comic sound effects a dog would make, not people words: BORK, AROOO, BOOF, SNRF, BLEP, wag-wag, zoomies, sniff-sniff, grr (playful), hrmph, and the like. Round 1 shows about six sets, each mapped to every mood (asleep included), as the stickers and as full lines in the bubble, at 440 × 956. Sets might range from short punchy barks to stretched cartoon sounds (AROOOO!) to action words (*wag wag*, *zoomies!*) to lettering effects on the sticker itself (bigger letters, a shake, speed lines). Then a variants round on the pick.
+
+Constraints:
+- Every line still fits on one row of the 370 px text box with the longest name (`NAME_MAX` 28). `raceday` 1 has 16.3 px to spare today, so tags there must be short or none.
+- The facts still read at a glance: an exclamation is never longer than the fact it follows.
+- Stickers are pixel sprites in his style. A new word is a new frame on the barks sheet, with its width in `js/ziggy-frames.js`, and it must fit the strip in front of his mouth or behind his head at the strip's ends.
+- No new moods. The sticker shows only with lines, as now.
+
+Ships as its own version once picked, with the fit probe (`voice/look.sh` mode fit) and the bark sweep (`bark-sweep.mjs`) re-run.
 
 ## Left to the builder
 
