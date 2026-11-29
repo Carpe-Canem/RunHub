@@ -9,7 +9,9 @@ const rule = (selector) => {
   assert.equal(hits.length, 1, selector);
   return hits[0].replace(/url\("data:image\/svg\+xml,([^"]*)"\)/g, (_, s) => decodeURIComponent(s));
 };
-const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+// A one-line rule's declarations, as { property: value }.
+const decls = (line) => Object.fromEntries([...line.matchAll(/(?:\{|;)\s*([a-z-]+)\s*:\s*([^;]+)/g)].map((m) => [m[1], m[2].trim()]));
+const lum =(hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
   .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
   .reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0);
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
@@ -36,7 +38,6 @@ test('every shaped part carries its bubble\'s fill and edge', () => {
 
 // Every pointer takes 13 px of the stage's height (top margin + height + bottom margin), so no mood makes the hub taller.
 test('every mood\'s pointer takes 13 px of height', () => {
-  const decls = (line) => Object.fromEntries([...line.matchAll(/(?:\{|;)\s*([a-z-]+)\s*:\s*([^;]+)/g)].map((m) => [m[1], m[2].trim()]));
   const px = (v) => { assert.match(v, /^-?[\d.]+px$|^0$/, v); return parseFloat(v); };
   const vertical = (d, into) => {
     if (d.margin) { const p = d.margin.split(/\s+/); into.top = px(p[0]); into.bottom = px(p[p.length > 2 ? 2 : 0]); }
@@ -64,4 +65,34 @@ test('no SVG data URI has a raw #', () => {
     assert.ok(!uri.includes('#'), `raw # in ${uri.slice(0, 60)}…`);
     assert.match(uri, /%23[0-9A-F]{6}/i, 'colours are written as %23');
   }
+});
+
+// v63 changed only the happy, curious and worried looks; these stay as v58 to v61 left them.
+test('eager keeps its square balloon, blue pop shadow and bounce', () => {
+  const eager = decls(rule('.zs[data-mood="eager"] .zs-say'));
+  assert.equal(eager['border-radius'], '8px');
+  assert.equal(eager['box-shadow'], '4px 4px 0 #35A5EA');
+  const bounce = css.filter((l) => l.includes('.zs[data-mood="eager"][data-state="typing"]'));
+  assert.equal(bounce.length, 1);
+  assert.ok(bounce[0].startsWith('@media (prefers-reduced-motion: no-preference)'), 'the bounce is off under reduced motion');
+  assert.ok(bounce[0].includes(':is(.zs-say, .zs-tail) { animation: zs-bounce'), 'bubble and pointer bounce together');
+});
+
+test('asleep keeps its empty dashed bubble, dim words and two-dot pointer', () => {
+  const say = decls(rule('.zs[data-mood="asleep"] .zs-say'));
+  assert.deepEqual(say, { color: 'var(--mut)', background: 'none', border: '2px dashed #3A4A70', 'box-shadow': 'none' });
+  assert.equal(decls(rule('.zs[data-mood="asleep"] .zs-say .go')).color, 'var(--go)');
+  const tail = decls(rule('.zs[data-mood="asleep"] .zs-tail')).background;
+  assert.equal(tail.match(/#3A4A70/g).length, 2);
+  assert.doesNotMatch(tail, /url\(|#1B2E52|#8FA8D8/);
+});
+
+test('the focus ring is amber and stands clear of the pointer', () => {
+  assert.equal(decls(rule(':focus-visible')).outline, '2px solid var(--led)');
+  assert.equal(decls(rule('.zs-say:focus-visible'))['outline-offset'], '9px');
+  assert.equal(decls(rule('.zs:is([data-mood="curious"], [data-mood="asleep"]) .zs-say:focus-visible'))['outline-offset'], '8px');
+  // Only thrilled recolours it (amber on an amber burst would vanish); nothing else in the stage touches the ring.
+  const ringRules = css.filter((l) => /^\.zs\b.*focus-visible/.test(l));
+  assert.equal(ringRules.length, 3, ringRules.join('\n'));
+  assert.deepEqual(decls(rule('.zs[data-mood="thrilled"] .zs-say:focus-visible')), { 'outline-color': 'var(--tx)' });
 });
