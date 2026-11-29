@@ -49,3 +49,14 @@ Today every awake mood draws its next activity straight after the last, weighted
   - every calm and play name is still reachable;
   - `settle` has poses only and no still over 1.5 s, and lasts 4 to 12 s.
 - **Browser:** a probe run of several minutes, under virtual time, reports each play's start time and the gaps between them.
+
+## Addendum, v67: his remarks move on by themselves
+
+The owner asked on 2026-11-29 ("Does his remarks ever change on their own...?", then "Yes, auto-advance").
+- **When:** a line stays up for `LINE_MS` (45 s, my call within the 30–60 s I offered). Then, at the end of the activity under way, he moves to the next line exactly as a press would, wrapping to the first.
+- **Timer:** a press, an auto-advance or a fresh line restarts the 45 s.
+- **When it doesn't happen:**
+  - with only one line;
+  - while the bubble has keyboard focus;
+  - under Reduce Motion or in a hidden tab, where no activities run.
+- **Measured:** over 5 virtual minutes the line changed every 48–56 s.

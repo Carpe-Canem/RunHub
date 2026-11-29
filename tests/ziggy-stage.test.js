@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { START, onLines, onPress, barkLeft } from '../js/ziggy-stage.js';
+import { START, onLines, onPress, barkLeft, LINE_MS, lineDue } from '../js/ziggy-stage.js';
 import { wordsFor } from '../js/ziggy-says.js';
 import { lengthOf } from '../js/ziggy-moves.js';
 
@@ -196,4 +196,20 @@ test('the first line of a load has its bark in state before anything is measured
   const s = onLines(START, [line('a', 'First.', 'eager')], true, () => 0);
   assert.equal(s.x, null);
   assert.equal(s.bark, 'wuf');
+});
+
+// Auto-advance (2026-11-29, the owner: his remarks should change on their own, not only on a tap).
+test('a line is due for the next after LINE_MS, with more than one line and the bubble not focused', () => {
+  assert.equal(LINE_MS, 45000);
+  assert.equal(lineDue(1000, 1000 + LINE_MS - 1, 2, false), false, 'not yet');
+  assert.equal(lineDue(1000, 1000 + LINE_MS, 2, false), true, 'due');
+  assert.equal(lineDue(1000, 1000 + 5 * LINE_MS, 1, false), false, 'one line: nothing to move to');
+  assert.equal(lineDue(1000, 1000 + 5 * LINE_MS, 3, true), false, 'the bubble has focus: someone may be reading it');
+});
+
+test('auto-advance moves on exactly as a press does, wrapping to the first', () => {
+  const s = { ...onLines(START, two, true), typed: 11, phase: 'play', to: null };
+  const n = onPress(s, two, true);
+  assert.deepEqual([n.key, n.i, n.phase], ['b', 1, 'typing']);
+  assert.equal(onPress(n, two, true).key, 'a');
 });

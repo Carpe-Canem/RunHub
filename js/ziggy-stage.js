@@ -62,6 +62,13 @@ export function onLines(s, lines, motion, rnd = Math.random) {
   return { ...s, i, len, typed: carryTyped(s.typed, s.phase !== 'typing', len) };
 }
 
+// Auto-advance (2026-11-29, the owner's ask): a line stays up LINE_MS, then he moves on to the next by himself, as a
+// press would. It is checked between activities, so he never breaks off a play to talk. Not with one line, and not
+// while the bubble has focus (someone may be reading it, or about to press it). Reduce Motion and a hidden tab run no
+// activities, so they never auto-advance either.
+export const LINE_MS = 45000;
+export const lineDue = (shownAt, now, count, focused) => count > 1 && !focused && now - shownAt >= LINE_MS;
+
 // A press on the bubble or the dog: the next line, the first after the last. With one line there is no next.
 export function onPress(s, lines, motion, rnd = Math.random) {
   return lines.length > 1 ? show(s, lines, (s.i + 1) % lines.length, motion, rnd) : s;
@@ -76,6 +83,7 @@ let lines = [];
 let only = null;    // a fidget to make every beat (the checks' hook)
 let activity = null; // an activity to play every time (the checks' hook)
 let played = null;  // the last activity, so the next is another
+let lineAt = 0;     // when the line showing appeared (a press or an auto-advance restarts it)
 // When his last play ended, on the clock. He starts as if PLAY_GAP - PLAY_FIRST ms past one, so the first play comes
 // no sooner than PLAY_FIRST after the hub opens (calmer pacing, 2026-11-29).
 const calmStart = () => performance.now() - (PLAY_GAP - PLAY_FIRST);
@@ -438,6 +446,11 @@ function next() {
     else still();
     return;
   }
+  if (lineDue(lineAt, performance.now(), lines.length, document.activeElement === say)) {
+    s = onPress(s, lines, true);
+    begin();
+    return;
+  }
   const m = mood();
   const set = ACTIVITIES[m];
   const asked = activity ?? (only === 'wander' ? 'stroll' : null);
@@ -525,6 +538,7 @@ function begin() {
   draw();
   replayEntrance();
   barkAt = performance.now();
+  lineAt = barkAt;
   showBark();
   if (s.phase !== 'typing') return;
   t0 = performance.now();
