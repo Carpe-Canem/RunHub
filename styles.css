@@ -231,7 +231,7 @@ main { padding-top: 18px; padding-bottom: 28px; }
    Trims are on ::before behind the words, so the focus ring is never cut off. */
 .zs-say { position: relative; isolation: isolate; display: block; width: 100%; min-height: 44px; margin: 0; padding: 9px 17px; font: 500 14px/1.4 var(--f); text-align: left; overflow-wrap: anywhere; color: #FFFFFF; background: #1B2E52; border: 2px solid #8FA8D8; border-radius: 22px; box-shadow: 0 3px 0 #04070D; }
 button.zs-say { cursor: pointer; }
-/* The ring stands clear of every look's trims (shadows, spikes and scallops reach up to 4 px out) and passes under the
+/* The ring stands clear of every look's trims (shadows, spikes and scallops reach up to 5 px out) and passes under the
    pointer, which reaches 8 px below the bubble. A trail of dots has the ring run between its two dots (curious and
    asleep). Its outer edge stays inside the stage's 12 px of top padding, and the room under the pointer (its bottom
    margin) keeps it at least 2 px above Ziggy's box. */
