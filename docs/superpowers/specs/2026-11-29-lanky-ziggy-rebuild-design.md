@@ -153,7 +153,7 @@ The rule reproduces both sheets seen so far:
 
 An earlier draft of this doc compared legs with head and neck as a ratio. That counts the neck as size, and the teen sheet would have come out at 1 row over and no cut, so it was dropped.
 
-**One size cross-check:** the calibration sit's skull length (nose tip to the back of the skull) should be within ±8% of B + F's. If it is not, the collar and the head disagree about his size, and the sheet comes to the owner before anything is cut.
+**One size cross-check:** the calibration sit's skull length (nose tip to the back of the skull) should be within ±8% of B + F's. If it is not, the collar and the head disagree about his size, and the sheet comes to the owner before anything is cut. **Owner's ruling, 2026-11-29 (batch 1's moods sheet, head +13% at the collar scale): the head wins.** Such a sheet is traced at the scale where its calibration sit's skull matches B + F's (5.25 for that sheet), and the build check then runs at that scale.
 
 ### B's leg and neck band cuts
 
