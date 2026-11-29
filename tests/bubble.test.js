@@ -34,6 +34,28 @@ test('every shaped part carries its bubble\'s fill and edge', () => {
   assert.ok(rule('.zs[data-mood="thrilled"] .zs-tail').includes('background: var(--led); clip-path:'));
 });
 
+// Every pointer takes 13 px of the stage's height (top margin + height + bottom margin), so no mood makes the hub taller.
+test('every mood\'s pointer takes 13 px of height', () => {
+  const decls = (line) => Object.fromEntries([...line.matchAll(/(?:\{|;)\s*([a-z-]+)\s*:\s*([^;]+)/g)].map((m) => [m[1], m[2].trim()]));
+  const px = (v) => { assert.match(v, /^-?[\d.]+px$|^0$/, v); return parseFloat(v); };
+  const vertical = (d, into) => {
+    if (d.margin) { const p = d.margin.split(/\s+/); into.top = px(p[0]); into.bottom = px(p[p.length > 2 ? 2 : 0]); }
+    if (d['margin-top']) into.top = px(d['margin-top']);
+    if (d['margin-bottom']) into.bottom = px(d['margin-bottom']);
+    if (d.height) into.height = px(d.height);
+    for (const k of ['padding', 'padding-top', 'padding-bottom', 'border', 'border-top', 'border-bottom', 'border-width', 'box-sizing', 'min-height', 'max-height']) assert.ok(!(k in d), `pointer rule sets ${k}`);
+  };
+  const base = {};
+  vertical(decls(rule('.zs-tail')), base);
+  for (const mood of ['happy', 'thrilled', 'eager', 'curious', 'worried', 'asleep']) {
+    const own = css.filter((l) => l.startsWith(`.zs[data-mood="${mood}"] .zs-tail {`));
+    assert.ok(own.length <= 1, mood);
+    const box = { ...base };
+    if (own.length) vertical(decls(own[0]), box);
+    assert.equal(box.top + box.height + box.bottom, 13, `${mood}: ${box.top} + ${box.height} + ${box.bottom}`);
+  }
+});
+
 // A raw # in a data URI starts the URL's fragment, so the browser drops the rest of the SVG and draws nothing.
 test('no SVG data URI has a raw #', () => {
   const uris = [...css.join('\n').matchAll(/url\("data:image\/svg\+xml,([^"]*)"\)/g)].map((m) => m[1]);
