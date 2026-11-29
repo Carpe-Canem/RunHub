@@ -28,10 +28,11 @@ export const SHEETS = {
       'zee-s', 'zee-m', 'zee-l'],
   },
   // The bark stickers (v58): his barks as pixel letters in white with his blue-grey outline, each drawn from the cell's
-  // top left (BARK_SIZE says how much of the cell it fills).
+  // top left (BARK_SIZE says how much of the cell it fills). v64, Big bark: the letters do the shouting (big, speed
+  // lines, a hop, a rise, a droop, and the shake, whose second frame is BARK_SHAKE's).
   barks: {
-    cell: [40, 10], cols: 4, palette: 'props-palette.txt',
-    frames: ['woof', 'arf', 'yip', 'awoo', 'zoom', 'ruff', 'bark', 'hmm', 'sniff', 'ooh', 'huff', 'mm'],
+    cell: [57, 15], cols: 4, palette: 'props-palette.txt',
+    frames: ['woof', 'arf', 'zoom', 'yip', 'wuf', 'wuf-b', 'ruff', 'hmm', 'sniff', 'whine', 'mm', 'zzz'],
   },
   // The long rope (v55): from the knot in his mouth to past the end of the strip, one piece so it is never scaled
   // or turned. Its knot end is on the left.
@@ -165,9 +166,13 @@ export function facesLeft(frame) {
 
 // Each bark's own size [w, h] in px (the rest of its cell is clear), so a sticker can be put against a place by its edge.
 export const BARK_SIZE = {
-  woof: [34, 10], arf: [25, 10], yip: [40, 10], awoo: [34, 10], zoom: [34, 10], ruff: [32, 10], bark: [32, 10],
-  hmm: [33, 10], sniff: [40, 10], ooh: [29, 10], huff: [38, 10], mm: [28, 10],
+  woof: [50, 14], arf: [25, 13], zoom: [45, 10], yip: [31, 14], wuf: [57, 11], 'wuf-b': [57, 11], ruff: [43, 10],
+  hmm: [33, 13], sniff: [40, 15], whine: [35, 14], mm: [28, 14], zzz: [22, 14],
 };
+
+// A bark that shakes (v64): its second frame, the same size, swapped with the first on a loop by CSS (never with
+// Reduce Motion, which keeps the first). Only a bark's first frame is ever picked.
+export const BARK_SHAKE = { wuf: 'wuf-b' };
 
 // A bark sticker's top left on the strip (v58): in front of his face, 22 px past his head point on the side he faces
 // (the frame's own way, turned when he is drawn flipped), 4 px below the strip's top. Where that would leave the strip

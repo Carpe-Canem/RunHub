@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SHEETS, HEAD, FRAME_HEAD, FRAME_LIFT, FRAME_MOUTH, FRAME_BALL, FRAME_TOY, FRAME_KNOT, BALL_CENTRE, SHORT_LEN, SLEEP_TOP, ZEES, headAt, liftOf, facesLeft, framePos, sheetSize, sheetUrl, shortFrom, shortFrame, BARK_SIZE, barkPlace } from '../js/ziggy-frames.js';
+import { SHEETS, HEAD, FRAME_HEAD, FRAME_LIFT, FRAME_MOUTH, FRAME_BALL, FRAME_TOY, FRAME_KNOT, BALL_CENTRE, SHORT_LEN, SLEEP_TOP, ZEES, headAt, liftOf, facesLeft, framePos, sheetSize, sheetUrl, shortFrom, shortFrame, BARK_SIZE, BARK_SHAKE, barkPlace } from '../js/ziggy-frames.js';
 
 const MOODS = ['happy', 'thrilled', 'eager', 'curious', 'worried', 'asleep'];
 
@@ -22,13 +22,13 @@ test('a frame sits at its place in the list, eight to a row on the hub sheet', (
   assert.deepEqual(framePos('side', 'nap'), { x: 48, y: 0, w: 48, h: 40 });
 });
 
-test('the hub sheet is 768 × 792 with 71 frames, the side sheet 96 × 40 with two, the props 96 × 32 with twelve, the barks 160 × 30 with twelve', () => {
+test('the hub sheet is 768 × 792 with 71 frames, the side sheet 96 × 40 with two, the props 96 × 32 with twelve, the barks 228 × 45 with twelve', () => {
   assert.equal(SHEETS.hub.frames.length, 71);
   assert.deepEqual(sheetSize('hub'), { w: 768, h: 792 });
   assert.equal(SHEETS.props.frames.length, 12);
   assert.deepEqual(sheetSize('props'), { w: 96, h: 32 });
   assert.equal(SHEETS.barks.frames.length, 12);
-  assert.deepEqual(sheetSize('barks'), { w: 160, h: 30 });
+  assert.deepEqual(sheetSize('barks'), { w: 228, h: 45 });   // v64: 57 × 15 cells, for the big letters and the shake
   assert.deepEqual(sheetSize('rope'), { w: 1024, h: 5 });
   assert.deepEqual(sheetSize('ropes'), { w: 288, h: 48 });
   assert.deepEqual(SHEETS.side.frames, ['sit', 'nap']);
@@ -205,4 +205,15 @@ test('a bark that would leave the strip goes behind his head instead', () => {
       assert.ok(left >= 0 && left + w <= 408, `${frame} flip ${flip} at ${x}: ${left}`);
     }
   }
+});
+
+test('a shaking bark has a second frame on the barks sheet, the same size as its first (v64)', () => {
+  assert.deepEqual(BARK_SHAKE, { wuf: 'wuf-b' });
+  for (const [a, b] of Object.entries(BARK_SHAKE)) {
+    assert.ok(SHEETS.barks.frames.includes(a) && SHEETS.barks.frames.includes(b), `${a}, ${b}`);
+    assert.deepEqual(BARK_SIZE[a], BARK_SIZE[b], a);
+  }
+  // Every bark fits the cell, which is as small as the biggest bark allows.
+  const sizes = Object.values(BARK_SIZE);
+  assert.deepEqual(SHEETS.barks.cell, [Math.max(...sizes.map(([w]) => w)), Math.max(...sizes.map(([, h]) => h))]);
 });

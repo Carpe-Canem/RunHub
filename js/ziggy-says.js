@@ -34,7 +34,7 @@ const daysFrom = (from, to) => dayOf(to) - dayOf(from);
 // while the race history loads, false when it failed. up: the upcoming rows, or null when reading them threw.
 // sync: {running, runsLoaded}.
 export function ziggyLines({ mi, stats, up, sync, now, locale }) {
-  const quiet = [line('quiet', 'asleep', ['All quiet. Nap time.'], ['All quiet… zzz.'], ['All quiet. Wake me for a run.'])];
+  const quiet = [line('quiet', 'asleep', ['All quiet. Nap. Zzz.'], ['All quiet… ZZZ.'], ['All quiet. Wake me for a run.'])];
   if (mi === false && stats === false) return quiet;
   const out = [];
   const add = (...args) => out.push(line(...args));
@@ -54,36 +54,36 @@ export function ziggyLines({ mi, stats, up, sync, now, locale }) {
   const weekLow = !!mi && mi.dow >= 5 && mi.weekAvg > 0 && mi.week < 0.6 * mi.weekAvg;
 
   if (sync.running && !sync.runsLoaded && mi !== false) {
-    add('fetching', 'eager', ['Fetch! Getting your runs from Strava!'], ['Fetching your runs from Strava! Good boy!'],
-      ['Hang on, fetching your runs from Strava!']);
+    add('fetching', 'eager', ['FETCH! Getting your runs from Strava!'], ['Fetching your runs from Strava! WOOF!'],
+      ['WUF WUF! Fetching your runs from Strava!']);
   }
   if (away === 0) {
     const time = timeText(next, locale);
     const end = time ? '' : bang(nextName);
     const at = time ? `${nextName} at ${time}!` : `${nextName}${end}`;
     const comma = time ? `${nextName}, ${time}!` : `${nextName}${end}`;
-    add('raceday', 'thrilled', [`Race day! ${at}`], [`Race day!! ${comma}`], [`It's today! ${comma}`]);
+    add('raceday', 'thrilled', [`Race day! ${at}`], [`Race day!! ${comma}`], [`YIP! Today! ${comma}`]);
   }
   if (isRecord) {
     const rt = t(`${fmtTime(last.t)}!`, 'go');
-    add('record', 'thrilled', [rt, ` New ${last.cls} record! Good human!`], [rt, ` Your best ${last.cls} ever! Zoomies!`],
-      [rt, ` A ${last.cls} record! So proud!`]);
+    add('record', 'thrilled', [rt, ` New ${last.cls} record! AWOO!`], [rt, ` Your best ${last.cls} ever! ZOOM!`],
+      [rt, ` A ${last.cls} record! WOOF!`]);
   }
   if (away >= 1 && away <= 7) {
     const weekday = new Date(dayOf(next.date) * DAY).toLocaleDateString(locale, { weekday: 'long', timeZone: 'UTC' });
-    add('soon', 'eager', [`${nextName} is on ${weekday}! Ooh!`], [`${nextName}: ${weekday}! So soon!`]);
+    add('soon', 'eager', [`${nextName} is on ${weekday}! YIP!`], [`${nextName}: ${weekday}! WUF WUF!`]);
   }
   if (over > 0) {
     const wk = `${dist(mi.week)} ${unit}`;
     const o = () => t(`${dist(over)} over`, 'go');
-    add('weekover', 'happy', [`${wk} this week, `, o(), ' your usual! Wow!'], [o(), ` your usual this week! ${wk}!`],
-      [`${wk} this week! `, o(), ' usual. Tail wags!']);
+    add('weekover', 'happy', [`${wk} this week, `, o(), ' your usual! WOOF!'], [o(), ` your usual this week! ${wk}!`],
+      [`${wk} this week! `, o(), ' usual. WUF WUF!']);
   }
   if (!isRecord && age >= 0 && age <= 30) {
     const rt = last.t > 0 ? fmtTime(last.t) : '';
     const e = rt ? '!' : bang(lastName);
-    add('latest', 'happy', [rt ? `${lastName} in ${rt}! Good run!` : `${lastName}${e} Good run!`],
-      [rt ? `${lastName}, ${rt}! You flew!` : `${lastName}${e} You flew!`], [rt ? `${lastName}: ${rt}! Proud pup!` : `${lastName}${e} Proud pup!`]);
+    add('latest', 'happy', [rt ? `${lastName} in ${rt}! WOOF!` : `${lastName}${e} WOOF!`],
+      [rt ? `${lastName}, ${rt}! ZOOM!` : `${lastName}${e} ZOOM!`], [rt ? `${lastName}: ${rt}! AWOO!` : `${lastName}${e} AWOO!`]);
   }
   if (diff > 0) {
     const ytd = `${fmt0(mi.ytd)} ${unit}`;
@@ -94,29 +94,29 @@ export function ziggyLines({ mi, stats, up, sync, now, locale }) {
   if (weekLow) {
     const wk = `${dist(mi.week)} ${unit}`;
     const usual = dist(mi.weekAvg);
-    add('weeklow', 'worried', [`${wk} so far this week. Usually ${usual}. Walkies?`], [`${wk} this week. We usually do ${usual}. Run soon?`],
-      [`${wk} this week, ${usual} usually. I'm ready!`]);
+    add('weeklow', 'worried', [`${wk} so far this week. Usually ${usual}. WOOF?`], [`${wk} this week. We usually do ${usual}. Mrr?`],
+      [`${wk} this week, ${usual} usually. WUF WUF!`]);
   }
   if (diff < 0) {
     const behind = `${fmt0(-diff)} ${unit} behind this date last year.`;
-    add('yearbehind', 'worried', [`${behind} Let's go!`], [`${behind} Catch up?`], [`${behind} Sniff…`]);
+    add('yearbehind', 'worried', [`${behind} WOOF!`], [`${behind} Hmm?`], [`${behind} Whine…`]);
   }
   if (mi && !weekLow && mi.runsToday === 0 && +fmt1(mi.week - mi.weekAvg) < 0) {
-    add('norun', 'eager', ['No run yet today! Walkies? Please?'], ["No run yet today. I'll get my leash!"], ["No run yet today! Shoes on? Let's go!"]);
+    add('norun', 'eager', ['No run yet today! WOOF? WOOF?'], ['No run yet today. WUF WUF! Leash!'], ['No run yet today! Shoes? WUF WUF!']);
   }
   if (second) {
     const day = new Date(dayOf(second.date) * DAY).toLocaleDateString(locale, { month: 'short', day: 'numeric', timeZone: 'UTC' });
     const name = shortName(second.n || 'A race');
-    add('after', 'curious', [`And then? ${name}, ${day}!`], [`Then: ${name}, ${day}! Ooh?`], [`After that? ${name}, ${day}!`]);
+    add('after', 'curious', [`And then? ${name}, ${day}!`], [`Then: ${name}, ${day}! HMM?`], [`After that? ${name}, ${day}!`]);
   }
   if (stats && stats.count > 0) {
     const races = (word) => plural(stats.count, word);
     const pod = stats.podiums;
     if (pod > 0) {
       add('totals', 'curious', [`${races('race')} finished! ${pod} on an age-group podium!`],
-        [`${races('race')} done, ${plural(pod, 'age-group podium')}! Wow!`], [`${races('race')} finished! ${plural(pod, 'age-group podium')}, too!`]);
+        [`${races('race')} done, ${plural(pod, 'age-group podium')}! WOOF!`], [`${races('race')} finished! ${plural(pod, 'age-group podium')}, too!`]);
     } else {
-      add('totals', 'curious', [`${races('race')} finished!`], [`${races('race')} done! Wow!`], [`${races('race')} finished! Tail wags!`]);
+      add('totals', 'curious', [`${races('race')} finished!`], [`${races('race')} done! WOOF!`], [`${races('race')} finished! WUF WUF!`]);
     }
   }
   return out.length ? out : quiet;
@@ -130,15 +130,16 @@ export function moodCheck(mood) {
   return [line('check-1', mood, [`Mood check: ${mood}.`]), line('check-2', mood, ['And a second line.'])];
 }
 
-// His barks (v58): frames of the barks sheet, by mood, and by line key where a line has its own (none yet).
+// His barks (v58): frames of the barks sheet, by mood, and by line key where a line has its own (none yet). v64, Big
+// bark: asleep has its rising ZZZ too, so the quiet line, which is always alone, has a sticker.
 export const BARKS = {
-  happy: ['woof', 'arf'], thrilled: ['yip', 'awoo', 'zoom'], eager: ['ruff', 'woof', 'bark'],
-  curious: ['hmm', 'sniff', 'ooh'], worried: ['huff', 'mm'], asleep: [],
+  happy: ['woof', 'arf'], thrilled: ['zoom', 'yip'], eager: ['wuf', 'ruff'],
+  curious: ['hmm', 'sniff'], worried: ['whine', 'mm'], asleep: ['zzz'],
 };
 export const BARK_FOR = {};
 
 // The bark for a line shown afresh: the line's own if it has some, else its mood's; never the last one unless it is the
-// only one; null when there are none (asleep).
+// only one; null when there are none.
 export function pickBark(mood, key, last, rnd = Math.random) {
   const set = Object.hasOwn(BARK_FOR, key) ? BARK_FOR[key] : BARKS[mood] ?? [];
   if (!set.length) return null;

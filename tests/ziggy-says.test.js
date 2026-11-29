@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fmt0 } from '../js/core.js';
 import { ziggyLines, moodCheck, WORDINGS_CAP, BARKS, BARK_FOR, pickBark } from '../js/ziggy-says.js';
-import { SHEETS } from '../js/ziggy-frames.js';
+import { SHEETS, BARK_SHAKE } from '../js/ziggy-frames.js';
 import { graphemes } from '../js/ziggy-moves.js';
 
 const utc = (y, m, d) => Date.UTC(y, m - 1, d) / 864e5;
@@ -35,22 +35,22 @@ const check = (line, mood, texts) => {
 test('rule 1: fetching comes first', () => {
   const first = lines({ mi: null, sync: { running: true, runsLoaded: false } })[0];
   assert.equal(first.key, 'fetching');
-  check(first, 'eager', ['Fetch! Getting your runs from Strava!', 'Fetching your runs from Strava! Good boy!',
-    'Hang on, fetching your runs from Strava!']);
+  check(first, 'eager', ['FETCH! Getting your runs from Strava!', 'Fetching your runs from Strava! WOOF!',
+    'WUF WUF! Fetching your runs from Strava!']);
 });
 
 test('rule 2: race day, with and without a start time', () => {
   check(get('raceday', { up: soon('2026-11-27') }), 'thrilled', ['Race day! Orchard 10K at 8:00 AM!', 'Race day!! Orchard 10K, 8:00 AM!',
-    "It's today! Orchard 10K, 8:00 AM!"]);
+    "YIP! Today! Orchard 10K, 8:00 AM!"]);
   check(get('raceday', { up: soon('2026-11-27', { time: undefined }) }), 'thrilled', ['Race day! Orchard 10K!', 'Race day!! Orchard 10K!',
-    "It's today! Orchard 10K!"]);
+    "YIP! Today! Orchard 10K!"]);
 });
 
 const record = { stats: stats({ latest: [race({ record: true, t: 1236 })] }) };
 
 test('rule 3: a new record, and it is not also rule 6', () => {
   const l = get('record', record);
-  check(l, 'thrilled', ['20:36! New 5K record! Good human!', '20:36! Your best 5K ever! Zoomies!', '20:36! A 5K record! So proud!']);
+  check(l, 'thrilled', ['20:36! New 5K record! AWOO!', '20:36! Your best 5K ever! ZOOM!', '20:36! A 5K record! WOOF!']);
   tonedEach(l, [['20:36!', 'go']]);
   assert.equal(get('latest', record), undefined);
 });
@@ -63,28 +63,28 @@ test('rule 3 lapses after 14 days', () => {
 });
 
 test('rule 4: the next race is this week', () => {
-  check(get('soon', { up: soon('2026-11-29') }), 'eager', ['Orchard 10K is on Sunday! Ooh!', 'Orchard 10K: Sunday! So soon!']);
+  check(get('soon', { up: soon('2026-11-29') }), 'eager', ['Orchard 10K is on Sunday! YIP!', 'Orchard 10K: Sunday! WUF WUF!']);
 });
 
 test('rule 4 edges: 1 day, 7 days, not 8', () => {
   assert.ok(get('soon', { up: soon('2026-11-28') }));
-  check(get('soon', { up: soon('2026-12-04') }), 'eager', ['Orchard 10K is on Friday! Ooh!', 'Orchard 10K: Friday! So soon!']);
+  check(get('soon', { up: soon('2026-12-04') }), 'eager', ['Orchard 10K is on Friday! YIP!', 'Orchard 10K: Friday! WUF WUF!']);
   assert.equal(get('soon', { up: soon('2026-12-05') }), undefined);
 });
 
 test('rule 5: over the usual week', () => {
   const l = get('weekover', { mi: mi({ week: 22.4 }) });
-  check(l, 'happy', ['22.4 miles this week, 1.7 over your usual! Wow!', '1.7 over your usual this week! 22.4 miles!',
-    '22.4 miles this week! 1.7 over usual. Tail wags!']);
+  check(l, 'happy', ['22.4 miles this week, 1.7 over your usual! WOOF!', '1.7 over your usual this week! 22.4 miles!',
+    '22.4 miles this week! 1.7 over usual. WUF WUF!']);
   tonedEach(l, [['1.7 over', 'go']]);
 });
 
 test('rule 6: the latest result', () => {
-  check(get('latest'), 'happy', ['Orchard 5K in 21:02! Good run!', 'Orchard 5K, 21:02! You flew!', 'Orchard 5K: 21:02! Proud pup!']);
+  check(get('latest'), 'happy', ['Orchard 5K in 21:02! WOOF!', 'Orchard 5K, 21:02! ZOOM!', 'Orchard 5K: 21:02! AWOO!']);
 });
 
 test('rule 6: no time, and it lapses after 30 days', () => {
-  check(get('latest', { stats: stats({ latest: [race({ t: 0 })] }) }), 'happy', ['Orchard 5K! Good run!', 'Orchard 5K! You flew!', 'Orchard 5K! Proud pup!']);
+  check(get('latest', { stats: stats({ latest: [race({ t: 0 })] }) }), 'happy', ['Orchard 5K! WOOF!', 'Orchard 5K! ZOOM!', 'Orchard 5K! AWOO!']);
   assert.ok(get('latest', { stats: stats({ latest: [race({ date: '2026-10-28' })] }) }));
   assert.equal(get('latest', { stats: stats({ latest: [race({ date: '2026-10-27' })] }) }), undefined);
 });
@@ -97,8 +97,8 @@ test('rule 7: ahead of last year', () => {
 });
 
 test('rule 8: late in a light week', () => {
-  check(get('weeklow', { mi: mi({ dow: 5 }) }), 'worried', ['5 miles so far this week. Usually 20.7. Walkies?',
-    '5 miles this week. We usually do 20.7. Run soon?', "5 miles this week, 20.7 usually. I'm ready!"]);
+  check(get('weeklow', { mi: mi({ dow: 5 }) }), 'worried', ['5 miles so far this week. Usually 20.7. WOOF?',
+    '5 miles this week. We usually do 20.7. Mrr?', "5 miles this week, 20.7 usually. WUF WUF!"]);
 });
 
 test('rule 8 edges: the last two days, under 60% of the usual', () => {
@@ -108,8 +108,8 @@ test('rule 8 edges: the last two days, under 60% of the usual', () => {
 });
 
 test('rule 9: behind last year', () => {
-  check(get('yearbehind'), 'worried', ["23 miles behind this date last year. Let's go!", '23 miles behind this date last year. Catch up?',
-    '23 miles behind this date last year. Sniff\u2026']);
+  check(get('yearbehind'), 'worried', ["23 miles behind this date last year. WOOF!", '23 miles behind this date last year. Hmm?',
+    '23 miles behind this date last year. Whine\u2026']);
 });
 
 test("rules 7 and 9 need last year's runs", () => {
@@ -120,8 +120,8 @@ test("rules 7 and 9 need last year's runs", () => {
 });
 
 test('rule 10: no run today', () => {
-  check(get('norun', { mi: mi({ runsToday: 0 }) }), 'eager', ['No run yet today! Walkies? Please?', "No run yet today. I'll get my leash!",
-    "No run yet today! Shoes on? Let's go!"]);
+  check(get('norun', { mi: mi({ runsToday: 0 }) }), 'eager', ['No run yet today! WOOF? WOOF?', "No run yet today. WUF WUF! Leash!",
+    "No run yet today! Shoes? WUF WUF!"]);
 });
 
 test('rule 10 gives way to rule 8', () => {
@@ -130,23 +130,23 @@ test('rule 10 gives way to rule 8', () => {
 });
 
 test('rule 11: the race after next', () => {
-  check(get('after'), 'curious', ['And then? Harbor Half, Jan 17!', 'Then: Harbor Half, Jan 17! Ooh?', 'After that? Harbor Half, Jan 17!']);
+  check(get('after'), 'curious', ['And then? Harbor Half, Jan 17!', 'Then: Harbor Half, Jan 17! HMM?', 'After that? Harbor Half, Jan 17!']);
 });
 
 test('rule 12: the totals', () => {
-  check(get('totals'), 'curious', ['20 races finished! 2 on an age-group podium!', '20 races done, 2 age-group podiums! Wow!',
+  check(get('totals'), 'curious', ['20 races finished! 2 on an age-group podium!', '20 races done, 2 age-group podiums! WOOF!',
     '20 races finished! 2 age-group podiums, too!']);
-  check(get('totals', { stats: stats({ podiums: 0 }) }), 'curious', ['20 races finished!', '20 races done! Wow!', '20 races finished! Tail wags!']);
-  check(get('totals', { stats: stats({ count: 1, podiums: 0 }) }), 'curious', ['1 race finished!', '1 race done! Wow!', '1 race finished! Tail wags!']);
+  check(get('totals', { stats: stats({ podiums: 0 }) }), 'curious', ['20 races finished!', '20 races done! WOOF!', '20 races finished! WUF WUF!']);
+  check(get('totals', { stats: stats({ count: 1, podiums: 0 }) }), 'curious', ['1 race finished!', '1 race done! WOOF!', '1 race finished! WUF WUF!']);
   // One of each: singular in every wording.
   check(get('totals', { stats: stats({ count: 1, podiums: 1 }) }), 'curious', ['1 race finished! 1 on an age-group podium!',
-    '1 race done, 1 age-group podium! Wow!', '1 race finished! 1 age-group podium, too!']);
+    '1 race done, 1 age-group podium! WOOF!', '1 race finished! 1 age-group podium, too!']);
 });
 
 test('rule 13: nothing else to say', () => {
   const out = lines({ mi: mi({ week: 20.7, lytd: 1098 }), stats: stats({ count: 0, podiums: 0, latest: [] }), up: [] });
   assert.equal(out.length, 1);
-  check(out[0], 'asleep', ['All quiet. Nap time.', 'All quiet\u2026 zzz.', 'All quiet. Wake me for a run.']);
+  check(out[0], 'asleep', ['All quiet. Nap. Zzz.', 'All quiet\u2026 ZZZ.', 'All quiet. Wake me for a run.']);
   assert.ok(out[0].ways.every((w) => w.every((p) => !p.tone)));
 });
 
@@ -167,12 +167,12 @@ test('km', () => {
     get('weekover', { mi: km({ week: 22.4 }) }), get('yearahead', { mi: km({ lytd: 1075 }) }),
     get('weeklow', { mi: km({ dow: 5 }) }), get('yearbehind', { mi: km({}) }),
   ];
-  assert.deepEqual(sayAll(all[0]), ['22.4 km this week, 1.7 over your usual! Wow!', '1.7 over your usual this week! 22.4 km!',
-    '22.4 km this week! 1.7 over usual. Tail wags!']);
-  assert.deepEqual(sayAll(all[2]), ['5 km so far this week. Usually 20.7. Walkies?', '5 km this week. We usually do 20.7. Run soon?',
-    "5 km this week, 20.7 usually. I'm ready!"]);
-  assert.deepEqual(sayAll(all[3]), ["23 km behind this date last year. Let's go!", '23 km behind this date last year. Catch up?',
-    '23 km behind this date last year. Sniff\u2026']);
+  assert.deepEqual(sayAll(all[0]), ['22.4 km this week, 1.7 over your usual! WOOF!', '1.7 over your usual this week! 22.4 km!',
+    '22.4 km this week! 1.7 over usual. WUF WUF!']);
+  assert.deepEqual(sayAll(all[2]), ['5 km so far this week. Usually 20.7. WOOF?', '5 km this week. We usually do 20.7. Mrr?',
+    "5 km this week, 20.7 usually. WUF WUF!"]);
+  assert.deepEqual(sayAll(all[3]), ["23 km behind this date last year. WOOF!", '23 km behind this date last year. Hmm?',
+    '23 km behind this date last year. Whine\u2026']);
   assert.deepEqual(sayAll(all[1]), [`${fmt0(1098)} km this year! 23 ahead of last year!`, `23 ahead of last year! ${fmt0(1098)} km so far!`,
     `We're 23 ahead of last year! ${fmt0(1098)} km!`]);
   for (const l of all) for (const text of sayAll(l)) assert.doesNotMatch(text, /miles/);
@@ -180,21 +180,21 @@ test('km', () => {
 
 test('a name with its own stop gets no second one', () => {
   const named = { stats: stats({ latest: [race({ n: 'Run the Mile.', t: 0 })] }) };
-  assert.deepEqual(sayAll(get('latest', named)), ['Run the Mile. Good run!', 'Run the Mile. You flew!', 'Run the Mile. Proud pup!']);
+  assert.deepEqual(sayAll(get('latest', named)), ['Run the Mile. WOOF!', 'Run the Mile. ZOOM!', 'Run the Mile. AWOO!']);
   assert.deepEqual(sayAll(get('raceday', { up: soon('2026-11-27', { n: 'Is it on?', time: null }) })),
-    ['Race day! Is it on?', 'Race day!! Is it on?', "It's today! Is it on?"]);
+    ['Race day! Is it on?', 'Race day!! Is it on?', "YIP! Today! Is it on?"]);
 });
 
 test('a long name is cut in his line', () => {
   const n = 'The Orchard And Harbor Invitational Race';
   assert.equal(n.length, 40);
   const cut = `${n.slice(0, 28)}…`;
-  assert.deepEqual(sayAll(get('soon', { up: soon('2026-11-29', { n }) })), [`${cut} is on Sunday! Ooh!`, `${cut}: Sunday! So soon!`]);
+  assert.deepEqual(sayAll(get('soon', { up: soon('2026-11-29', { n }) })), [`${cut} is on Sunday! YIP!`, `${cut}: Sunday! WUF WUF!`]);
   assert.deepEqual(sayAll(get('latest', { stats: stats({ latest: [race({ n })] }) })),
-    [`${cut} in 21:02! Good run!`, `${cut}, 21:02! You flew!`, `${cut}: 21:02! Proud pup!`]);
+    [`${cut} in 21:02! WOOF!`, `${cut}, 21:02! ZOOM!`, `${cut}: 21:02! AWOO!`]);
   // The ellipsis ends the sentence: no stop after it.
   assert.deepEqual(sayAll(get('latest', { stats: stats({ latest: [race({ n, t: 0 })] }) })),
-    [`${cut} Good run!`, `${cut} You flew!`, `${cut} Proud pup!`]);
+    [`${cut} WOOF!`, `${cut} ZOOM!`, `${cut} AWOO!`]);
 });
 
 test('races still loading: no race lines, and no "No races"', () => {
@@ -229,21 +229,21 @@ test('the check hook', () => {
 test('a race with no name still gets its lines', () => {
   for (const n of [undefined, '']) {
     const bare = (date) => [{ ...UP[0], date, time: undefined, n }, { ...UP[1], n }];
-    assert.deepEqual(sayAll(get('raceday', { up: bare('2026-11-27') })), ['Race day! Your next race!', 'Race day!! Your next race!', "It's today! Your next race!"]);
-    assert.deepEqual(sayAll(get('soon', { up: bare('2026-11-29') })), ['Your next race is on Sunday! Ooh!', 'Your next race: Sunday! So soon!']);
+    assert.deepEqual(sayAll(get('raceday', { up: bare('2026-11-27') })), ['Race day! Your next race!', 'Race day!! Your next race!', "YIP! Today! Your next race!"]);
+    assert.deepEqual(sayAll(get('soon', { up: bare('2026-11-29') })), ['Your next race is on Sunday! YIP!', 'Your next race: Sunday! WUF WUF!']);
     assert.deepEqual(sayAll(get('after', { up: bare('2026-11-29') })),
-      ['And then? A race, Jan 17!', 'Then: A race, Jan 17! Ooh?', 'After that? A race, Jan 17!']);
-    assert.deepEqual(sayAll(get('latest', { stats: stats({ latest: [race({ n, t: 0 })] }) })), ['A race! Good run!', 'A race! You flew!', 'A race! Proud pup!']);
+      ['And then? A race, Jan 17!', 'Then: A race, Jan 17! HMM?', 'After that? A race, Jan 17!']);
+    assert.deepEqual(sayAll(get('latest', { stats: stats({ latest: [race({ n, t: 0 })] }) })), ['A race! WOOF!', 'A race! ZOOM!', 'A race! AWOO!']);
   }
 });
 
 test('a long name is cut between whole characters, emoji included', () => {
   const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}';
   const n = `${'a'.repeat(27)}${family}tail`;
-  assert.equal(say(get('latest', { stats: stats({ latest: [race({ n, t: 0 })] }) })), `${'a'.repeat(27)}${family}\u2026 Good run!`);
+  assert.equal(say(get('latest', { stats: stats({ latest: [race({ n, t: 0 })] }) })), `${'a'.repeat(27)}${family}\u2026 WOOF!`);
   // 28 whole characters are not cut, however many code points they take.
   const whole = family.repeat(28);
-  assert.equal(say(get('latest', { stats: stats({ latest: [race({ n: whole, t: 0 })] }) })), `${whole}! Good run!`);
+  assert.equal(say(get('latest', { stats: stats({ latest: [race({ n: whole, t: 0 })] }) })), `${whole}! WOOF!`);
 });
 
 test('only the year is ever "behind", and he never scolds', () => {
@@ -354,14 +354,16 @@ test('every wording fits the cap, with the worst inputs, in miles and in km', ()
 test('every bark is a real frame, and the picker never repeats', () => {
   const frames = new Set(SHEETS.barks.frames);
   assert.deepEqual(Object.keys(BARKS), ['happy', 'thrilled', 'eager', 'curious', 'worried', 'asleep']);
-  assert.deepEqual(BARKS.asleep, []);
+  assert.deepEqual(BARKS.asleep, ['zzz']);   // v64: the quiet line, always alone, has its sticker too
   for (const names of [...Object.values(BARKS), ...Object.values(BARK_FOR)]) for (const n of names) assert.ok(frames.has(n), n);
-  // Every frame of the sheet is a bark of some mood or line.
-  assert.deepEqual([...frames].sort(), [...new Set([...Object.values(BARKS), ...Object.values(BARK_FOR)].flat())].sort());
+  // Every frame of the sheet is a bark of some mood or line, or a shaking bark's second frame (never picked itself).
+  const picked = [...new Set([...Object.values(BARKS), ...Object.values(BARK_FOR)].flat())];
+  for (const n of picked) if (Object.hasOwn(BARK_SHAKE, n)) assert.ok(frames.has(BARK_SHAKE[n]), BARK_SHAKE[n]);
+  assert.ok(Object.values(BARK_SHAKE).every((b) => !picked.includes(b)));
+  assert.deepEqual([...frames].sort(), [...picked, ...Object.values(BARK_SHAKE)].sort());
   const sets = [...Object.entries(BARKS).map(([mood, set]) => [mood, null, set]),
     ...Object.entries(BARK_FOR).map(([key, set]) => ['happy', key, set])];
   for (const [mood, key, set] of sets) {
-    if (!set.length) { assert.equal(pickBark(mood, key, null), null, mood); continue; }
     let last = null; const got = new Set();
     for (let k = 0; k < 300; k++) {
       const b = pickBark(mood, key, last);
@@ -374,11 +376,15 @@ test('every bark is a real frame, and the picker never repeats', () => {
   // The injected number picks: 0 is the first of the others.
   assert.equal(pickBark('happy', null, null, () => 0), 'woof');
   assert.equal(pickBark('happy', null, 'woof', () => 0), 'arf');
-  assert.equal(pickBark('worried', null, 'huff', () => 0.99), 'mm');
+  assert.equal(pickBark('worried', null, 'whine', () => 0.99), 'mm');
+  // One bark: it is the one every time, even straight after itself.
+  assert.equal(pickBark('asleep', null, 'zzz', () => 0.99), 'zzz');
+  // A mood with none: no sticker.
+  assert.equal(pickBark('nobody', null, null), null);
 });
 
 test('a line with barks of its own uses them in place of its mood\'s', () => {
-  BARK_FOR.__test = ['ooh'];
-  try { assert.equal(pickBark('happy', '__test', 'ooh'), 'ooh'); assert.equal(pickBark('happy', '__test', null), 'ooh'); }
+  BARK_FOR.__test = ['hmm'];
+  try { assert.equal(pickBark('happy', '__test', 'hmm'), 'hmm'); assert.equal(pickBark('happy', '__test', null), 'hmm'); }
   finally { delete BARK_FOR.__test; }
 });

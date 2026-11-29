@@ -163,9 +163,9 @@ test('a press shows a new bark; a redraw keeps the one showing', () => {
   assert.equal(onLines(s, raw, false, () => 0.99).bark, 'woof');        // also under Reduce Motion
   const two = onPress(s, raw, true, () => 0);
   assert.equal(two.key, 'b');
-  assert.equal(two.bark, 'yip');                                        // a new line: a thrilled bark
-  assert.equal(onPress(two, raw, true, () => 0).bark, null);            // asleep has none
-  // Back to the first line later: shown afresh, so it barks again, with one of that mood's barks (the asleep line between has none).
+  assert.equal(two.bark, 'zoom');                                       // a new line: a thrilled bark
+  assert.equal(onPress(two, raw, true, () => 0).bark, 'zzz');           // asleep has its rising ZZZ (v64)
+  // Back to the first line later: shown afresh, so it barks again, with one of that mood's barks.
   const again = onPress(onPress(two, raw, true, () => 0), raw, true, () => 0);
   assert.equal(again.key, 'a');
   assert.ok(['woof', 'arf'].includes(again.bark));
@@ -174,9 +174,15 @@ test('a press shows a new bark; a redraw keeps the one showing', () => {
 test('one line: a press does nothing, so its sticker never repeats', () => {
   const one = [line('a', 'Only.', 'worried')];
   const s = onLines(START, one, true, () => 0);
-  assert.equal(s.bark, 'huff');
+  assert.equal(s.bark, 'whine');
   assert.equal(onPress(s, one, true, () => 0.99), s);
-  assert.equal(onLines(s, one, true, () => 0.99).bark, 'huff');
+  assert.equal(onLines(s, one, true, () => 0.99).bark, 'whine');
+});
+
+test('the quiet line, always alone, has its ZZZ sticker when it is shown (v64)', () => {
+  const s = onLines(START, [line('quiet', 'All quiet.', 'asleep')], true, () => 0.5);
+  assert.equal(s.bark, 'zzz');
+  assert.equal(onLines(s, [line('quiet', 'All quiet.', 'asleep')], true, () => 0.5).bark, 'zzz');   // a redraw keeps it
 });
 
 test('a bark due before the strip was measured shows for what is left of its 1600 ms', () => {
@@ -189,5 +195,5 @@ test('a bark due before the strip was measured shows for what is left of its 160
 test('the first line of a load has its bark in state before anything is measured (x is still null)', () => {
   const s = onLines(START, [line('a', 'First.', 'eager')], true, () => 0);
   assert.equal(s.x, null);
-  assert.equal(s.bark, 'ruff');
+  assert.equal(s.bark, 'wuf');
 });

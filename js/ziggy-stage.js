@@ -3,7 +3,7 @@
 // rest of this file turns that state into nodes. Nothing here is stored: a reload starts from the first line.
 import { h, motionOK } from './dom.js';
 import {
-  SHEETS, FRAME_MOUTH, FRAME_KNOT, PROP_MID, SLEEP_TOP, ZEES, anchorOf, shortFrom, shortFrame, framePos, sheetUrl, headAt, facesLeft, liftOf, barkPlace, BARK_SIZE,
+  SHEETS, FRAME_MOUTH, FRAME_KNOT, PROP_MID, SLEEP_TOP, ZEES, anchorOf, shortFrom, shortFrame, framePos, sheetUrl, headAt, facesLeft, liftOf, barkPlace, BARK_SIZE, BARK_SHAKE,
 } from './ziggy-frames.js';
 import { sprite, setFrame } from './ziggy.js';
 import { wordsFor, pickBark } from './ziggy-says.js';
@@ -335,6 +335,15 @@ function showBark() {
   // Not measured yet: barkAt stays, and fit() calls this again once the strip has a width.
   if (s.x === null || !strip.clientWidth) return;
   setFrame(barkPic, 'barks', s.bark);
+  // A shaking bark (v64): its two frames, for the CSS to swap (only without Reduce Motion).
+  const shake = BARK_SHAKE[s.bark];
+  barkPic.classList.toggle('shake', !!shake);
+  if (shake) {
+    for (const [v, name] of [['--bark-a', s.bark], ['--bark-b', shake]]) {
+      const { x, y } = framePos('barks', name);
+      barkPic.style.setProperty(v, `-${x}px -${y}px`);
+    }
+  }
   placeBark();
   el.dataset.bark = s.bark;
   barkPic.classList.remove('pop');
@@ -354,6 +363,7 @@ function hideBark() {
   barkTimer = null;
   barkAt = null;
   if (el) el.dataset.bark = '';
+  barkPic?.classList.remove('shake');
 }
 
 // He is interrupted (a new line, a press, a reset, Reduce Motion, the tab shown again): nothing slides, he stands

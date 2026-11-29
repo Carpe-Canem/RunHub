@@ -258,8 +258,13 @@ button.zs-say { cursor: pointer; }
 /* The bark sticker (v58): a pixel sticker on the strip in front of his face, set by the script; never part of the line. */
 .zs-bark { position: absolute; pointer-events: none; z-index: 2; }
 .zs[data-bark=""] .zs-bark { display: none; }
-@media (prefers-reduced-motion: no-preference) { .zs-bark.pop { animation: zs-pop .2s steps(2, jump-none); } }
+@media (prefers-reduced-motion: no-preference) {
+  .zs-bark.pop { animation: zs-pop .2s steps(2, jump-none); }
+  /* v64: a shaking bark swaps its two frames (--bark-a, --bark-b, set by the script) while it is up. */
+  .zs-bark.pop.shake { animation: zs-pop .2s steps(2, jump-none), zs-shake .24s infinite; }
+}
 @keyframes zs-pop { from { transform: translateY(3px); opacity: 0; } }
+@keyframes zs-shake { 0%, 49.9% { background-position: var(--bark-a); } 50%, 100% { background-position: var(--bark-b); } }
 .zs-taut { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
 .zs-dog .zg-hub { position: relative; }
 .zs-more .zs-dog { cursor: pointer; }
@@ -456,7 +461,7 @@ button.zs-say { cursor: pointer; }
 .zg-props { width: 16px; height: 16px; }
 .zg-rope { width: 1024px; height: 5px; }
 .zg-ropes { width: 48px; height: 48px; }
-.zg-barks { width: 40px; height: 10px; }
+.zg-barks { width: 57px; height: 15px; }
 .zg-note { display: flex; align-items: flex-end; gap: 12px; }
 .zg-note > :last-child { margin-bottom: 0; min-width: 0; }
 

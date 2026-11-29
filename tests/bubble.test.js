@@ -96,3 +96,18 @@ test('the focus ring is amber and stands clear of the pointer', () => {
   assert.equal(ringRules.length, 3, ringRules.join('\n'));
   assert.deepEqual(decls(rule('.zs[data-mood="thrilled"] .zs-say:focus-visible')), { 'outline-color': 'var(--tx)' });
 });
+
+// v64, Big bark: the stickers' box is the barks cell, and the shake swaps two frames only without Reduce Motion.
+test('the bark sticker is one barks cell, and its shake is off under reduced motion', async () => {
+  const { SHEETS } = await import('../js/ziggy-frames.js');
+  const [w, h] = SHEETS.barks.cell;
+  assert.deepEqual(decls(rule('.zg-barks')), { width: `${w}px`, height: `${h}px` });
+  const at = css.findIndex((l) => l.trim().startsWith('.zs-bark.pop.shake {'));
+  assert.ok(at > 0, 'a shake rule');
+  assert.equal(css.filter((l) => l.includes('zs-shake') && !l.startsWith('@keyframes')).length, 1, 'one rule runs the shake');
+  const open = css.slice(0, at).findLastIndex((l) => /^\S/.test(l));
+  assert.ok(css[open].startsWith('@media (prefers-reduced-motion: no-preference) {'), 'the shake is inside the no-preference block');
+  // The pop runs too: the shake rule names both, as one animation list.
+  assert.match(css[at], /animation: zs-pop .+\), zs-shake [^;]+ infinite;/);
+  assert.match(rule('@keyframes zs-shake'), /var\(--bark-a\).*var\(--bark-b\)/);
+});
