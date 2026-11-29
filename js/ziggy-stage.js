@@ -428,11 +428,11 @@ function type() {
 // The typing carries on from s.typed characters.
 const typeOn = () => { t0 = performance.now() - ((s.typed + 0.5) / Math.max(1, s.len)) * TYPE_MS; };
 
-// One run through a list of [frame, ms], then done.
+// One run through a list of [frame, ms, up?], then done.
 function pose(seq, done) {
   const at = (k) => {
     if (k >= seq.length) { done(); return; }
-    frame(seq[k][0]);
+    frame(seq[k][0], seq[k][2] ?? 0);
     after(seq[k][1], () => at(k + 1));
   };
   at(0);

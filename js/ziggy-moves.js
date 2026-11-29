@@ -19,6 +19,7 @@ export const MARGIN = 48;      // a trip goes at least this far
 export const MIN_ROOM = 96;    // on a narrower strip he stays put
 export const MS_PER_PX = 5.5;  // a walk's pace
 
+export const HOP = 3;           // eager's spring: px off the ground at the top
 const times = (n, ...pair) => Array.from({ length: n }, () => pair).flat();
 const breathe = (ms) => times(2, ['asleep-breathe', ms], ['asleep', ms]);
 const talk = (m) => [[m, TALK_MS], [`${m}-talk`, TALK_MS]];
@@ -47,7 +48,11 @@ const MOVES = {
     blink: blink('thrilled'), ear: ear('thrilled'), tail: tail('thrilled'),
   },
   eager: {
-    talk: talk('eager'), mood: times(10, ['eager-trot', 150], ['eager', 150]),
+    // v68, the owner's pick A (spring): on four paws he dips on his legs and springs up on the spot, three times, his
+    // tail flicking as he leaves the ground (the third item: px off the ground, as a pounce's arc).
+    talk: talk('eager'),
+    mood: times(3, ['eager', 120], ['eager-dip1', 80], ['eager-dip2', 140], ['eager-dip1', 80], ['eager', 80],
+      ['eager-tail', 180, HOP], ['eager', 240]),
     blink: blink('eager'), ear: ear('eager'), tail: tail('eager'),
   },
   curious: {
@@ -68,7 +73,7 @@ const MOVES = {
   },
 };
 
-// [[frame, ms], ...] for 'talk' (one cycle, repeated while the line types), 'mood' or a fidget but 'wander'.
+// [[frame, ms], ...] (a step may carry a third item, px off the ground) for 'talk' (one cycle, repeated while the line types), 'mood' or a fidget but 'wander'.
 export function steps(mood, move) {
   if (!Object.hasOwn(MOVES, mood) || !Object.hasOwn(MOVES[mood], move)) throw new Error(`${mood} has no move called "${move}"`);
   return MOVES[mood][move].map((step) => [...step]);

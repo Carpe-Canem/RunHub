@@ -130,7 +130,7 @@ test('travel times', () => {
   assert.equal(travelMs(5000, 'run'), 1200);
 });
 
-test('the awake moods walk and gallop on their own frames, never the borrowed trot (v53)', () => {
+test('the awake moods walk and gallop on their own frames, never eager\'s own frames (v53; v68 retired the trot)', () => {
   const WALK = ['happy-walk1', 'happy-walk2', 'happy-walk3', 'happy-walk4'];
   const RUN = ['happy-run1', 'happy-run2', 'happy-run3'];
   assert.deepEqual(Object.keys(GAITS), ['happy', 'thrilled', 'eager', 'curious']);
@@ -139,7 +139,7 @@ test('the awake moods walk and gallop on their own frames, never the borrowed tr
     const seen = { walk: 0, run: 0 };
     for (const name of ['stroll', 'dash', 'potter']) for (let i = 0; i < 40; i++) {
       for (const { travel: t } of planActivity(mood, name, { x: 150, room: 312, rnd }).filter((s) => s.travel)) {
-        assert.ok(!t.frames.includes('eager-trot'), `${mood} ${name}`);
+        assert.ok(!t.frames.some((f) => f.startsWith('eager')), `${mood} ${name}`);
         if (t.frameMs === 150) { assert.deepEqual(t.frames, WALK); seen.walk++; }
         else { assert.equal(t.frameMs, 90); assert.deepEqual(t.frames, RUN); seen.run++; }
       }

@@ -105,8 +105,9 @@ test('every talking, blink and ear frame differs from its still only in a small 
   // Measured from the rebuilt frames as drawn (rebuild batch 1, 2026-11-29): the widest mouth is thrilled's (10 × 6),
   // the widest pair of eyes 13 wide, and eager's blink 8 rows tall (the lid line sits on the eye's bottom row and lays
   // a row of gloss under it, so the box runs a row past the eye; the happy and thrilled blinks stay within 6 rows); the longest ear curious's (14 × 15). Curious has his
-  // head cocked, so one eye sits above the other and his blink spans 13 × 9.
-  const LIMIT = { talk: [10, 6], blink: [13, 6], 'eager-blink': [13, 8], ear: [14, 15], 'curious-blink': [13, 9] };
+  // head cocked, so one eye sits above the other and his blink spans 13 × 9. v68: eager's stand pants with his tongue
+  // hanging below his jaw, so his shut talking mouth differs over 8 × 7 (the tongue's tip is the seventh row).
+  const LIMIT = { talk: [10, 6], 'eager-talk': [10, 7], blink: [13, 6], 'eager-blink': [13, 8], ear: [14, 15], 'curious-blink': [13, 9] };
   for (const name of HUB) {
     const [mood, move] = name.split('-');
     if (!LIMIT[move]) continue;
@@ -315,7 +316,7 @@ const eyeKey = (sheet, name) => (sheet === 'hub' ? name : `${sheet}/${name}`);
 const OPEN_EYES = {
   happy: 2, 'happy-talk': 2, 'happy-ear': 2, 'happy-wag': 2, 'happy-blink': 0, 'happy-yawn': 0, 'happy-shake1': 0, 'happy-shake2': 0, 'happy-tilt': 2,
   thrilled: 2, 'thrilled-talk': 2, 'thrilled-wag': 2, 'thrilled-blink': 0, 'thrilled-ear': 2,
-  eager: 2, 'eager-talk': 2, 'eager-trot': 2, 'eager-blink': 0, 'eager-ear': 2, 'eager-tail': 2,
+  eager: 2, 'eager-talk': 2, 'eager-dip1': 2, 'eager-blink': 0, 'eager-ear': 2, 'eager-tail': 2,
   curious: 2, 'curious-talk': 2, 'curious-tilt': 2, 'curious-blink': 0, 'curious-ear': 2,
   worried: 2, 'worried-talk': 2, 'worried-low': 2, 'worried-glance': 2,
   asleep: 0, 'asleep-breathe': 0, 'asleep-ear': 0, 'asleep-paw': 0,
@@ -328,6 +329,8 @@ const OPEN_EYES = {
   'happy-lie': 2, 'happy-lie-blink': 0, 'happy-nap1': 0, 'happy-nap2': 0, 'happy-dream1': 0, 'happy-dream2': 0,
   'happy-roll1': 0, 'happy-roll2': 0, 'happy-roll3': 0,
   'worried-pace1': 2, 'worried-pace2': 2, 'worried-pace3': 2, 'worried-pace4': 2,
+  // v68: eager's deeper dip (the new stand, both eyes open)
+  'eager-dip2': 2,
   // batch 7: the side dog, sitting by an empty list with both eyes open, napping with them shut
   'side/sit': 2, 'side/nap': 0,
 };

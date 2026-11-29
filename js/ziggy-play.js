@@ -47,7 +47,7 @@ const PACE = {
 };
 
 // The frames of a trip, by mood and pace. Drawn from the happy dog (v53) and used by the awake moods; worried paces on
-// a head-low walk of its own (PACING, v57) and asleep never travels. Eager keeps its own trot for its mood movement.
+// a head-low walk of its own (PACING, v57) and asleep never travels. Eager's spring (v68) is its mood movement, never a gait.
 const WALK = ['happy-walk1', 'happy-walk2', 'happy-walk3', 'happy-walk4'];
 const RUN = ['happy-run1', 'happy-run2', 'happy-run3'];
 export const GAITS = Object.fromEntries(['happy', 'thrilled', 'eager', 'curious'].map((m) => [m, { walk: WALK, run: RUN }]));

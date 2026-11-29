@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SHEETS } from '../js/ziggy-frames.js';
 import {
-  TYPE_MS, TALK_MS, MOOD_MS, FIDGETS, steps, typedCount, carryTyped,
+  TYPE_MS, TALK_MS, MOOD_MS, FIDGETS, HOP, steps, typedCount, carryTyped,
   splitParts, lengthOf, keepLine, canFidget, wanderTo,
 } from '../js/ziggy-moves.js';
 
@@ -13,6 +13,20 @@ const frames = (seq) => seq.map(([f]) => f);
 
 test('the timings', () => {
   assert.deepEqual([TYPE_MS, TALK_MS, MOOD_MS], [1500, 130, 3200]);
+});
+
+test("eager's movement is the spring (v68, the owner's pick A): dip, deeper, dip, then up off the ground, three times", () => {
+  const seq = steps('eager', 'mood');
+  const one = [['eager', 120], ['eager-dip1', 80], ['eager-dip2', 140], ['eager-dip1', 80], ['eager', 80],
+    ['eager-tail', 180, HOP], ['eager', 240]];
+  assert.deepEqual(seq, [...one, ...one, ...one]);
+  assert.equal(HOP, 3);
+  // only the spring leaves the ground: no other move of any mood carries a lift
+  for (const mood of MOODS) for (const move of ['talk', 'mood', ...FIDGETS[mood].filter((f) => f !== 'wander')]) {
+    for (const step of steps(mood, move)) {
+      assert.ok(step.length === 2 || (mood === 'eager' && move === 'mood' && step[0] === 'eager-tail'), `${mood} ${move}`);
+    }
+  }
 });
 
 test('every mood has a set of fidgets, and each is a move it has', () => {

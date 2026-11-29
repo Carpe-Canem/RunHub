@@ -24,7 +24,7 @@ test('a frame sits at its place in the list, eight to a row on the hub sheet', (
 });
 
 test('the hub sheet is 896 × 792 with 71 frames, the side sheet 96 × 40 with two, the props 96 × 32 with twelve, the barks 228 × 45 with twelve', () => {
-  assert.equal(SHEETS.hub.frames.length, 71);
+  assert.equal(SHEETS.hub.frames.length, 72);
   assert.deepEqual(sheetSize('hub'), { w: 896, h: 792 });
   assert.equal(SHEETS.props.frames.length, 12);
   assert.deepEqual(sheetSize('props'), { w: 96, h: 32 });
@@ -37,7 +37,7 @@ test('the hub sheet is 896 × 792 with 71 frames, the side sheet 96 × 40 with t
 });
 
 test('every mood has a still and a movement, and a talking frame unless it is asleep', () => {
-  const MOVE = { happy: 'wag', thrilled: 'wag', eager: 'trot', curious: 'tilt', worried: 'low', asleep: 'breathe' };
+  const MOVE = { happy: 'wag', thrilled: 'wag', eager: 'dip1', curious: 'tilt', worried: 'low', asleep: 'breathe' };
   for (const mood of MOODS) {
     assert.ok(SHEETS.hub.frames.includes(mood), `${mood} has a still`);
     assert.ok(SHEETS.hub.frames.includes(`${mood}-${MOVE[mood]}`), `${mood} has its movement`);
@@ -83,7 +83,7 @@ test('a frame\'s head point: its own, else its mood\'s still, mirrored when flip
     assert.ok(SHEETS.hub.frames.includes(name), name);
     assert.ok(Number.isInteger(x) && x >= 0 && x < SHEETS.hub.cell[0], `${name}: ${x}`);
   }
-  assert.equal(headAt('eager-trot', false), FRAME_HEAD['eager-trot'] ?? HEAD.eager);
+  assert.equal(headAt('eager-dip1', false), FRAME_HEAD['eager-dip1'] ?? HEAD.eager);
   assert.equal(headAt('happy', false), HEAD.happy);
   assert.equal(headAt('happy', true), (SHEETS.hub.cell[0] - 1) - HEAD.happy);
   assert.equal(headAt('happy-look1', true), 46);
@@ -95,7 +95,7 @@ test('a frame\'s head point: its own, else its mood\'s still, mirrored when flip
 
 test('worried and asleep frames face left, the rest right', () => {
   for (const name of SHEETS.hub.frames) assert.equal(facesLeft(name), /^(worried|asleep)/.test(name), name);
-  assert.deepEqual(['worried-glance', 'asleep-paw', 'eager-trot', 'happy-look1'].map(facesLeft), [true, true, false, false]);
+  assert.deepEqual(['worried-glance', 'asleep-paw', 'eager-dip1', 'happy-look1'].map(facesLeft), [true, true, false, false]);
 });
 
 test('the walk and the gallop go on the end of the hub sheet (v53), each with its own head point', () => {
@@ -112,7 +112,7 @@ test('a lifted frame: off the ground by a few px, nothing else is', () => {
     assert.equal(liftOf(name), px);
   }
   assert.equal(liftOf('happy'), 0);
-  assert.equal(liftOf('eager-trot'), 0);
+  assert.equal(liftOf('eager-dip1'), 0);
   // The bound: in the gallop he leaves the ground at the tuck, and his walk bobs a pixel (owner's pick C, 2026-11-28).
   // Rebuild batch 3 (the owner, 2026-11-29): the new tuck 8 and the full stretch 6 keep his head near level.
   assert.deepEqual(FRAME_LIFT, { 'happy-walk2': 1, 'happy-walk4': 1, 'happy-run1': 2, 'happy-run2': 8, 'happy-run3': 6 });
@@ -159,7 +159,8 @@ test('the chew and tug poses go on the end of the hub sheet (v55), with a head p
 test('the rest poses go on the end of the hub sheet (v57), each with a head point; the z\'s on the props sheet', () => {
   const NEW = ['happy-lie', 'happy-lie-blink', 'happy-nap1', 'happy-nap2', 'happy-dream1', 'happy-dream2', 'happy-roll1',
     'happy-roll2', 'happy-roll3', 'worried-pace1', 'worried-pace2', 'worried-pace3', 'worried-pace4'];
-  assert.deepEqual(SHEETS.hub.frames.slice(58), NEW);
+  assert.deepEqual(SHEETS.hub.frames.slice(58, 71), NEW);
+  assert.deepEqual(SHEETS.hub.frames.slice(71), ['eager-dip2']);   // v68, after them: eager's deeper dip
   for (const name of NEW) assert.ok(Object.hasOwn(FRAME_HEAD, name), name);
   for (const name of NEW.filter((n) => n.startsWith('worried'))) assert.ok(facesLeft(name), name);
   assert.deepEqual(SHEETS.props.frames.slice(9), ['zee-s', 'zee-m', 'zee-l']);

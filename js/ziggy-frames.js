@@ -7,7 +7,7 @@ export const SHEETS = {
     frames: [
       'happy', 'happy-talk', 'happy-wag', 'happy-blink', 'happy-ear', 'happy-yawn', 'happy-shake1', 'happy-shake2',
       'happy-tilt', 'thrilled', 'thrilled-talk', 'thrilled-wag', 'thrilled-blink', 'thrilled-ear', 'eager', 'eager-talk',
-      'eager-trot', 'eager-blink', 'eager-ear', 'eager-tail', 'curious', 'curious-talk', 'curious-tilt', 'curious-blink',
+      'eager-dip1', 'eager-blink', 'eager-ear', 'eager-tail', 'curious', 'curious-talk', 'curious-tilt', 'curious-blink',
       'curious-ear', 'worried', 'worried-talk', 'worried-low', 'worried-glance', 'asleep', 'asleep-breathe', 'asleep-ear',
       'asleep-paw', 'happy-sniff1', 'happy-sniff2', 'happy-look1', 'happy-look2', 'happy-scratch1', 'happy-scratch2',
       'happy-walk1', 'happy-walk2', 'happy-walk3', 'happy-walk4', 'happy-run1', 'happy-run2', 'happy-run3', 'happy-bow',
@@ -17,6 +17,9 @@ export const SHEETS = {
       // its wiggle, and the worried head-low walk.
       'happy-lie', 'happy-lie-blink', 'happy-nap1', 'happy-nap2', 'happy-dream1', 'happy-dream2', 'happy-roll1',
       'happy-roll2', 'happy-roll3', 'worried-pace1', 'worried-pace2', 'worried-pace3', 'worried-pace4',
+      // v68, eager stands on four paws and springs (the owner's pick A): the dip took the retired trot's place, the
+      // deeper dip goes here.
+      'eager-dip2',
     ],
   },
   side: { cell: [48, 40], cols: 2, frames: ['sit', 'nap'] },
@@ -73,7 +76,8 @@ export function sheetUrl(sheet, base = import.meta.url) {
 
 // For each mood's still, the x in the cell (px from its left) of the top of his head, read off the grid.
 // The bubble's pointer aims there. Asleep is curled up, so its point is the blaze, not the top of his back.
-// Re-read on the rebuilt stills (rebuild batch 1, 2026-11-29).
+// Re-read on the rebuilt stills (rebuild batch 1, 2026-11-29). v68: eager's new stand is read off the head (its top
+// row, columns 72-79, also holds his tail's tip), which gives 76 again; his dips and wag keep the head's columns.
 export const HEAD = { happy: 72, thrilled: 73, eager: 76, curious: 71, worried: 33, asleep: 41 };
 
 // Frames whose head sits more than 4 px from their mood's still: the middle of the topmost row of the grid, rounded up
