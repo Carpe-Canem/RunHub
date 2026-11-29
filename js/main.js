@@ -133,12 +133,12 @@ function render() {
 
 const RACE_VIEWS = ['hub', 'races', 'race', 'data'];
 
-// null when reading the upcoming races threw: Next start then shows its note and the rest of the hub draws.
+// null when reading the upcoming races threw: Next race then shows its note and the rest of the hub draws.
 function hubUp() {
   try { return nextRows(); } catch (e) { console.error(e); return null; }
 }
 
-// Every second while the hub or Races is on screen: the Next start countdown moves on, and Up next catches up
+// Every second while the hub or Races is on screen: the Next race countdown moves on, and Up next catches up
 // after midnight. One timer: render() starts it when either shows and stops it otherwise, and never restarts a
 // running one (redraws during a sync would keep putting it off).
 let ticker = null;

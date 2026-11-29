@@ -1,4 +1,4 @@
-// What the hub shows: the two mileage tiles, the week's strip, the notes on the rows and the next start's line.
+// What the hub shows: the two mileage tiles, the week's strip, the notes on the rows and the next race's line.
 // Pure: no DOM. mi is from miles() in runs-model.js, stats from hubStats() in races-model.js.
 import { DAY, fmt0, fmt1, plural } from './core.js';
 import { fmtTime } from './races-model.js';

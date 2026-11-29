@@ -1,4 +1,4 @@
-// Hub: the first view, read at a glance. The countdown to the next start, the week's and the year's mileage, the
+// Hub: the first view, read at a glance. The countdown to the next race, the week's and the year's mileage, the
 // week's days, and three rows: the last 13 weeks, the latest results and the personal records.
 import { S, bus, fmt1, dayLabel, units } from './core.js';
 import { $, h, led } from './dom.js';
@@ -11,7 +11,7 @@ import { startText, NOTHING_ON, weekTile, yearTile, weekStrip, rowNotes } from '
 import { ziggyLines, moodCheck } from './ziggy-says.js';
 import { ziggyStage } from './ziggy-stage.js';
 
-// What Next start last drew: {id, kind}, id null for "Nothing on the calendar.", or null when it could not draw.
+// What Next race last drew: {id, kind}, id null for "Nothing on the calendar.", or null when it could not draw.
 let shown = null;
 
 const MILES_DOWN = 'Mileage is not available right now.';
@@ -40,8 +40,8 @@ function setClock(el, cd) {
   else { el.removeAttribute('role'); el.removeAttribute('aria-label'); }
 }
 
-const nextSection = (...kids) => h('section', { id: 'nextStart', class: 'next-start', 'aria-label': 'Next start' },
-  h('p', { class: 'label' }, 'Next start'), kids);
+const nextSection = (...kids) => h('section', { id: 'nextStart', class: 'next-start', 'aria-label': 'Next race' },
+  h('p', { class: 'label' }, 'Next race'), kids);
 
 // up: the upcoming rows, or null when reading them threw.
 function nextStart(up) {
@@ -185,7 +185,7 @@ export function renderHub(cache, races, up) {
     h('div', { class: 'hub-rows' },
       mi ? part(() => weeks(mi, weeksOpen), null) : null,
       stDown ? down(RACES_DOWN) : part(() => raceRows(st, recsOpen), RACES_DOWN)));
-  body.replaceChildren(h('h2', { class: 'vh' }, 'Hub'), next, side);
+  body.replaceChildren(h('h2', { class: 'vh' }, 'Home'), next, side);
   stage(box, miDown ? false : mi, stDown ? false : st, up, !!cache);
   const el = key && box.querySelector(`[data-focus="${key}"]`);
   if (el) el.focus({ preventScroll: true });

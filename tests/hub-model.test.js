@@ -122,7 +122,7 @@ test('row notes: nothing loaded, and no races', () => {
   assert.equal(rowNotes(MI, { ...STATS, records: [] }).records, 'No records yet');
 });
 
-test('next start: day, time and place without dot separators; the year only when it is not this one', () => {
+test('next race: day, time and place without dot separators; the year only when it is not this one', () => {
   const now = new Date(2026, 10, 27);
   assert.equal(startText({ date: '2026-12-12', time: '08:00', place: 'Harbor City' }, now, 'en-US'), 'Sat, Dec 12, 8:00 AM, Harbor City');
   assert.equal(startText({ date: '2026-12-12' }, now, 'en-US'), 'Sat, Dec 12');

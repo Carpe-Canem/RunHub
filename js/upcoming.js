@@ -100,7 +100,7 @@ export function dropLogged(rows, races) {
   return rows.filter((row) => !done.some((r) => r.date === row.date && (row.cls === 'Other' || r.cls === row.cls || sameRace(r, row))));
 }
 
-// What the hub's tick does, given what Next start last drew ({id, kind}, or null when it could not draw).
+// What the hub's tick does, given what Next race last drew ({id, kind}, or null when it could not draw).
 export function tickAction(shown, up, now, hasClock) {
   if (!shown || !Array.isArray(up)) return { do: 'nothing' };
   const r = up[0] || null;

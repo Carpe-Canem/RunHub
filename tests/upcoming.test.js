@@ -172,12 +172,12 @@ test('importUpcoming counts duplicates, finished races and unreadable entries', 
   assert.equal(twice.add.length, 1); assert.equal(twice.dup, 1);
 });
 
-test('tickAction: what the hub tick does with what Next start last drew', () => {
+test('tickAction: what the hub tick does with what Next race last drew', () => {
   const now = new Date(2027, 5, 1, 8, 0);
   const row = { id: 'a', date: '2027-06-05', time: '09:00' };
   const drawn = { id: 'a', kind: 'clock' };
   const none = { do: 'nothing' }, redraw = { do: 'redraw' };
-  assert.deepEqual(tickAction(null, [row], now, true), none, 'Next start could not draw');
+  assert.deepEqual(tickAction(null, [row], now, true), none, 'Next race could not draw');
   assert.deepEqual(tickAction(drawn, null, now, true), none, 'rows could not be read');
   assert.deepEqual(tickAction({ id: null, kind: null }, [], now, false), none, 'still nothing coming up');
   assert.deepEqual(tickAction(drawn, [], now, true), redraw, 'the last race went away');

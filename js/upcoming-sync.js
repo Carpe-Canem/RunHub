@@ -105,7 +105,7 @@ export function upcomingRows(today = isoDay(new Date())) {
   return S.upcoming ? mergeUpcoming(S.upcoming, today) : [];
 }
 
-// What Next start and Up next show: the upcoming rows without the races Strava already has. The export, the
+// What Next race and Up next show: the upcoming rows without the races Strava already has. The export, the
 // Data counts and Remove keep using upcomingRows.
 export function nextRows(today = isoDay(new Date())) {
   return dropLogged(upcomingRows(today), S.races && S.races.races);
