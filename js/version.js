@@ -8,6 +8,7 @@ export const VERSION = versionOf(import.meta.url);
 // Newest first. A new version adds its entry here when it is stamped; tests/versions.test.js checks the top entry
 // is the stamped version.
 export const CHANGES = [
+  { v: '64', date: '2026-11-29', items: ['Ziggy barks like a cartoon dog: big WOOF!s, speedy ZOOM!s, a shaky WUF WUF! and a droopy WHINE, and he snores a ZZZ when all is quiet.'] },
   { v: '63', date: '2026-11-29', items: ['Ziggy\'s bubble is now a dark navy, so it sits back into the page.'] },
   { v: '62', date: '2026-11-29', items: ['"Next start" is now "Next race", and the Hub tab is "Home".', 'Races where you placed in the top three of your age group say so in the list.', 'The race page no longer has Ziggy running under the clock.'] },
   { v: '61', date: '2026-11-28', items: ['Ziggy\'s pointer bounces along with his eager bubble, and there is a little more room between the focus ring and his head.'] },
