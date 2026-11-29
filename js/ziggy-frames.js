@@ -95,19 +95,25 @@ export const FRAME_HEAD = {
   // were. The hold (75) is within 4 of HEAD.happy and its top row is his head, but stays listed with its activity. The
   // pull-back (26) has his head pulled far back; the shake's top row (76) is his flying ear over his head.
   'happy-chew1': 81, 'happy-chew2': 81, 'happy-hold': 75, 'happy-tug1': 78, 'happy-tug2': 26, 'happy-tug3': 76,
-  // v57: lying down (read off the head; on his back, by eye), and the worried walk with its head out in front.
-  'happy-lie': 79, 'happy-lie-blink': 79, 'happy-nap1': 84, 'happy-nap2': 84, 'happy-dream1': 84, 'happy-dream2': 84,
-  'happy-roll1': 86, 'happy-roll2': 88, 'happy-roll3': 88,
-  'worried-pace1': 30, 'worried-pace2': 30, 'worried-pace3': 30, 'worried-pace4': 30,
+  // The rest poses, re-read on the rebuilt frames (rebuild batch 6, 2026-11-29), off the head as the ball poses were:
+  // for the lying frames over the columns from the collar's right edge on (roll1's from column 79: its raised forepaw
+  // stands over the collar), for the worried pace over the 15 columns from his nose. The lie's top row is his head. The
+  // lie (72) and the pace (29-30) are within 4 of their stills' HEAD but stay listed with their activities.
+  'happy-lie': 72, 'happy-lie-blink': 72, 'happy-nap1': 82, 'happy-nap2': 82, 'happy-dream1': 82, 'happy-dream2': 82,
+  'happy-roll1': 80, 'happy-roll2': 81, 'happy-roll3': 81,
+  'worried-pace1': 29, 'worried-pace2': 30, 'worried-pace3': 30, 'worried-pace4': 29,
 };
 
 // The z's while he sleeps (v57, the owner's pick Z3): the top row of his head in the frames he sleeps in, so the z's
 // start just over it whichever way he lies. The asleep frames all share the curl's (re-read on the rebuilt curl,
-// batch 1: its top over his head, columns 22-50, is row 45, as before).
+// batch 1: its top over his head, columns 22-50, is row 45, as before). The naps, dreams and rolls are re-read on the
+// rebuilt frames (rebuild batch 6): the top row over the same head columns as FRAME_HEAD; he lies lower and flatter
+// than v64, so the z's start lower. roll1's is its raised forepaw's top (the grid's top row), which stands over his
+// head: from his skull's top (71) the small z sat on the paw.
 export const SLEEP_TOP = {
   asleep: 45, 'asleep-breathe': 45, 'asleep-paw': 45, 'asleep-ear': 45,
-  'happy-nap1': 56, 'happy-nap2': 56, 'happy-dream1': 54, 'happy-dream2': 56,
-  'happy-roll1': 47, 'happy-roll2': 46, 'happy-roll3': 46,
+  'happy-nap1': 62, 'happy-nap2': 62, 'happy-dream1': 61, 'happy-dream2': 61,
+  'happy-roll1': 58, 'happy-roll2': 67, 'happy-roll3': 67,
 };
 // Each z: its frame, its width, and where its top left sits from his head's top: px away from his face, px up.
 export const ZEES = [['zee-s', 5, 8, 12], ['zee-m', 7, 14, 22], ['zee-l', 9, 21, 34]];

@@ -249,8 +249,12 @@ test('the toy is the rawhide bone and the rope red and cream (owner, 2026-11-28)
 
 test('facing left, his nose is ringed in white as it is facing right, not set in black fur (v57)', () => {
   // The nose's box in each left-facing still (the owner saw a black patch on the muzzle there, 2026-11-28).
-  // Re-read on the rebuilt frames (rebuild batch 1, 2026-11-29).
-  const NOSE = { worried: [26, 29, 59, 61], 'worried-low': [26, 29, 61, 63], asleep: [48, 52, 75, 78] };
+  // Re-read on the rebuilt frames (rebuild batch 1, 2026-11-29). The worried pace (rebuild batch 6): its nose is a
+  // painted 3 x 3 block at the muzzle's front, so its box reads cleanly off each frame.
+  const NOSE = {
+    worried: [26, 29, 59, 61], 'worried-low': [26, 29, 61, 63], asleep: [48, 52, 75, 78],
+    'worried-pace1': [20, 22, 61, 63], 'worried-pace2': [20, 22, 60, 62], 'worried-pace3': [20, 22, 63, 65], 'worried-pace4': [20, 22, 61, 63],
+  };
   for (const [name, [x0, x1, y0, y1]] of Object.entries(NOSE)) {
     const rows = readFrame('hub', name);
     let white = 0, black = 0;
@@ -292,6 +296,8 @@ const REBUILT = [
   'happy-walk1', 'happy-walk2', 'happy-walk3', 'happy-walk4', 'happy-run1', 'happy-run2', 'happy-run3',
   'happy-bow', 'happy-pounce', 'happy-pin', 'happy-carry', 'happy-nudge1', 'happy-nudge2',
   'happy-chew1', 'happy-chew2', 'happy-hold', 'happy-tug1', 'happy-tug2', 'happy-tug3',
+  'happy-lie', 'happy-lie-blink', 'happy-nap1', 'happy-nap2', 'happy-dream1', 'happy-dream2', 'happy-roll1', 'happy-roll2', 'happy-roll3',
+  'worried-pace1', 'worried-pace2', 'worried-pace3', 'worried-pace4',
 ];
 const OPEN_EYES = {
   happy: 2, 'happy-talk': 2, 'happy-ear': 2, 'happy-wag': 2, 'happy-blink': 0, 'happy-yawn': 0, 'happy-shake1': 0, 'happy-shake2': 0, 'happy-tilt': 2,
@@ -305,6 +311,10 @@ const OPEN_EYES = {
   'happy-bow': 2, 'happy-pounce': 2, 'happy-pin': 2, 'happy-carry': 2, 'happy-nudge1': 2, 'happy-nudge2': 2,
   // batch 5: read off the rebuilt chew and tug frames
   'happy-chew1': 2, 'happy-chew2': 2, 'happy-hold': 2, 'happy-tug1': 2, 'happy-tug2': 2, 'happy-tug3': 2,
+  // batch 6: read off the rebuilt rest frames (the naps, dreams and rolls sleep with their eyes shut)
+  'happy-lie': 2, 'happy-lie-blink': 0, 'happy-nap1': 0, 'happy-nap2': 0, 'happy-dream1': 0, 'happy-dream2': 0,
+  'happy-roll1': 0, 'happy-roll2': 0, 'happy-roll3': 0,
+  'worried-pace1': 2, 'worried-pace2': 2, 'worried-pace3': 2, 'worried-pace4': 2,
 };
 const near = (rows, x, y, d, letters) => { for (let j = -d; j <= d; j++) for (let i = -d; i <= d; i++) if (letters.includes(rows[y + j]?.[x + i])) return true; return false; };
 function eyesOf(rows) {
