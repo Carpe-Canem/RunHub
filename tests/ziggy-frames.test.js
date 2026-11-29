@@ -86,7 +86,7 @@ test('a frame\'s head point: its own, else its mood\'s still, mirrored when flip
   assert.equal(headAt('eager-trot', false), FRAME_HEAD['eager-trot'] ?? HEAD.eager);
   assert.equal(headAt('happy', false), HEAD.happy);
   assert.equal(headAt('happy', true), (SHEETS.hub.cell[0] - 1) - HEAD.happy);
-  assert.equal(headAt('happy-look1', true), 48);
+  assert.equal(headAt('happy-look1', true), 46);
   for (const name of SHEETS.hub.frames) {
     const x = headAt(name, true);
     assert.ok(x >= 0 && x < SHEETS.hub.cell[0], name);

@@ -79,7 +79,7 @@ export const HEAD = { happy: 72, thrilled: 73, eager: 76, curious: 71, worried: 
 // Frames whose head sits more than 4 px from their mood's still: the middle of the topmost row of the grid, rounded up
 // (the same rule that gives the stills above). Every other frame uses its mood's HEAD.
 export const FRAME_HEAD = {
-  'happy-look1': 63, 'happy-look2': 59,
+  'happy-look1': 65, 'happy-look2': 61,
   'happy-walk1': 76, 'happy-walk2': 77, 'happy-walk3': 76, 'happy-walk4': 76,
   'happy-run1': 84, 'happy-run2': 84, 'happy-run3': 84,
   // Head down at the ball: the top row there is his back or tail, so these are read off the head itself.

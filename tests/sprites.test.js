@@ -178,9 +178,11 @@ test('he sniffs with his mouth shut, and his scratching paw is white', () => {
   for (const name of ['happy-sniff1', 'happy-sniff2']) assert.equal(count(readFrame('hub', name), 'p'), 0, name);
   for (const name of ['happy-scratch1', 'happy-scratch2']) {
     const rows = readFrame('hub', name), still = readFrame('hub', 'happy');
-    // the raised paw is white well above where his feet are
-    assert.ok(rows.slice(38, 52).join('').split('').filter((ch) => ch === 'w').length >
-      still.slice(38, 52).join('').split('').filter((ch) => ch === 'w').length + 20, name);
+    // the raised paw is white well above where his feet are: on the teen (rebuild batch 2) the raised paw and its sock
+    // are white in rows 42-53 (scratch1) and 39-50 (scratch2), behind his neck; the still's paws are at rows 76-86 and
+    // its only white in these rows is the bib
+    assert.ok(rows.slice(39, 54).join('').split('').filter((ch) => ch === 'w').length >
+      still.slice(39, 54).join('').split('').filter((ch) => ch === 'w').length + 20, name);
   }
 });
 
@@ -283,6 +285,7 @@ const REBUILT = [
   'curious', 'curious-talk', 'curious-tilt', 'curious-blink', 'curious-ear',
   'worried', 'worried-talk', 'worried-low', 'worried-glance',
   'asleep', 'asleep-breathe', 'asleep-ear', 'asleep-paw',
+  'happy-sniff1', 'happy-sniff2', 'happy-look1', 'happy-look2', 'happy-scratch1', 'happy-scratch2',
 ];
 const OPEN_EYES = {
   happy: 2, 'happy-talk': 2, 'happy-ear': 2, 'happy-wag': 2, 'happy-blink': 0, 'happy-yawn': 0, 'happy-shake1': 0, 'happy-shake2': 0, 'happy-tilt': 2,
@@ -291,6 +294,7 @@ const OPEN_EYES = {
   curious: 2, 'curious-talk': 2, 'curious-tilt': 2, 'curious-blink': 0, 'curious-ear': 2,
   worried: 2, 'worried-talk': 2, 'worried-low': 2, 'worried-glance': 2,
   asleep: 0, 'asleep-breathe': 0, 'asleep-ear': 0, 'asleep-paw': 0,
+  'happy-sniff1': 2, 'happy-sniff2': 2, 'happy-look1': 2, 'happy-look2': 2, 'happy-scratch1': 2, 'happy-scratch2': 2,
 };
 const near = (rows, x, y, d, letters) => { for (let j = -d; j <= d; j++) for (let i = -d; i <= d; i++) if (letters.includes(rows[y + j]?.[x + i])) return true; return false; };
 function eyesOf(rows) {
