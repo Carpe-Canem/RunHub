@@ -19,7 +19,7 @@ export const SHEETS = {
       'happy-roll2', 'happy-roll3', 'worried-pace1', 'worried-pace2', 'worried-pace3', 'worried-pace4',
     ],
   },
-  side: { cell: [48, 40], cols: 4, frames: ['sit', 'trot1', 'trot2', 'nap'] },
+  side: { cell: [48, 40], cols: 2, frames: ['sit', 'nap'] },
   // The things he plays with, in colours of their own (the dog's palette is full).
   props: {
     cell: [16, 16], cols: 6, palette: 'props-palette.txt',

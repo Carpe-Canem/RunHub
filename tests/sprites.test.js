@@ -142,13 +142,6 @@ test('the side frames stand on the bottom row, and the sit fills the cell top to
   assert.match(readFrame('side', 'sit')[0], /[^.]/, 'sit reaches the top row');
 });
 
-test('the second trot frame is the first with the legs moved: the head and back are the same', () => {
-  const a = readFrame('side', 'trot1'), b = readFrame('side', 'trot2');
-  assert.ok(diffBox(a, b).w > 0, 'the legs moved');
-  const top = a.findIndex((row) => /[^.]/.test(row));
-  for (let y = top; y < top + 12; y++) assert.equal(b[y], a[y], `row ${y}`);
-});
-
 test('a built sheet holds each frame at its place', () => {
   const letters = `.${readPalette().map((c) => c.letter).join('')}`;
   const { w } = sheetSize('hub');

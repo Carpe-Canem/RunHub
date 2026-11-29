@@ -1,11 +1,10 @@
 // One race (#race/<id>): clock, stats, tags, course and elevation, splits, other years, Strava figures.
-// Opening a race runs its clock up from zero, with Ziggy running to the finish line under it.
+// Opening a race runs its clock up from zero.
 import { S, bus, units, RateLimited } from './core.js';
 import { $, h, led, motionOK } from './dom.js';
 import { contextLine, fmtTime, fmtPace, fmtDist, clockLike } from './races-model.js';
-import { runUpAt, easeOut, ordinal } from './race-rules.js';
+import { runUpAt, ordinal } from './race-rules.js';
 import { agTag } from './races-view.js';
-import { ziggy } from './ziggy.js';
 import { fetchProfile, saveRaceDet } from './races-sync.js';
 import { fmtTemp, weatherLines } from './weather.js';
 import { courseMap, canMap } from './race-map.js';
@@ -21,7 +20,7 @@ let shownId = null;
 let run = null;
 let raf = 0;
 export const RUN_MS = 1200;
-export const HOP_MS = 600;   // three hops of 200 ms, for a record
+export const FLASH_MS = 600;   // a record's green flash
 
 // Called by the router when a race page is opened (not on every redraw): a failed fetch may try again, and the
 // clock runs up once.
@@ -30,10 +29,10 @@ export function raceOpened(id) {
   run = { id, t0: null, t: 0, record: false, landed: false, over: false };
 }
 
-// Where the run-up is, ms after it started: counting up, hopping (a record only; since: ms into the hops) or done.
+// Where the run-up is, ms after it started: counting up, flashing (a record only; since: ms into the flash) or done.
 export function finishPhase(ms, record) {
   if (ms < RUN_MS) return { phase: 'run', p: ms / RUN_MS };
-  if (record && ms < RUN_MS + HOP_MS) return { phase: 'hop', p: 1, since: ms - RUN_MS };
+  if (record && ms < RUN_MS + FLASH_MS) return { phase: 'flash', p: 1, since: ms - RUN_MS };
   return { phase: 'done', p: 1 };
 }
 
@@ -43,7 +42,7 @@ const lampOn = () => document.documentElement.classList.contains('lamp');
 const DONE = { phase: 'done', p: 1 };
 
 // The phase to draw race r in right now. Starts the run-up the first time an opened race is drawn. With reduced
-// motion, or a race with no time, there is no run-up: the time shows at once and Ziggy sits at the line.
+// motion, or a race with no time, there is no run-up: the time shows at once.
 function phaseFor(r) {
   if (!run || run.id !== r.id || run.over) return DONE;
   if (!(r.t > 0) || !motionOK()) { run.over = true; return DONE; }
@@ -59,24 +58,16 @@ function phaseFor(r) {
 }
 
 const ledFor = (r, ph) => led(ph.phase === 'run' ? clockLike(runUpAt(r.t, ph.p), r.t) : fmtTime(r.t), { ghost: true });
-const dogFor = (ph) => ziggy(ph.phase === 'done' ? 'sit' : 'trot', 1);
 
-// A redraw during a record's hops starts their animations part-way in (a negative delay), so the flash and the
-// three hops carry on from where they were and are not played again from the start.
-const carryOn = (ph) => (ph.phase === 'hop' ? `--ad:-${Math.round(ph.since)}ms;` : '');
+// A redraw during a record's flash starts its animation part-way in (a negative delay), so the flash carries on
+// from where it was and is not played again from the start.
+const carryOn = (ph) => (ph.phase === 'flash' ? `--ad:-${Math.round(ph.since)}ms;` : '');
 
-// Under the clock: Ziggy runs to a chequered post, by the same eased progress as the digits, and sits past it.
-function finishStrip(ph) {
-  return h('div', { id: 'finish', class: `finish${ph.phase === 'hop' ? ' hop' : ''}`, 'aria-hidden': 'true', style: `${carryOn(ph)}--p:${easeOut(ph.p)}` },
-    h('span', { class: 'fin-post' }),
-    h('span', { class: 'fin-dog', id: 'finishDog' }, dogFor(ph)));
-}
-
-// One frame of the run-up. Only the digits and Ziggy change. It stops by itself when another race, or none, is
-// drawn; behind another view it runs to its end (under two seconds) and then stops.
+// One frame of the run-up. Only the digits change. It stops by itself when another race, or none, is drawn;
+// behind another view it runs to its end (under two seconds) and then stops.
 function step() {
-  const el = $('raceLed'); const strip = $('finish');
-  if (!run || run.over || !el || !strip || shownId !== run.id) return;
+  const el = $('raceLed');
+  if (!run || run.over || !el || shownId !== run.id) return;
   if (run.t0 == null) {
     if (lampOn()) { raf = requestAnimationFrame(step); return; }
     run.t0 = performance.now();
@@ -85,7 +76,6 @@ function step() {
   const r = { t: run.t };
   if (ph.phase === 'run') {
     el.replaceChildren(ledFor(r, ph));
-    strip.style.setProperty('--p', String(easeOut(ph.p)));
     raf = requestAnimationFrame(step);
     return;
   }
@@ -93,13 +83,10 @@ function step() {
     run.landed = true;
     el.replaceChildren(ledFor(r, ph));
     el.removeAttribute('role'); el.removeAttribute('aria-label');
-    strip.style.setProperty('--p', '1');
     if (run.record) el.classList.add('flash');
   }
-  strip.classList.toggle('hop', ph.phase === 'hop');
-  if (ph.phase === 'hop') { raf = requestAnimationFrame(step); return; }
+  if (ph.phase !== 'done') { raf = requestAnimationFrame(step); return; }
   run.over = true;
-  $('finishDog').replaceChildren(dogFor(ph));
 }
 
 // Date and start time come straight from start_date_local, read as UTC so no time zone shifts them.
@@ -245,8 +232,7 @@ export function renderRace(model, id, cameFrom) {
       h('p', { class: 'rc-when' }, h('span', { class: 'badge', style: `--c: ${r.colour}` }, r.cls), ' ', when(r), r.place ? ` · ${r.place}` : null),
       h('h2', { class: 'view-title race-name' }, r.n || 'Race'),
       // While it counts up, a screen reader is given the finish time, not the passing digits.
-      h('p', { id: 'raceLed', class: `race-led${ph.phase === 'hop' ? ' flash' : ''}`, style: carryOn(ph) || null, role: running ? 'img' : null, 'aria-label': running ? `Finish time ${fmtTime(r.t)}` : null }, ledFor(r, ph)),
-      finishStrip(ph),
+      h('p', { id: 'raceLed', class: `race-led${ph.phase === 'flash' ? ' flash' : ''}`, style: carryOn(ph) || null, role: running ? 'img' : null, 'aria-label': running ? `Finish time ${fmtTime(r.t)}` : null }, ledFor(r, ph)),
       ctx ? h('p', { class: `race-ctx${r.record ? ' go' : r.gap != null && !r.short && !r.virtual ? ' slow' : ''}` }, ctx) : null),
     h('div', { class: 'race-stats' },
       stat('Pace', fmtPace(r.pace, unit)),

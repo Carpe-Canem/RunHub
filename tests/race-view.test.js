@@ -36,16 +36,25 @@ test('weatherState follows the start point and the cache', () => {
   assert.equal(weatherState({ ll: [1, 2], wx: { t: 1 } }), 'ok');
 });
 
-test('finishPhase: the run-up, then three hops for a record only, then done', async () => {
-  const { finishPhase, RUN_MS, HOP_MS } = await import('../js/race-view.js');
+test('finishPhase: the run-up, then a record\'s 600 ms flash, then done', async () => {
+  const { finishPhase, RUN_MS, FLASH_MS } = await import('../js/race-view.js');
+  assert.equal(FLASH_MS, 600);
   assert.deepEqual(finishPhase(0, false), { phase: 'run', p: 0 });
   assert.deepEqual(finishPhase(RUN_MS / 2, true), { phase: 'run', p: 0.5 });
   assert.deepEqual(finishPhase(RUN_MS, false), { phase: 'done', p: 1 });
-  // since: ms into the hops, so a redraw can pick the hop and the flash up where they were
-  assert.deepEqual(finishPhase(RUN_MS, true), { phase: 'hop', p: 1, since: 0 });
-  assert.deepEqual(finishPhase(RUN_MS + HOP_MS - 1, true), { phase: 'hop', p: 1, since: HOP_MS - 1 });
-  assert.deepEqual(finishPhase(RUN_MS + HOP_MS, true), { phase: 'done', p: 1 });
+  // since: ms into the flash, so a redraw picks it up where it was
+  assert.deepEqual(finishPhase(RUN_MS, true), { phase: 'flash', p: 1, since: 0 });
+  assert.deepEqual(finishPhase(RUN_MS + FLASH_MS - 1, true), { phase: 'flash', p: 1, since: FLASH_MS - 1 });
+  assert.deepEqual(finishPhase(RUN_MS + FLASH_MS, true), { phase: 'done', p: 1 });
   assert.ok(RUN_MS >= 1000 && RUN_MS <= 1400);
+});
+
+test('nothing of the finish strip is left', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+  // 'hop' is tested in four places today, one of them the flash class on a redraw (line 252): none may be left
+  assert.doesNotMatch(read('js/race-view.js'), /finishStrip|finishDog|dogFor|ziggy|\bhop|HOP_MS/i);
+  assert.doesNotMatch(read('styles.css'), /\.finish\s*[.{]|\.fin-|zg-hop|zg-trot/);
 });
 
 test('easeOut: 0 to 1, slowing into the end, and the run-up uses it', async () => {

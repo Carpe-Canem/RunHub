@@ -3,10 +3,8 @@
 import { h } from './dom.js';
 import { SHEETS, framePos, sheetSize, sheetUrl } from './ziggy-frames.js';
 
-const SIDE = { trot: ['trot1', 'trot2'], nap: ['nap'] };
-
-// The side sheet's frames for a pose: 'trot', 'nap', and anything else sits.
-export const poseFrames = (pose) => (Object.hasOwn(SIDE, pose) ? [...SIDE[pose]] : ['sit']);
+// The side sheet's frame for a pose: 'nap', and anything else sits.
+export const poseFrames = (pose) => (pose === 'nap' ? ['nap'] : ['sit']);
 
 // Where the sheet goes to show a frame, as a background-position.
 function shift(sheet, name, scale) {
@@ -29,14 +27,12 @@ export function setFrame(el, sheet, name) {
   el.style.backgroundPosition = shift(sheet, name, +el.dataset.scale || 1);
 }
 
-// The side dog. pose: 'trot', 'sit' or 'nap'. The trot's second frame is swapped in by CSS, so reduced motion
-// stills it on the first.
+// The side dog. pose: 'sit' or 'nap'.
 export function ziggy(pose, scale = 1) {
-  const [first, second] = poseFrames(pose);
+  const [frame] = poseFrames(pose);
   const el = sprite('side', scale);
-  el.classList.add(`zg-${second ? 'trot' : first}`);
-  setFrame(el, 'side', first);
-  if (second) el.style.setProperty('--f2', shift('side', second, scale));
+  el.classList.add(`zg-${frame}`);
+  setFrame(el, 'side', frame);
   return el;
 }
 

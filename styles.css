@@ -410,12 +410,6 @@ button.zs-say { cursor: pointer; }
 /* A record's time flashes green once as it lands. */
 .race-led.flash .led { animation: led-go .6s steps(1) var(--ad, 0s) 1; }
 @keyframes led-go { 0% { color: var(--go); text-shadow: 0 0 12px color-mix(in srgb, var(--go) 40%, transparent); } }
-/* The finish line under the clock: Ziggy runs to the post as the time counts up (--p goes 0 to 1), then sits. */
-.finish { position: relative; height: 48px; max-width: 420px; margin: 0 0 10px; border-bottom: 2px dotted var(--line); }
-.fin-dog { position: absolute; left: calc(var(--p, 1) * (100% - 48px)); bottom: 2px; }
-.fin-post { position: absolute; right: 56px; bottom: 0; width: 8px; height: 40px; opacity: .85; background: conic-gradient(var(--tx) 25%, transparent 0 50%, var(--tx) 0 75%, transparent 0) 0 0 / 8px 8px; }
-.finish.hop .fin-dog { animation: zg-hop .2s steps(2, jump-none) var(--ad, 0s) 3; }
-@keyframes zg-hop { 50% { transform: translateY(-7px); } }
 .race-ctx { font-size: 14px; font-weight: 700; color: var(--mut); margin: 0; }
 .race-ctx.go { color: var(--go); }
 .race-ctx.slow { color: var(--slow); }
@@ -461,9 +455,6 @@ button.zs-say { cursor: pointer; }
 .zg-rope { width: 1024px; height: 5px; }
 .zg-ropes { width: 48px; height: 48px; }
 .zg-barks { width: 40px; height: 10px; }
-/* The side trot: its second frame (--f2, set with the first) for half of each stride. */
-.zg-trot { animation: zg-trot .36s steps(1) infinite; }
-@keyframes zg-trot { 50%, 100% { background-position: var(--f2); } }
 .zg-note { display: flex; align-items: flex-end; gap: 12px; }
 .zg-note > :last-child { margin-bottom: 0; min-width: 0; }
 

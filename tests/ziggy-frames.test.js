@@ -19,10 +19,10 @@ test('a frame sits at its place in the list, eight to a row on the hub sheet', (
   assert.deepEqual(framePos('hub', 'happy'), { x: 0, y: 0, w: 96, h: 88 });
   assert.deepEqual(framePos('hub', 'happy-wag'), { x: 192, y: 0, w: 96, h: 88 });
   assert.deepEqual(framePos('hub', 'happy-tilt'), { x: 0, y: 88, w: 96, h: 88 });
-  assert.deepEqual(framePos('side', 'nap'), { x: 144, y: 0, w: 48, h: 40 });
+  assert.deepEqual(framePos('side', 'nap'), { x: 48, y: 0, w: 48, h: 40 });
 });
 
-test('the hub sheet is 768 × 792 with 71 frames, the side sheet 192 × 40 with four, the props 96 × 32 with twelve, the barks 160 × 30 with twelve', () => {
+test('the hub sheet is 768 × 792 with 71 frames, the side sheet 96 × 40 with two, the props 96 × 32 with twelve, the barks 160 × 30 with twelve', () => {
   assert.equal(SHEETS.hub.frames.length, 71);
   assert.deepEqual(sheetSize('hub'), { w: 768, h: 792 });
   assert.equal(SHEETS.props.frames.length, 12);
@@ -31,8 +31,8 @@ test('the hub sheet is 768 × 792 with 71 frames, the side sheet 192 × 40 with 
   assert.deepEqual(sheetSize('barks'), { w: 160, h: 30 });
   assert.deepEqual(sheetSize('rope'), { w: 1024, h: 5 });
   assert.deepEqual(sheetSize('ropes'), { w: 288, h: 48 });
-  assert.deepEqual(SHEETS.side.frames, ['sit', 'trot1', 'trot2', 'nap']);
-  assert.deepEqual(sheetSize('side'), { w: 192, h: 40 });
+  assert.deepEqual(SHEETS.side.frames, ['sit', 'nap']);
+  assert.deepEqual(sheetSize('side'), { w: 96, h: 40 });
 });
 
 test('every mood has a still and a movement, and a talking frame unless it is asleep', () => {

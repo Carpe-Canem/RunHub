@@ -4,20 +4,10 @@ import { SHEETS } from '../js/ziggy-frames.js';
 import { poseFrames } from '../js/ziggy.js';
 
 test('every pose maps to side frames that exist', () => {
-  assert.deepEqual(poseFrames('trot'), ['trot1', 'trot2']);
   assert.deepEqual(poseFrames('sit'), ['sit']);
   assert.deepEqual(poseFrames('nap'), ['nap']);
-  assert.deepEqual(poseFrames('moonwalk'), ['sit']);
-  assert.deepEqual(poseFrames('toString'), ['sit']);
-  for (const pose of ['trot', 'sit', 'nap', 'moonwalk']) {
-    for (const name of poseFrames(pose)) assert.ok(SHEETS.side.frames.includes(name), `${pose}: ${name}`);
-  }
-});
-
-test('the trot is two different frames', () => {
-  const [a, b, ...rest] = poseFrames('trot');
-  assert.deepEqual(rest, []);
-  assert.notEqual(a, b);
+  for (const pose of ['trot', 'moonwalk', 'toString']) assert.deepEqual(poseFrames(pose), ['sit'], pose);
+  for (const pose of ['sit', 'nap']) assert.ok(SHEETS.side.frames.includes(poseFrames(pose)[0]), pose);
 });
 
 test('every mood has a still, and a talking frame unless it is asleep', () => {
