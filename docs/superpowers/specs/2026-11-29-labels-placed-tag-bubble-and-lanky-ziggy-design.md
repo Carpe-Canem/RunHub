@@ -104,6 +104,27 @@ The owner shared two more photos on 2026-11-29 for this review. They are kept lo
 - The paws are speckled.
 - The tail is long and thin, carried in a hook.
 
+Round 2 was shown on 2026-11-29. It had a colour review, six variants of the teen (A as round 1, B milder, C more extreme, D bigger head, E hook tail, F today's cell) and a consistency test with a second Leonardo sheet.
+
+The owner's colour notes from it, all fixed in the mock-up:
+- the sitting tail needed a white tip;
+- the sleeping pose's brow dots belong beside the stripe, over the closed eyes;
+- the cheek streak sits low, about level with the mouth, as on v64.
+
+Picked 2026-11-29: **B + F**, the milder build (legs and neck shorter than round 1's teen) in today's 96 × 88 cell. At 5.0 source px per cell the strip does not grow, so no fit re-check is needed. At that scale his sit is 73 cells tall against today's 80. Colours picked 2026-11-29:
+- **Muzzle:** speckled, grey-white with dark flecks in front of the v52 edge.
+- **Front socks:** "need to come up just a little bit" from short. Picked: two rows higher at 5.0 px per cell (`up2` in the mock-up's marking script), still with the thin tan band at the wrist.
+- **Hind socks:** unchanged, reaching toward the hock.
+- **Eyes:** "too brown", so darker. Picked: dark brown (#5C3318 for eye amber `e`) with a glint after today's, one cell at the top of each open pupil, in grey (`s`) rather than white so it reads small (the owner asked for a smaller glint, tried cream, then chose grey). The colour is a one-line palette change, so it reaches today's frames too; the new frames get the glint from the marking script.
+- **Everything else:** as on the round 2 colour card, with the owner's three fixes (white tail tip, sleeping brows over the eyes, a low cheek streak).
+
+The colour pattern is signed off. Still open: whether to trace finer (about 4.7) to bring his height back.
+
+The consistency test found that each Leonardo sheet drifts in size and build (the new sit came out about 13–15% smaller and 7–8% less leggy), and that the prompt alone does not hold his markings. So each sheet gets:
+- a collar-matched scale;
+- a build check against the sit;
+- the landmark marking fix.
+
 Then a variants round on the pick, then the rebuild in the batches the frames were first made in (stills, fidgets, walk and run, ball, chew and tug, rest, the side dog's sit and nap), then anchors, sprite tests and the fit check. Phase 3 gets its own design doc once the direction is picked.
 
 ## Phase 4: Ziggy's exclamations
