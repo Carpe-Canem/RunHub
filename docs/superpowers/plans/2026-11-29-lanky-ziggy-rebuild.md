@@ -192,23 +192,33 @@
 
 ```js
 // The new model's eyes (rebuild, 2026-11-29): dark brown, one grey glint per open eye, no white in an eye, and
-// eye amber nowhere but the eyes. REBUILT grows batch by batch until it is every frame.
+// eye amber nowhere but the eyes. REBUILT grows batch by batch until it is every frame. An eye is a cluster of
+// eye-amber cells (two cells join within 2 of each other); its glints are the grey cells touching it, diagonals too.
 const REBUILT = ['happy', 'happy-talk', /* … this batch's 33 */];
 const OPEN_EYES = { happy: 2, /* … read off each new frame */ };
 const near = (rows, x, y, d, letters) => { for (let j = -d; j <= d; j++) for (let i = -d; i <= d; i++) if (letters.includes(rows[y + j]?.[x + i])) return true; return false; };
+function eyesOf(rows) {
+  const amber = []; rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === 'e') amber.push([x, y]); }));
+  const eye = amber.map((_, i) => i), root = (i) => (eye[i] === i ? i : (eye[i] = root(eye[i])));
+  amber.forEach(([x, y], i) => amber.forEach(([u, v], j) => { if (j > i && Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2) eye[root(i)] = root(j); }));
+  const eyes = new Map(); amber.forEach((c, i) => { const k = root(i); eyes.set(k, [...(eyes.get(k) ?? []), c]); });
+  return [...eyes.values()].map((cells) => {
+    const glints = new Set(); for (const [x, y] of cells) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (rows[y + j]?.[x + i] === 's') glints.add(`${x + i},${y + j}`);
+    return { cells, glints: glints.size };
+  });
+}
 test('rebuilt frames: one grey glint per open eye, no white in an eye, amber only by a pupil', () => {
   for (const name of REBUILT) {
-    const rows = readFrame('hub', name);
-    let glints = 0, whiteInEye = 0, stray = 0, amber = 0;
+    const rows = readFrame('hub', name), eyes = eyesOf(rows);
+    assert.equal(eyes.length, OPEN_EYES[name], `${name}: ${eyes.length} eyes`);
+    eyes.forEach((e, i) => assert.equal(e.glints, 1, `${name}: eye ${i + 1} has ${e.glints} glints`));
+    let whiteInEye = 0, stray = 0;
     rows.forEach((r, y) => [...r].forEach((ch, x) => {
-      if (ch === 'e') { amber++; if (!near(rows, x, y, 2, 'n')) stray++; }
-      if (ch === 's' && near(rows, x, y, 1, 'e')) glints++; // touching includes diagonals (ruled in the build)
-      if (ch === 'h' && [[1,0],[-1,0],[0,1],[0,-1]].some(([i, j]) => rows[y + j]?.[x + i] === 'e')) whiteInEye++;
+      if (ch === 'e' && !near(rows, x, y, 2, 'n')) stray++;
+      if (ch === 'h' && near(rows, x, y, 1, 'e')) whiteInEye++;
     }));
-    assert.equal(glints, OPEN_EYES[name], `${name}: ${glints} glints`);
     assert.equal(whiteInEye, 0, `${name}: white in an eye`);
     assert.equal(stray, 0, `${name}: ${stray} eye-amber cells away from a pupil`);
-    if (OPEN_EYES[name] === 0) assert.equal(amber, 0, `${name}: eyes shut but amber left`);
   }
 });
 test('eye amber is dark brown', () => {
