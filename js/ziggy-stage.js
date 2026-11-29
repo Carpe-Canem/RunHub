@@ -11,7 +11,7 @@ import {
   TYPE_MS, FIDGETS, steps, typedCount, carryTyped, splitParts, lengthOf, keepLine, canFidget,
 } from './ziggy-moves.js';
 import {
-  ACTIVITIES, BALL_ROUTINES, CHEW_ROUTINES, TUG_ROUTINES, REST_ROUTINES, ROPE_FAR, ROPE_FAR_H, pickActivity, planActivity, propPath, ropeSteps,
+  ACTIVITIES, BALL_ROUTINES, CHEW_ROUTINES, TUG_ROUTINES, REST_ROUTINES, ROPE_FAR, ROPE_FAR_H, PLAY, PLAY_GAP, PLAY_FIRST, pickActivity, planActivity, propPath, ropeSteps,
 } from './ziggy-play.js';
 
 const CELL = SHEETS.hub.cell[0];   // his width on the strip
@@ -76,6 +76,10 @@ let lines = [];
 let only = null;    // a fidget to make every beat (the checks' hook)
 let activity = null; // an activity to play every time (the checks' hook)
 let played = null;  // the last activity, so the next is another
+// When his last play ended, on the clock. He starts as if PLAY_GAP - PLAY_FIRST ms past one, so the first play comes
+// no sooner than PLAY_FIRST after the hub opens (calmer pacing, 2026-11-29).
+const calmStart = () => performance.now() - (PLAY_GAP - PLAY_FIRST);
+let playEnd = calmStart();
 let aim = null;     // the pointer's offset from his left edge: the head of the frame showing, fixed for a trip
 let s = { ...START, seed: Math.floor(Math.random() * 6) };   // 6 covers both 2 and 3 wordings; once per load
 let timer = null;   // the one timer
@@ -437,7 +441,8 @@ function next() {
   const m = mood();
   const set = ACTIVITIES[m];
   const asked = activity ?? (only === 'wander' ? 'stroll' : null);
-  const name = asked !== null && Object.hasOwn(set, asked) ? asked : pickActivity(m, played);
+  if (PLAY.includes(played)) playEnd = performance.now();   // the play just ended: the calm gap starts now
+  const name = asked !== null && Object.hasOwn(set, asked) ? asked : pickActivity(m, played, Math.random, performance.now() - playEnd);
   const beat = FIDGETS[m].includes(only) ? only : null;
   const routine = ROUTINES.includes(only) ? only : null;
   putAway();
@@ -551,6 +556,7 @@ export function resetZiggy() {
   s = { ...START, seed: s.seed, turns: s.turns, bark: s.bark };   // in memory only: his wording slots and last bark carry on
   lines = [];
   played = null;
+  playEnd = calmStart();
   aim = null;
 }
 

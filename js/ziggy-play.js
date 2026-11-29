@@ -10,11 +10,15 @@ export const ACT_MAX = 12000;    // and at most this
 // Phase 1: the activity names for each mood and how often each is picked.
 // Phase 3 (v54) adds the ball; phase 4 (v55) the chew toy and the rope.
 // Phase 5 (v57) adds a calm rest for the awake moods and a head-low pacing for worried.
+// Calmer pacing (2026-11-29, the owner's pick): the awake moods' activities come in two tiers. Calm is his fallback,
+// sitting and fidgeting (settle) or lying down (rest) most; play (the PLAY names) only now and then. Weights count
+// within a tier.
+const AWAKE = { settle: 4, rest: 3, potter: 2, stroll: 1, ball: 3, chew: 2, tug: 2, dash: 1 };
 export const ACTIVITIES = {
-  happy:    { stroll: 3, dash: 2, potter: 2, ball: 3, chew: 2, tug: 2, rest: 1 },
-  thrilled: { stroll: 3, dash: 2, potter: 2, ball: 3, chew: 2, tug: 2, rest: 1 },
-  eager:    { stroll: 3, dash: 2, potter: 2, ball: 3, chew: 2, tug: 2, rest: 1 },
-  curious:  { stroll: 3, dash: 2, potter: 2, ball: 3, chew: 2, tug: 2, rest: 1 },
+  happy:    { ...AWAKE },
+  thrilled: { ...AWAKE },
+  eager:    { ...AWAKE },
+  curious:  { ...AWAKE },
   worried:  { mope: 1, fret: 1, pace: 1 },
   asleep:   { doze: 1 },
 };
@@ -57,11 +61,24 @@ function draw(entries, rnd) {
   return entries.at(-1)[0];
 }
 
-// Weighted by the mood's table; never the one just played unless it is the only one.
-export function pickActivity(mood, last, rnd = Math.random) {
+// Play: the toys and the gallop. After one, at least PLAY_GAP ms of calm; past that, a draw is play one time in
+// PLAY_CHANCE's. When the hub opens he has been PLAY_GAP - PLAY_FIRST ms past a play, so the first comes no sooner
+// than PLAY_FIRST. About one play every 90 s (the owner's pick, 2026-11-29).
+export const PLAY = ['ball', 'chew', 'tug', 'dash'];
+export const PLAY_GAP = 60000;
+export const PLAY_FIRST = 30000;
+export const PLAY_CHANCE = 1 / 3;
+
+// Weighted by the mood's table, within its tier; never the one just played unless it is the only one.
+// sincePlay: ms since his last play ended (Infinity: no gap to keep). A mood with no play draws from its whole table.
+export function pickActivity(mood, last, rnd = Math.random, sincePlay = Infinity) {
   const all = Object.entries(ACTIVITIES[mood]);
-  const left = all.filter(([name]) => name !== last);
-  return draw(left.length ? left : all, rnd);
+  const play = all.filter(([name]) => PLAY.includes(name));
+  const calm = all.filter(([name]) => !PLAY.includes(name));
+  let tier = all;
+  if (play.length && calm.length) tier = sincePlay >= PLAY_GAP && rnd() < PLAY_CHANCE ? play : calm;
+  const left = tier.filter(([name]) => name !== last);
+  return draw(left.length ? left : tier, rnd);
 }
 
 const poseMs = (pose) => pose.reduce((n, [, ms]) => n + ms, 0);
@@ -152,6 +169,19 @@ export function planActivity(mood, name, { x, room, rnd = Math.random, beat = nu
         play(pick(own));
       }
       break;
+    case 'settle': {
+      // Sitting where he is, fidgeting: beat, a short still hold, beat, ... for about 8 to 11 s, opening and ending on a
+      // beat. A hold is 0.3 to 0.7 s, so with a beat's own still ends he is never still for over 1.5 s.
+      const goal = 8000 + 1000 * Math.floor(rnd() * 4);
+      play(pick(own));
+      while (total < goal) {
+        const hold = [[mood, 300 + 100 * Math.floor(rnd() * 5)]];
+        if (total + poseMs(hold) + poseMs(steps(mood, shortest)) > ACT_MAX) break;
+        add({ pose: hold });
+        if (!play(pick(own))) { plan.pop(); total -= poseMs(hold); break; }
+      }
+      break;
+    }
     case 'mope':
       fidget(MOPE, 3, 3, 4);
       break;

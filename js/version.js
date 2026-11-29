@@ -8,6 +8,7 @@ export const VERSION = versionOf(import.meta.url);
 // Newest first. A new version adds its entry here when it is stamped; tests/versions.test.js checks the top entry
 // is the stamped version.
 export const CHANGES = [
+  { v: '66', date: '2026-11-29', items: ['Ziggy takes it easier: he mostly sits and fidgets or naps, and brings out a toy or the ball only now and then.'] },
   { v: '65', date: '2026-11-29', items: ['Ziggy has grown up: a lankier, longer-legged Ziggy in every pose, with darker eyes and a smaller ball.'] },
   { v: '64', date: '2026-11-29', items: ['Ziggy barks like a cartoon dog: big WOOF!s, speedy ZOOM!s, a shaky WUF WUF! and a droopy WHINE, and he snores a ZZZ when all is quiet.'] },
   { v: '63', date: '2026-11-29', items: ['Ziggy\'s bubble is now a dark navy, so it sits back into the page.'] },

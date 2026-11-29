@@ -437,3 +437,62 @@ test('one activity runs into the next without his still being held over 1.5 s ac
     }
   }
 });
+
+// Calmer pacing (2026-11-29, the owner: "longer downtimes between activities like toys, balls ... a play interaction
+// should appear once in a while"): play only after PLAY_GAP of calm, then about one draw in three.
+const AWAKE = ['happy', 'thrilled', 'eager', 'curious'];
+test('the play tier: ball, chew, tug and the gallop, and the gaps the owner picked', () => {
+  assert.deepEqual([...PLAY.PLAY].sort(), ['ball', 'chew', 'dash', 'tug']);
+  assert.equal(PLAY.PLAY_GAP, 60000);
+  assert.equal(PLAY.PLAY_FIRST, 30000);
+  assert.equal(PLAY.PLAY_CHANCE, 1 / 3);
+  for (const mood of AWAKE) assert.ok(Object.hasOwn(ACTIVITIES[mood], 'settle'), mood);
+});
+
+test('within the play gap he only picks calm activities', () => {
+  const r = seeded(5);
+  for (const mood of AWAKE) for (const since of [0, 1000, 30000, 59999]) {
+    let last = null;
+    for (let i = 0; i < 200; i++) {
+      const next = pickActivity(mood, last, r, since);
+      assert.ok(!PLAY.PLAY.includes(next), `${mood} at ${since} ms picked ${next}`);
+      last = next;
+    }
+  }
+});
+
+test('past the gap about one draw in three is play, and every name still comes up', () => {
+  const r = seeded(9);
+  for (const mood of AWAKE) {
+    let last = null; let plays = 0; const got = new Set(); const n = 3000;
+    for (let i = 0; i < n; i++) {
+      const next = pickActivity(mood, last, r, PLAY.PLAY_GAP);
+      if (PLAY.PLAY.includes(next)) plays++;
+      got.add(next); last = next;
+    }
+    assert.ok(Math.abs(plays / n - 1 / 3) < 0.04, `${mood}: ${plays} plays in ${n}`);
+    assert.equal(got.size, Object.keys(ACTIVITIES[mood]).length, mood);
+  }
+});
+
+test('worried and asleep pick as before, whatever the gap', () => {
+  const r = seeded(3);
+  for (let i = 0; i < 100; i++) assert.ok(Object.keys(ACTIVITIES.worried).includes(pickActivity('worried', null, r, 0)));
+  assert.equal(pickActivity('asleep', 'doze', r, 0), 'doze');
+});
+
+test('settle: he stays put on his still and fidgets, never still for more than 1.5 s', () => {
+  for (const mood of AWAKE) for (let i = 0; i < 60; i++) {
+    const plan = planActivity(mood, 'settle', { x: 150, room: 312, rnd });
+    assert.ok(plan.every((st) => st.pose && !st.prop), mood);
+    const ms = planMs(plan);
+    assert.ok(ms >= ACT_MIN && ms <= ACT_MAX, `${mood}: ${ms} ms`);
+    const frames = plan.flatMap((st) => st.pose);
+    let still = 0;
+    for (const [frame, t] of frames) {
+      still = frame === mood ? still + t : 0;
+      assert.ok(still <= 1500, `${mood}: still for ${still} ms`);
+    }
+    assert.ok(frames.filter(([f]) => f !== mood).length >= 2, `${mood}: fidgets`);
+  }
+});
