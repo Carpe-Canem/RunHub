@@ -114,7 +114,8 @@ test('a lifted frame: off the ground by a few px, nothing else is', () => {
   assert.equal(liftOf('happy'), 0);
   assert.equal(liftOf('eager-trot'), 0);
   // The bound: in the gallop he leaves the ground at the tuck, and his walk bobs a pixel (owner's pick C, 2026-11-28).
-  assert.deepEqual(FRAME_LIFT, { 'happy-walk2': 1, 'happy-walk4': 1, 'happy-run1': 2, 'happy-run2': 6 });
+  // Rebuild batch 3 (the owner, 2026-11-29): the new tuck 8 and the full stretch 6 keep his head near level.
+  assert.deepEqual(FRAME_LIFT, { 'happy-walk2': 1, 'happy-walk4': 1, 'happy-run1': 2, 'happy-run2': 8, 'happy-run3': 6 });
 });
 
 test('the ball poses go on the end of the hub sheet (v54), with a ball, its own frames on the props sheet', () => {

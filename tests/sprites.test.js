@@ -286,6 +286,7 @@ const REBUILT = [
   'worried', 'worried-talk', 'worried-low', 'worried-glance',
   'asleep', 'asleep-breathe', 'asleep-ear', 'asleep-paw',
   'happy-sniff1', 'happy-sniff2', 'happy-look1', 'happy-look2', 'happy-scratch1', 'happy-scratch2',
+  'happy-walk1', 'happy-walk2', 'happy-walk3', 'happy-walk4', 'happy-run1', 'happy-run2', 'happy-run3',
 ];
 const OPEN_EYES = {
   happy: 2, 'happy-talk': 2, 'happy-ear': 2, 'happy-wag': 2, 'happy-blink': 0, 'happy-yawn': 0, 'happy-shake1': 0, 'happy-shake2': 0, 'happy-tilt': 2,
@@ -295,6 +296,7 @@ const OPEN_EYES = {
   worried: 2, 'worried-talk': 2, 'worried-low': 2, 'worried-glance': 2,
   asleep: 0, 'asleep-breathe': 0, 'asleep-ear': 0, 'asleep-paw': 0,
   'happy-sniff1': 2, 'happy-sniff2': 2, 'happy-look1': 2, 'happy-look2': 2, 'happy-scratch1': 2, 'happy-scratch2': 2,
+  'happy-walk1': 2, 'happy-walk2': 2, 'happy-walk3': 2, 'happy-walk4': 2, 'happy-run1': 2, 'happy-run2': 2, 'happy-run3': 2,
 };
 const near = (rows, x, y, d, letters) => { for (let j = -d; j <= d; j++) for (let i = -d; i <= d; i++) if (letters.includes(rows[y + j]?.[x + i])) return true; return false; };
 function eyesOf(rows) {

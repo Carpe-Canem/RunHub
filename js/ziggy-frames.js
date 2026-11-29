@@ -80,8 +80,10 @@ export const HEAD = { happy: 72, thrilled: 73, eager: 76, curious: 71, worried: 
 // (the same rule that gives the stills above). Every other frame uses its mood's HEAD.
 export const FRAME_HEAD = {
   'happy-look1': 65, 'happy-look2': 61,
-  'happy-walk1': 76, 'happy-walk2': 77, 'happy-walk3': 76, 'happy-walk4': 76,
-  'happy-run1': 84, 'happy-run2': 84, 'happy-run3': 84,
+  // The walk and the gallop, re-read on the rebuilt frames (rebuild batch 3, 2026-11-29). All seven are listed, as the
+  // gait test asks, though the walk's 76 is only 4 from HEAD.happy.
+  'happy-walk1': 76, 'happy-walk2': 78, 'happy-walk3': 76, 'happy-walk4': 76,
+  'happy-run1': 79, 'happy-run2': 79, 'happy-run3': 78,
   // Head down at the ball: the top row there is his back or tail, so these are read off the head itself.
   'happy-pin': 64, 'happy-carry': 75, 'happy-nudge1': 79, 'happy-nudge2': 81,
   // v55: lying to chew, and the tug (the crouch read in front of his raised tail; the pull-back and the shake by eye,
@@ -108,11 +110,13 @@ export const ZEES = [['zee-s', 5, 8, 12], ['zee-m', 7, 14, 22], ['zee-l', 9, 21,
 export const BALL_CENTRE = [8, 9];
 
 // Where the ball's centre is when it is in his mouth, in cell px: the carry pose's own ball, and for the walk and the
-// gallop the same place under each frame's nose. Only these frames may show him holding it.
+// gallop the same place under each frame's nose (rebuild batch 3: each frame's snout tip plus one offset per cycle,
+// the gallop's carried from v64's, the walk's read by eye with the ball drawn under the teen's smaller jaw). Only these
+// frames may show him holding it.
 export const FRAME_MOUTH = {
   'happy-carry': [82, 45],
-  'happy-walk1': [85, 45], 'happy-walk2': [85, 45], 'happy-walk3': [85, 45], 'happy-walk4': [85, 45],
-  'happy-run1': [93, 46], 'happy-run2': [93, 55], 'happy-run3': [93, 44],
+  'happy-walk1': [84, 46], 'happy-walk2': [84, 47], 'happy-walk3': [84, 47], 'happy-walk4': [84, 46],
+  'happy-run1': [83, 51], 'happy-run2': [83, 63], 'happy-run3': [83, 61],
   'happy-hold': [90, 55],   // v55: lying with the toy across his mouth
 };
 
@@ -132,7 +136,7 @@ export const FRAME_TOY = { 'happy-chew1': 92, 'happy-chew2': 92 };
 // Only these frames may show him holding the rope (v55).
 export const FRAME_KNOT = {
   'happy-tug1': [95, 66], 'happy-tug2': [44, 42], 'happy-tug3': [80, 43], 'happy-carry': [82, 45], 'happy-nudge1': [99, 82],
-  'happy-walk1': [85, 45], 'happy-walk2': [85, 45], 'happy-walk3': [85, 45], 'happy-walk4': [85, 45],
+  'happy-walk1': [84, 46], 'happy-walk2': [84, 47], 'happy-walk3': [84, 47], 'happy-walk4': [84, 46],   // the walk's FRAME_MOUTH
 };
 
 // The short rope's knots are this far apart, centre to centre.
@@ -150,8 +154,9 @@ export function shortFrom(deg) {
 export const FRAME_BALL = { 'happy-bow': 104, 'happy-pin': 78, 'happy-nudge1': 98, 'happy-nudge2': 99 };
 
 // Frames drawn this many px above the ground (the grids all stand on the bottom row): in the gallop he leaves the
-// ground as he gathers and tucks, and his walk bobs on the passing steps. The owner's pick C, 2026-11-28.
-export const FRAME_LIFT = { 'happy-walk2': 1, 'happy-walk4': 1, 'happy-run1': 2, 'happy-run2': 6 };
+// ground as he gathers, tucks and (since rebuild batch 3) stretches, and his walk bobs on the passing steps. The owner's pick C, 2026-11-28. Rebuild batch 3
+// (the owner, 2026-11-29): the tuck 8 and the full stretch 6, so his head stays near level through the new gallop.
+export const FRAME_LIFT = { 'happy-walk2': 1, 'happy-walk4': 1, 'happy-run1': 2, 'happy-run2': 8, 'happy-run3': 6 };
 
 export const liftOf = (frame) => FRAME_LIFT[frame] ?? 0;
 
