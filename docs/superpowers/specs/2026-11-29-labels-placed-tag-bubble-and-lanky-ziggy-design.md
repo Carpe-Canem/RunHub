@@ -76,6 +76,8 @@ Six options rendered on a real Hub capture, with a recommendation:
 
 Carried by whichever is picked: the pointer (`.zs-tail` shares the fill), the highlight colour (`.zs-say .go`), the white bark stickers, the focus ring, and each mood's own shape. Thrilled keeps its amber burst unless the owner says otherwise. The contrast and one-row fit probes (`.claude/mockups/voice/look.sh`) are re-run on the pick.
 
+Picked 2026-11-29: round 2's B, darker navy (fill #1B2E52, edge #8FA8D8), after round 1's navy tint. Thrilled keeps its amber burst. Ships as v63.
+
 ## Phase 3: Ziggy's model
 
 Round 1 shows six directions, each on four shapes (sit, walk, lie, curled), each card saying what it costs:

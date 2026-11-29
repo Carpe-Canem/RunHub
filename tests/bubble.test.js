@@ -1,0 +1,35 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8').split(/\r?\n/);
+// The one line that starts with this selector and its brace, SVG data URIs decoded.
+const rule = (selector) => {
+  const hits = css.filter((l) => l.startsWith(`${selector} {`));
+  assert.equal(hits.length, 1, selector);
+  return hits[0].replace(/url\("data:image\/svg\+xml,([^"]*)"\)/g, (_, s) => decodeURIComponent(s));
+};
+const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  .reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0);
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+test('the bubble is the darker navy, with the same box as before', () => {
+  const say = rule('.zs-say');
+  for (const part of ['padding: 9px 17px;', 'color: #FFFFFF;', 'background: #1B2E52;', 'border: 2px solid #8FA8D8;', 'box-shadow: 0 3px 0 #04070D;']) assert.ok(say.includes(part), part);
+  assert.ok(rule('.zs-say .go').includes('color: #6BF0BE;'));
+  for (const ink of ['#FFFFFF', '#6BF0BE']) for (const fill of ['#1B2E52', '#222C42']) assert.ok(ratio(ink, fill) >= 4.5, `${ink} on ${fill}`);
+  assert.doesNotMatch(css.join('\n'), /#FCF6EC|#EDE7DC/i);
+});
+
+test('every shaped part carries its bubble\'s fill and edge', () => {
+  const happy = ['#1B2E52', '#8FA8D8'];
+  const worried = ['#222C42', '#8D9EC0'];
+  const parts = [
+    ['.zs-tail', happy], ['.zs[data-mood="curious"] .zs-say::before', happy], ['.zs[data-mood="curious"] .zs-tail', happy],
+    ['.zs[data-mood="worried"] .zs-say', worried], ['.zs[data-mood="worried"] .zs-tail', worried],
+  ];
+  for (const [selector, colours] of parts) for (const c of colours) assert.ok(rule(selector).includes(c), `${selector} ${c}`);
+  assert.doesNotMatch(rule('.zs-tail'), /clip-path/);
+  assert.ok(rule('.zs[data-mood="thrilled"] .zs-tail').includes('background: var(--led); clip-path:'));
+});
