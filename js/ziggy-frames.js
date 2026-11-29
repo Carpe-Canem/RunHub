@@ -86,9 +86,11 @@ export const FRAME_HEAD = {
   'happy-run1': 79, 'happy-run2': 79, 'happy-run3': 78,
   // The ball poses, re-read on the rebuilt frames (rebuild batch 4, 2026-11-29). Their top row is his tail or back, so
   // these are read off the head itself: over the face's columns, the topmost row there, its middle rounded up. The bow
-  // (78) and the pounce (80, the top of his raised ear) are new entries; the pin (71) and the carry (74) are within 4 of
-  // HEAD.happy but stay listed, as their grids' top row is not his head.
-  'happy-bow': 78, 'happy-pounce': 80, 'happy-pin': 71, 'happy-carry': 74, 'happy-nudge1': 79, 'happy-nudge2': 78,
+  // (78) and the pounce (80, the top of his raised ear) are new entries. The pin's skull top is the outline over his
+  // eyes on row 56, columns 75-79 (the rows above it there are his back's bulge, which ends at column 72), so 77. The
+  // carry (74) is within 4 of HEAD.happy but stays listed, as its grid's top row is his tail. nudge2 is nudge1 moved 1 px
+  // left (registered on his nose), so its crown is nudge1's less one.
+  'happy-bow': 78, 'happy-pounce': 80, 'happy-pin': 77, 'happy-carry': 74, 'happy-nudge1': 79, 'happy-nudge2': 78,
   // v55: lying to chew, and the tug (the crouch read in front of his raised tail; the pull-back and the shake by eye,
   // as the top row there is an ear).
   'happy-chew1': 82, 'happy-chew2': 82, 'happy-hold': 83, 'happy-tug1': 78, 'happy-tug2': 36, 'happy-tug3': 63,
@@ -113,6 +115,9 @@ export const ZEES = [['zee-s', 5, 8, 12], ['zee-m', 7, 14, 22], ['zee-l', 9, 21,
 // Rebuild batch 4 (the owner, 2026-11-29): the ball is 9 across (it was 13), the size Leonardo drew it at the teen's
 // scale, so its rolling frames span columns 4-12 and rows 7-15.
 export const BALL_CENTRE = [8, 11];
+// The ball's diameter, px: a rolling frame is this many columns across (the sprite test measures it), and the roll's
+// speed follows from it (js/ziggy-play.js ROLL_PX).
+export const BALL_D = 9;
 
 // Where the ball's centre is when it is in his mouth, in cell px: the carry pose's own ball, and for the walk and the
 // gallop the same place under each frame's nose (rebuild batch 3: each frame's snout tip plus one offset per cycle,

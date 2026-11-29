@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SHEETS, HEAD, FRAME_LIFT, BALL_CENTRE, BARK_SIZE, framePos, sheetSize, anchorOf } from '../js/ziggy-frames.js';
-import { POUNCE_ARC } from '../js/ziggy-play.js';
+import { SHEETS, HEAD, FRAME_LIFT, BALL_CENTRE, BALL_D, BARK_SIZE, framePos, sheetSize, anchorOf } from '../js/ziggy-frames.js';
+import { POUNCE_ARC, ROLL_PX } from '../js/ziggy-play.js';
 import { readPalette, paletteOf, readFrame, parseGrid, sheetIndices, buildSheet } from '../scripts/build-sprites.mjs';
 import { decodePng } from '../scripts/sprite-png.mjs';
 
@@ -213,13 +213,15 @@ test('the ball rests on the bottom row of its cell, round about its centre, in t
     const rows = readFrame('props', name);
     assert.match(rows.at(-1), /[^.]/, `${name} sits on the bottom row`);
     // the 9-across ball (rebuild batch 4, the owner, 2026-11-29): its squash holds 15 fill cells, its round frames 23-27
-    assert.ok(count(rows, 'f') > 12, `${name} is mostly ball`);
+    assert.ok(count(rows, 'f') > 14, `${name} is mostly ball`);
     if (!/roll/.test(name)) continue;
-    // a rolling ball is 9 across (13 until rebuild batch 4), its middle column and row at the centre
+    // a rolling ball is BALL_D across (9; 13 until rebuild batch 4), its middle column and row at the centre, and the
+    // roll turns it a frame (45°) per eighth of its measured circumference, so a resized ball cannot leave ROLL_PX stale
     const cols = rows.map((r) => [r.search(/[^.]/), r.length - 1 - [...r].reverse().join('').search(/[^.]/)]).filter(([a]) => a >= 0);
     const x0 = Math.min(...cols.map(([a]) => a)), x1 = Math.max(...cols.map(([, b]) => b));
     const y0 = rows.findIndex((r) => /[^.]/.test(r));
-    assert.deepEqual([x1 - x0 + 1, (x0 + x1) / 2, (y0 + rows.length - 1) / 2], [9, cx, cy], name);
+    assert.deepEqual([x1 - x0 + 1, (x0 + x1) / 2, (y0 + rows.length - 1) / 2], [BALL_D, cx, cy], name);
+    assert.ok(Math.abs(ROLL_PX - (Math.PI * (x1 - x0 + 1)) / 8) < 1e-9, `${name}: ROLL_PX ${ROLL_PX} for a ball ${x1 - x0 + 1} across`);
   }
 });
 

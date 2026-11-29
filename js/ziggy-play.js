@@ -2,7 +2,7 @@
 // Pure: no DOM, no timers. Frame names are those of the hub sheet in ziggy-frames.js.
 
 import { FIDGETS, MIN_ROOM, MS_PER_PX, steps, wanderTo } from './ziggy-moves.js';
-import { SHEETS, FRAME_MOUTH, FRAME_BALL, FRAME_TOY, FRAME_KNOT, BALL_CENTRE, PROP_MID } from './ziggy-frames.js';
+import { SHEETS, FRAME_MOUTH, FRAME_BALL, FRAME_TOY, FRAME_KNOT, BALL_CENTRE, BALL_D, PROP_MID } from './ziggy-frames.js';
 
 export const ACT_MIN = 4000;     // an activity lasts at least this long, in ms,
 export const ACT_MAX = 12000;    // and at most this
@@ -511,7 +511,9 @@ function planDoze({ rnd, flip, routine, beat }) {
 // stage turns it into one animation and the tests can walk it. A roll slows to a stop; a flight goes up to its
 // apex and down, then the hops, each lower, then (roll) the rest of the way along the ground.
 export const PROP_TICK = 33;
-const ROLL_PX = (Math.PI * 13) / 8;   // px rolled per frame: four frames turn the 13 px ball half way round
+// px rolled per frame: the seam turns 45° a frame, so four frames turn the ball half way round (half its
+// circumference, pi x BALL_D / 2); a 9 px ball since rebuild batch 4 (it was 13)
+export const ROLL_PX = (Math.PI * BALL_D) / 8;
 const easeOut = (k) => 1 - (1 - k) * (1 - k);
 const rollFrame = (dist, dir) => {
   const i = Math.floor(Math.abs(dist) / ROLL_PX) % 4;
