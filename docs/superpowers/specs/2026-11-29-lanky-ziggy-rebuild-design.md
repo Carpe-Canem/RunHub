@@ -1,6 +1,6 @@
 # Ziggy's new model, the rebuild: design
 
-Date: 2026-11-29. Status: written for the owner's approval.
+Date: 2026-11-29. Status: approved by the owner on 2026-11-29.
 
 Parent spec: `docs/superpowers/specs/2026-11-29-labels-placed-tag-bubble-and-lanky-ziggy-design.md`, Phase 3. That spec holds the picks made in rounds 1 and 2. This doc says how every Ziggy frame is rebuilt to them.
 
@@ -129,26 +129,35 @@ A pose outside the band is retraced at its own corrected scale, as the curl and 
 
 ### Build check against the sit
 
-Measured on the calibration sit after tracing at the matched scale:
-- head: crown to the collar's top row;
-- legs: collar's top row to the bottom;
-- sit height.
+Measured on the calibration sit after tracing at the matched scale, in rows:
+- **head and neck:** crown to the collar's top row;
+- **legs:** the collar's top row to the bottom;
+- **sit height.**
 
-These are compared with B + F at 4.7: head 23, legs 53, sit 77 rows (legs ÷ head 2.30).
+These are compared with B + F at 4.7: head and neck 23, legs 53, sit 77.
 
-On round 2's second sheet, B's proportions came out exactly: head 23, legs 53, sit 77. That sheet needs no cut at all. A fixed −6 rows would have over-shortened him, which is why B is a target.
+The collar match has already set his size, so the two gaps are build, and each is closed by its own band (my calls; corrected 2026-11-29 while planning):
+- **Neck gap** = head and neck − 23, closed in the neck band.
+- **Legs gap** = legs − 53, closed in the shank band.
 
-All in rows at the matched scale (my calls):
-- **Head first.** If the head is more than 1 row off 23, the collar and the head disagree about his size. The sheet is retraced at 4.7 × its head ÷ 23 instead, because his head is what reads as his size from frame to frame. Then the legs are measured again.
-- **Then legs:** the gap is legs − round(2.30 × head).
-  - −1 to +1: no cut.
-  - Over +1: cut the gap, as below.
-  - −2 or less (stocky): regenerate once (the budget above). If it is still short, insert leg rows by the same band op. Inserted rows repeat pixels, so the owner sees it in that batch's mock-up.
-- **The sit's height** follows from the two. It is reported, not ruled on.
+For each gap:
+- −1 to +1: no cut.
+- Over +1: cut the gap, as below.
+- −2 or less (stocky): regenerate once (the budget above). If it is still short, insert rows by the same band op. Inserted rows repeat pixels, so the owner sees it in that batch's mock-up.
+
+The sit's height follows from the two gaps. It is reported, not ruled on.
+
+The rule reproduces both sheets seen so far:
+- Round 1's teen sheet at 4.7 measures 25 and 59, so it gets B's own cuts (neck −2, legs −6).
+- Round 2's second sheet at 4.11 measures 23 and 53, so it gets none. A fixed −6 would have over-shortened him, which is why B is a target.
+
+An earlier draft of this doc compared legs with head and neck as a ratio. That counts the neck as size, and the teen sheet would have come out at 1 row over and no cut, so it was dropped.
+
+**One size cross-check:** the calibration sit's skull length (nose tip to the back of the skull) should be within ±8% of B + F's. If it is not, the collar and the head disagree about his size, and the sheet comes to the owner before anything is cut.
 
 ### B's leg and neck band cuts
 
-The cut for a sheet is the number of rows its calibration sit is over the target. It is applied per pose by family:
+A sheet's cuts are its two gaps from the calibration sit. They are applied per pose by family:
 
 | Family | Poses | Cut |
 |---|---|---|
