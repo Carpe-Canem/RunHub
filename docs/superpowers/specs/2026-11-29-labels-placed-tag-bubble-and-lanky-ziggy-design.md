@@ -118,7 +118,9 @@ Picked 2026-11-29: **B + F**, the milder build (legs and neck shorter than round
 - **Eyes:** "too brown", so darker. Picked: dark brown (#5C3318 for eye amber `e`) with a glint after today's, one cell at the top of each open pupil, in grey (`s`) rather than white so it reads small (the owner asked for a smaller glint, tried cream, then chose grey). The colour is a one-line palette change, so it reaches today's frames too; the new frames get the glint from the marking script.
 - **Everything else:** as on the round 2 colour card, with the owner's three fixes (white tail tip, sleeping brows over the eyes, a low cheek streak).
 
-The colour pattern is signed off. Still open: whether to trace finer (about 4.7) to bring his height back.
+The colour pattern is signed off.
+
+Scale picked 2026-11-29: **4.7 source px per cell**, traced finer than 5.0 to bring his height back. His sit is 77 rows tall (today's is 80, and 5.0 gave 73). With B's cuts the lie is 95 wide in the 96 × 88 cell, the walk 92. 4.6 and coarser need an extra cut to fit the lie (4.6 reaches 79 rows), so 4.7 is the finest scale where B's own cuts still fit. Shown in the round 2 page's "Height" section.
 
 The consistency test found that each Leonardo sheet drifts in size and build (the new sit came out about 13–15% smaller and 7–8% less leggy), and that the prompt alone does not hold his markings. So each sheet gets:
 - a collar-matched scale;
