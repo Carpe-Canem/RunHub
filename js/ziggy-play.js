@@ -230,7 +230,7 @@ function planBall(mood, { x, room, rnd, flip, routine }) {
     plan.push(gallop(home));
     at = home;
   } else {
-    const hopTo = canMove ? ahead(118 - FRAME_BALL['happy-pin']) : at;
+    const hopTo = canMove ? ahead(126 - FRAME_BALL['happy-pin']) : at;
     const hop = Math.abs(hopTo - at) >= 24;
     const to = hop ? ballAt(hopTo, 'happy-pin') : ballAt(at, 'happy-nudge1');
     plan.push({ pose: [['happy-nudge2', 160], ...watch(1540)], prop: { fly: { from: mouth(), to, ms: 1700, apex: 60, hops: [30, 16, 7, 2], up: true } } });
@@ -270,7 +270,7 @@ export function ropeSteps([x0, y0], [x1, y1]) {
   return Array.from({ length: n + 1 }, (_, i) => [Math.round(x0) + d * i, Math.round(y0 + ((y1 - y0) * i) / (n || 1))]);
 }
 export const TUG_ROUTINES = ['tugger', 'fling'];
-const TOY_REST = 105;    // the toy lies this far into his cell (past his paws) before he noses it between them
+const TOY_REST = 113;    // the toy lies this far into his cell (past his paws) before he noses it between them
 const NOSE = FRAME_BALL['happy-nudge1'];
 const KNOT_H = 5;        // a rope lying on the ground: its knots' centres are this high
 const toyH = (frame) => CELL_H - 1 - FRAME_MOUTH[frame][1] - (15 - PROP_MID['toy-flat'][1]);

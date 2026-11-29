@@ -3,7 +3,7 @@
 
 export const SHEETS = {
   hub: {
-    cell: [96, 88], cols: 8,
+    cell: [112, 88], cols: 8,
     frames: [
       'happy', 'happy-talk', 'happy-wag', 'happy-blink', 'happy-ear', 'happy-yawn', 'happy-shake1', 'happy-shake2',
       'happy-tilt', 'thrilled', 'thrilled-talk', 'thrilled-wag', 'thrilled-blink', 'thrilled-ear', 'eager', 'eager-talk',
@@ -73,23 +73,23 @@ export function sheetUrl(sheet, base = import.meta.url) {
 
 // For each mood's still, the x in the cell (px from its left) of the top of his head, read off the grid.
 // The bubble's pointer aims there. Asleep is curled up, so its point is the blaze, not the top of his back.
-export const HEAD = { happy: 62, thrilled: 63, eager: 73, curious: 55, worried: 31, asleep: 25 };
+export const HEAD = { happy: 70, thrilled: 71, eager: 81, curious: 63, worried: 39, asleep: 33 };
 
 // Frames whose head sits more than 4 px from their mood's still: the middle of the topmost row of the grid, rounded up
 // (the same rule that gives the stills above). Every other frame uses its mood's HEAD.
 export const FRAME_HEAD = {
-  'happy-look1': 55, 'happy-look2': 51,
-  'happy-walk1': 68, 'happy-walk2': 69, 'happy-walk3': 68, 'happy-walk4': 68,
-  'happy-run1': 76, 'happy-run2': 76, 'happy-run3': 76,
+  'happy-look1': 63, 'happy-look2': 59,
+  'happy-walk1': 76, 'happy-walk2': 77, 'happy-walk3': 76, 'happy-walk4': 76,
+  'happy-run1': 84, 'happy-run2': 84, 'happy-run3': 84,
   // Head down at the ball: the top row there is his back or tail, so these are read off the head itself.
-  'happy-pin': 56, 'happy-carry': 67, 'happy-nudge1': 71, 'happy-nudge2': 73,
+  'happy-pin': 64, 'happy-carry': 75, 'happy-nudge1': 79, 'happy-nudge2': 81,
   // v55: lying to chew, and the tug (the crouch read in front of his raised tail; the pull-back and the shake by eye,
   // as the top row there is an ear).
-  'happy-chew1': 74, 'happy-chew2': 74, 'happy-hold': 75, 'happy-tug1': 70, 'happy-tug2': 28, 'happy-tug3': 55,
+  'happy-chew1': 82, 'happy-chew2': 82, 'happy-hold': 83, 'happy-tug1': 78, 'happy-tug2': 36, 'happy-tug3': 63,
   // v57: lying down (read off the head; on his back, by eye), and the worried walk with its head out in front.
-  'happy-lie': 71, 'happy-lie-blink': 71, 'happy-nap1': 76, 'happy-nap2': 76, 'happy-dream1': 76, 'happy-dream2': 76,
-  'happy-roll1': 78, 'happy-roll2': 80, 'happy-roll3': 80,
-  'worried-pace1': 22, 'worried-pace2': 22, 'worried-pace3': 22, 'worried-pace4': 22,
+  'happy-lie': 79, 'happy-lie-blink': 79, 'happy-nap1': 84, 'happy-nap2': 84, 'happy-dream1': 84, 'happy-dream2': 84,
+  'happy-roll1': 86, 'happy-roll2': 88, 'happy-roll3': 88,
+  'worried-pace1': 30, 'worried-pace2': 30, 'worried-pace3': 30, 'worried-pace4': 30,
 };
 
 // The z's while he sleeps (v57, the owner's pick Z3): the top row of his head in the frames he sleeps in, so the z's
@@ -108,10 +108,10 @@ export const BALL_CENTRE = [8, 9];
 // Where the ball's centre is when it is in his mouth, in cell px: the carry pose's own ball, and for the walk and the
 // gallop the same place under each frame's nose. Only these frames may show him holding it.
 export const FRAME_MOUTH = {
-  'happy-carry': [74, 45],
-  'happy-walk1': [77, 45], 'happy-walk2': [77, 45], 'happy-walk3': [77, 45], 'happy-walk4': [77, 45],
-  'happy-run1': [85, 46], 'happy-run2': [85, 55], 'happy-run3': [85, 44],
-  'happy-hold': [82, 55],   // v55: lying with the toy across his mouth
+  'happy-carry': [82, 45],
+  'happy-walk1': [85, 45], 'happy-walk2': [85, 45], 'happy-walk3': [85, 45], 'happy-walk4': [85, 45],
+  'happy-run1': [93, 46], 'happy-run2': [93, 55], 'happy-run3': [93, 44],
+  'happy-hold': [90, 55],   // v55: lying with the toy across his mouth
 };
 
 // The point of a held prop's frame that goes at his mouth (FRAME_MOUTH): the ball's middle, the toy's.
@@ -124,13 +124,13 @@ const PROP_ANCHOR = { 'toy-flat': [8, 15], 'toy-up': [7, 15], knot: [8, 9] };
 export const anchorOf = (frame) => PROP_ANCHOR[frame] ?? (frame.startsWith('short') ? [24, 24] : [BALL_CENTRE[0], 15]);
 
 // Where the toy stands between his paws as he chews, as the x of its middle in cell px (v55).
-export const FRAME_TOY = { 'happy-chew1': 84, 'happy-chew2': 84 };
+export const FRAME_TOY = { 'happy-chew1': 92, 'happy-chew2': 92 };
 
 // Where the rope's knot is when it is in his mouth (or, nudge1, at his nose on the ground): its centre in cell px.
 // Only these frames may show him holding the rope (v55).
 export const FRAME_KNOT = {
-  'happy-tug1': [87, 66], 'happy-tug2': [36, 42], 'happy-tug3': [72, 43], 'happy-carry': [74, 45], 'happy-nudge1': [91, 82],
-  'happy-walk1': [77, 45], 'happy-walk2': [77, 45], 'happy-walk3': [77, 45], 'happy-walk4': [77, 45],
+  'happy-tug1': [95, 66], 'happy-tug2': [44, 42], 'happy-tug3': [80, 43], 'happy-carry': [82, 45], 'happy-nudge1': [99, 82],
+  'happy-walk1': [85, 45], 'happy-walk2': [85, 45], 'happy-walk3': [85, 45], 'happy-walk4': [85, 45],
 };
 
 // The short rope's knots are this far apart, centre to centre.
@@ -145,7 +145,7 @@ export function shortFrom(deg) {
 
 // Where the ball lies on the ground in front of him, as the x of its centre in cell px: before his paws in the
 // bow, under them in the pin, at his nose in the nudge.
-export const FRAME_BALL = { 'happy-bow': 96, 'happy-pin': 70, 'happy-nudge1': 90, 'happy-nudge2': 91 };
+export const FRAME_BALL = { 'happy-bow': 104, 'happy-pin': 78, 'happy-nudge1': 98, 'happy-nudge2': 99 };
 
 // Frames drawn this many px above the ground (the grids all stand on the bottom row): in the gallop he leaves the
 // ground as he gathers and tucks, and his walk bobs on the passing steps. The owner's pick C, 2026-11-28.

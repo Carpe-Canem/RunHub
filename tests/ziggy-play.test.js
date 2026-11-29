@@ -177,7 +177,7 @@ test('every ball routine lasts 4 to 12 s on any strip, uses real frames and ends
 
 test('the ball rolls in from off the strip, stays on it, and rolls off it at the end', () => {
   for (const { routine, room, plan } of ballPlans()) {
-    const W = room + 96;
+    const W = room + SHEETS.hub.cell[0];
     const props = plan.filter((st) => st.prop && !st.prop.held).map((st) => st.prop);
     assert.ok(props[0].roll && (props[0].roll.from < 0 || props[0].roll.from > W), `${routine}: comes in from off the strip`);
     const out = props.at(-1).roll;
@@ -208,7 +208,7 @@ test('he holds the ball only on frames with a mouth for it, and it lies where hi
       if (st.travel) { flip = st.travel.to < at; at = st.travel.to; continue; }
       const f = frames[0];
       if (!held && !st.prop && (f === 'happy-pin' || f === 'happy-nudge1')) {
-        const want = at + (flip ? 95 - FRAME_BALL[f] : FRAME_BALL[f]);
+        const want = at + (flip ? SHEETS.hub.cell[0] - 1 - FRAME_BALL[f] : FRAME_BALL[f]);
         assert.ok(Math.abs(ball.x - want) <= 1 && ball.h === 0, `${routine} room ${room} x ${x}: ball ${ball.x}, ${f} wants ${want}`);
       }
     }
@@ -267,7 +267,7 @@ test('every chew and tug routine lasts 4 to 12 s on any strip, uses real frames 
 
 test('the toy and the rope come in from off the strip, stay on it, and leave it at the end', () => {
   for (const { name, routine, room, plan } of playPlans()) {
-    const W = room + 96;
+    const W = room + SHEETS.hub.cell[0];
     const props = plan.filter((st) => st.prop && !st.prop.held).map((st) => st.prop);
     const first = propPath(props[0]);
     assert.ok(first[0].x < 0 || first[0].x > W, `${routine}: comes in from off the strip (${first[0].x})`);
@@ -301,7 +301,7 @@ test('he holds the toy only on frames with a mouth for it, the rope only where i
       if (st.travel) { if (!st.travel.keep) flip = st.travel.to < at; at = st.travel.to; continue; }
       if (st.prop?.frame === 'toy-up') {
         assert.ok(frames.every((f) => Object.hasOwn(FRAME_TOY, f)), `${routine}: chews on ${frames}`);
-        assert.equal(st.prop.lie.x, Math.round(at + (flip ? 95 - FRAME_TOY['happy-chew1'] : FRAME_TOY['happy-chew1'])), `${routine} room ${room}`);
+        assert.equal(st.prop.lie.x, Math.round(at + (flip ? SHEETS.hub.cell[0] - 1 - FRAME_TOY['happy-chew1'] : FRAME_TOY['happy-chew1'])), `${routine} room ${room}`);
       }
     }
     assert.equal(held, false, `${routine}: lets go`);

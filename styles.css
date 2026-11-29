@@ -457,7 +457,7 @@ button.zs-say { cursor: pointer; }
 /* Ziggy: a pixel sprite. Each one is a window on a sheet of frames, drawn only at whole-number scales. */
 .zg { display: block; flex: none; background-repeat: no-repeat; image-rendering: pixelated; }
 .zg-side { width: 48px; height: 40px; }
-.zg-hub { width: 96px; height: 88px; }
+.zg-hub { width: 112px; height: 88px; }
 .zg-props { width: 16px; height: 16px; }
 .zg-rope { width: 1024px; height: 5px; }
 .zg-ropes { width: 48px; height: 48px; }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { SHEETS, HEAD, FRAME_HEAD, FRAME_LIFT, FRAME_MOUTH, FRAME_BALL, FRAME_TOY, FRAME_KNOT, BALL_CENTRE, SHORT_LEN, SLEEP_TOP, ZEES, headAt, liftOf, facesLeft, framePos, sheetSize, sheetUrl, shortFrom, shortFrame, BARK_SIZE, BARK_SHAKE, barkPlace } from '../js/ziggy-frames.js';
 
 const MOODS = ['happy', 'thrilled', 'eager', 'curious', 'worried', 'asleep'];
+const CELL = SHEETS.hub.cell[0];
 
 test('every named frame lies inside its sheet', () => {
   for (const [sheet, { cell, frames }] of Object.entries(SHEETS)) {
@@ -16,15 +17,15 @@ test('every named frame lies inside its sheet', () => {
 });
 
 test('a frame sits at its place in the list, eight to a row on the hub sheet', () => {
-  assert.deepEqual(framePos('hub', 'happy'), { x: 0, y: 0, w: 96, h: 88 });
-  assert.deepEqual(framePos('hub', 'happy-wag'), { x: 192, y: 0, w: 96, h: 88 });
-  assert.deepEqual(framePos('hub', 'happy-tilt'), { x: 0, y: 88, w: 96, h: 88 });
+  assert.deepEqual(framePos('hub', 'happy'), { x: 0, y: 0, w: 112, h: 88 });
+  assert.deepEqual(framePos('hub', 'happy-wag'), { x: 224, y: 0, w: 112, h: 88 });
+  assert.deepEqual(framePos('hub', 'happy-tilt'), { x: 0, y: 88, w: 112, h: 88 });
   assert.deepEqual(framePos('side', 'nap'), { x: 48, y: 0, w: 48, h: 40 });
 });
 
-test('the hub sheet is 768 × 792 with 71 frames, the side sheet 96 × 40 with two, the props 96 × 32 with twelve, the barks 228 × 45 with twelve', () => {
+test('the hub sheet is 896 × 792 with 71 frames, the side sheet 96 × 40 with two, the props 96 × 32 with twelve, the barks 228 × 45 with twelve', () => {
   assert.equal(SHEETS.hub.frames.length, 71);
-  assert.deepEqual(sheetSize('hub'), { w: 768, h: 792 });
+  assert.deepEqual(sheetSize('hub'), { w: 896, h: 792 });
   assert.equal(SHEETS.props.frames.length, 12);
   assert.deepEqual(sheetSize('props'), { w: 96, h: 32 });
   assert.equal(SHEETS.barks.frames.length, 12);
@@ -80,15 +81,15 @@ test('the sheet\'s address carries the script\'s version', () => {
 test('a frame\'s head point: its own, else its mood\'s still, mirrored when flipped', () => {
   for (const [name, x] of Object.entries(FRAME_HEAD)) {
     assert.ok(SHEETS.hub.frames.includes(name), name);
-    assert.ok(Number.isInteger(x) && x >= 0 && x < 96, `${name}: ${x}`);
+    assert.ok(Number.isInteger(x) && x >= 0 && x < SHEETS.hub.cell[0], `${name}: ${x}`);
   }
   assert.equal(headAt('eager-trot', false), FRAME_HEAD['eager-trot'] ?? HEAD.eager);
   assert.equal(headAt('happy', false), HEAD.happy);
-  assert.equal(headAt('happy', true), 95 - HEAD.happy);
-  assert.equal(headAt('happy-look1', true), 40);
+  assert.equal(headAt('happy', true), (SHEETS.hub.cell[0] - 1) - HEAD.happy);
+  assert.equal(headAt('happy-look1', true), 48);
   for (const name of SHEETS.hub.frames) {
     const x = headAt(name, true);
-    assert.ok(x >= 0 && x < 96, name);
+    assert.ok(x >= 0 && x < SHEETS.hub.cell[0], name);
   }
 });
 
@@ -128,12 +129,12 @@ test('the ball poses go on the end of the hub sheet (v54), with a ball, its own 
 test('where the ball sits: in his mouth on the carry, walk and gallop frames, on the ground in front of the rest', () => {
   for (const [name, [x, y]] of Object.entries(FRAME_MOUTH)) {
     assert.ok(SHEETS.hub.frames.includes(name), name);
-    assert.ok(x >= 0 && x < 96 && y >= 0 && y < 88, `${name}: ${x},${y}`);
+    assert.ok(x >= 0 && x < SHEETS.hub.cell[0] && y >= 0 && y < 88, `${name}: ${x},${y}`);
   }
   for (const name of ['happy-carry', ...SHEETS.hub.frames.filter((n) => /^happy-(walk|run)/.test(n))]) assert.ok(Object.hasOwn(FRAME_MOUTH, name), name);
   for (const [name, x] of Object.entries(FRAME_BALL)) {
     assert.ok(SHEETS.hub.frames.includes(name), name);
-    assert.ok(Number.isInteger(x) && x >= 0 && x <= 100, `${name}: ${x}`);
+    assert.ok(Number.isInteger(x) && x >= 0 && x <= 116, `${name}: ${x}`);
   }
 });
 
@@ -143,8 +144,8 @@ test('the chew and tug poses go on the end of the hub sheet (v55), with a head p
   for (const name of NEW) assert.ok(Object.hasOwn(FRAME_HEAD, name), name);
   assert.deepEqual(SHEETS.props.frames.slice(6, 9), ['toy-flat', 'toy-up', 'knot']);
   for (const sheet of ['rope', 'ropes']) assert.equal(SHEETS[sheet].palette, 'props-palette.txt');
-  for (const [name, x] of Object.entries(FRAME_TOY)) assert.ok(SHEETS.hub.frames.includes(name) && x >= 0 && x < 96, name);
-  for (const [name, [x, y]] of Object.entries(FRAME_KNOT)) assert.ok(SHEETS.hub.frames.includes(name) && x >= 0 && x < 96 && y >= 0 && y < 88, name);
+  for (const [name, x] of Object.entries(FRAME_TOY)) assert.ok(SHEETS.hub.frames.includes(name) && x >= 0 && x < SHEETS.hub.cell[0], name);
+  for (const [name, [x, y]] of Object.entries(FRAME_KNOT)) assert.ok(SHEETS.hub.frames.includes(name) && x >= 0 && x < SHEETS.hub.cell[0] && y >= 0 && y < 88, name);
   assert.ok(Object.hasOwn(FRAME_MOUTH, 'happy-hold'));
   // the short rope's back knot lands on the point it is hung from
   for (const deg of [0, 30, 60, 90, 120, 150]) {
@@ -174,8 +175,8 @@ test('the z\'s have a start in every frame he sleeps in, and the highest stays i
 
 test('on a strip too narrow for either side, the bark stays on it', () => {
   const [w] = BARK_SIZE.yip;
-  for (const wide of [96, 120, 150, 169]) for (const frame of ['happy', 'worried']) for (const flip of [false, true]) {
-    for (let x = 0; x <= wide - 96; x += 1) {
+  for (const wide of [CELL, 120, 150, 169]) for (const frame of ['happy', 'worried']) for (const flip of [false, true]) {
+    for (let x = 0; x <= wide - CELL; x += 1) {
       const { left } = barkPlace('yip', frame, flip, x, wide);
       assert.ok(left >= 0 && left + w <= wide, `${frame} flip ${flip} at ${x} of ${wide}: ${left}`);
     }
@@ -185,11 +186,11 @@ test('on a strip too narrow for either side, the bark stays on it', () => {
 test('a bark sticker is placed in front of his face on the side he faces, 22 px past his head point', () => {
   const [w] = BARK_SIZE.woof;
   // Faces right (happy, as drawn): head 62 in the cell, dog at 100 on a 408 strip.
-  assert.deepEqual(barkPlace('woof', 'happy', false, 100, 408), { left: 100 + 62 + 22, top: 4 });
+  assert.deepEqual(barkPlace('woof', 'happy', false, 100, 408), { left: 100 + 70 + 22, top: 4 });
   // Faces left (worried): head 31, so it ends 22 px before it.
-  assert.deepEqual(barkPlace('woof', 'worried', false, 200, 408), { left: 200 + 31 - 22 - w, top: 4 });
+  assert.deepEqual(barkPlace('woof', 'worried', false, 200, 408), { left: 200 + 39 - 22 - w, top: 4 });
   // Drawn flipped after a trip, the same frame faces the other way and its head is mirrored.
-  assert.deepEqual(barkPlace('woof', 'happy', true, 200, 408), { left: 200 + (95 - 62) - 22 - w, top: 4 });
+  assert.deepEqual(barkPlace('woof', 'happy', true, 200, 408), { left: 200 + (111 - 70) - 22 - w, top: 4 });
 });
 
 test('a bark that would leave the strip goes behind his head instead', () => {
@@ -197,10 +198,10 @@ test('a bark that would leave the strip goes behind his head instead', () => {
   // Faces right at the right end: behind him, 4 px clear of his left edge.
   assert.deepEqual(barkPlace('yip', 'happy', false, 312, 408), { left: 312 - w - 4, top: 4 });
   // Faces left at the left end: behind him, past his right edge.
-  assert.deepEqual(barkPlace('yip', 'worried', false, 0, 408), { left: 96 + 4, top: 4 });
+  assert.deepEqual(barkPlace('yip', 'worried', false, 0, 408), { left: 112 + 4, top: 4 });
   // Always inside a strip as narrow as the Hub's phone width, wherever he stands.
   for (const frame of ['happy', 'worried', 'eager', 'asleep']) for (const flip of [false, true]) {
-    for (let x = 0; x <= 408 - 96; x += 8) {
+    for (let x = 0; x <= 408 - CELL; x += 8) {
       const { left } = barkPlace('yip', frame, flip, x, 408);
       assert.ok(left >= 0 && left + w <= 408, `${frame} flip ${flip} at ${x}: ${left}`);
     }

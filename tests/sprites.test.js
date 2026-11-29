@@ -242,7 +242,7 @@ test('the toy is the rawhide bone and the rope red and cream (owner, 2026-11-28)
 
 test('facing left, his nose is ringed in white as it is facing right, not set in black fur (v57)', () => {
   // The nose's box in each left-facing still (the owner saw a black patch on the muzzle there, 2026-11-28).
-  const NOSE = { worried: [21, 26, 41, 45], 'worried-low': [21, 26, 43, 47], asleep: [23, 28, 77, 82] };
+  const NOSE = { worried: [29, 34, 41, 45], 'worried-low': [29, 34, 43, 47], asleep: [31, 36, 77, 82] };
   for (const [name, [x0, x1, y0, y1]] of Object.entries(NOSE)) {
     const rows = readFrame('hub', name);
     let white = 0, black = 0;
