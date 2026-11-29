@@ -270,7 +270,11 @@ export function ropeSteps([x0, y0], [x1, y1]) {
   return Array.from({ length: n + 1 }, (_, i) => [Math.round(x0) + d * i, Math.round(y0 + ((y1 - y0) * i) / (n || 1))]);
 }
 export const TUG_ROUTINES = ['tugger', 'fling'];
-const TOY_REST = 113;    // the toy lies this far into his cell (past his paws) before he noses it between them
+const TOY_REST = 111;    // the toy lies this far into his cell (2 px past his paws' tip) before he noses it between them
+// Rebuild batch 5 (the owner, 2026-11-29): the teen holds his head higher over the bone than v64 did, so while he chews
+// the standing toy stands on his forepaws, its foot tucked behind them, and reaches up to his chin: its bottom this
+// many px over the ground. A toy rolling, flying, at rest or held is not lifted.
+export const TOY_LIFT = 12;
 const NOSE = FRAME_BALL['happy-nudge1'];
 const KNOT_H = 5;        // a rope lying on the ground: its knots' centres are this high
 const toyH = (frame) => CELL_H - 1 - FRAME_MOUTH[frame][1] - (15 - PROP_MID['toy-flat'][1]);
@@ -321,7 +325,7 @@ function planChew(mood, opts) {
   const mouth = (frame) => [Math.round(g.at + g.mir(FRAME_MOUTH[frame][0])), toyH(frame)];
   const flat = (x) => ({ lie: { x, h: 0 }, frame: 'toy-flat' });
   let chewing = null;
-  const chew = (pairs) => { chewing = { pose: chews(rnd, pairs), prop: { lie: { x: toyAt('paws'), h: 0 }, frame: 'toy-up' } }; g.plan.push(chewing); };
+  const chew = (pairs) => { chewing = { pose: chews(rnd, pairs), prop: { lie: { x: toyAt('paws'), h: TOY_LIFT }, frame: 'toy-up' } }; g.plan.push(chewing); };
 
   if (which === 'gnaw') {
     const lieAt = g.canMove ? g.ahead(50 + Math.round(rnd() * 90)) : g.at;

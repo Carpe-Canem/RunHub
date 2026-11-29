@@ -291,6 +291,7 @@ const REBUILT = [
   'happy-sniff1', 'happy-sniff2', 'happy-look1', 'happy-look2', 'happy-scratch1', 'happy-scratch2',
   'happy-walk1', 'happy-walk2', 'happy-walk3', 'happy-walk4', 'happy-run1', 'happy-run2', 'happy-run3',
   'happy-bow', 'happy-pounce', 'happy-pin', 'happy-carry', 'happy-nudge1', 'happy-nudge2',
+  'happy-chew1', 'happy-chew2', 'happy-hold', 'happy-tug1', 'happy-tug2', 'happy-tug3',
 ];
 const OPEN_EYES = {
   happy: 2, 'happy-talk': 2, 'happy-ear': 2, 'happy-wag': 2, 'happy-blink': 0, 'happy-yawn': 0, 'happy-shake1': 0, 'happy-shake2': 0, 'happy-tilt': 2,
@@ -302,6 +303,8 @@ const OPEN_EYES = {
   'happy-sniff1': 2, 'happy-sniff2': 2, 'happy-look1': 2, 'happy-look2': 2, 'happy-scratch1': 2, 'happy-scratch2': 2,
   'happy-walk1': 2, 'happy-walk2': 2, 'happy-walk3': 2, 'happy-walk4': 2, 'happy-run1': 2, 'happy-run2': 2, 'happy-run3': 2,
   'happy-bow': 2, 'happy-pounce': 2, 'happy-pin': 2, 'happy-carry': 2, 'happy-nudge1': 2, 'happy-nudge2': 2,
+  // batch 5: read off the rebuilt chew and tug frames
+  'happy-chew1': 2, 'happy-chew2': 2, 'happy-hold': 2, 'happy-tug1': 2, 'happy-tug2': 2, 'happy-tug3': 2,
 };
 const near = (rows, x, y, d, letters) => { for (let j = -d; j <= d; j++) for (let i = -d; i <= d; i++) if (letters.includes(rows[y + j]?.[x + i])) return true; return false; };
 function eyesOf(rows) {

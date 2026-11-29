@@ -91,9 +91,10 @@ export const FRAME_HEAD = {
   // carry (74) is within 4 of HEAD.happy but stays listed, as its grid's top row is his tail. nudge2 is nudge1 moved 1 px
   // left (registered on his nose), so its crown is nudge1's less one.
   'happy-bow': 78, 'happy-pounce': 80, 'happy-pin': 77, 'happy-carry': 74, 'happy-nudge1': 79, 'happy-nudge2': 78,
-  // v55: lying to chew, and the tug (the crouch read in front of his raised tail; the pull-back and the shake by eye,
-  // as the top row there is an ear).
-  'happy-chew1': 82, 'happy-chew2': 82, 'happy-hold': 83, 'happy-tug1': 78, 'happy-tug2': 36, 'happy-tug3': 63,
+  // The chew and tug poses, re-read on the rebuilt frames (rebuild batch 5, 2026-11-29), off the head as the ball poses
+  // were. The hold (75) is within 4 of HEAD.happy and its top row is his head, but stays listed with its activity. The
+  // pull-back (26) has his head pulled far back; the shake's top row (76) is his flying ear over his head.
+  'happy-chew1': 81, 'happy-chew2': 81, 'happy-hold': 75, 'happy-tug1': 78, 'happy-tug2': 26, 'happy-tug3': 76,
   // v57: lying down (read off the head; on his back, by eye), and the worried walk with its head out in front.
   'happy-lie': 79, 'happy-lie-blink': 79, 'happy-nap1': 84, 'happy-nap2': 84, 'happy-dream1': 84, 'happy-dream2': 84,
   'happy-roll1': 86, 'happy-roll2': 88, 'happy-roll3': 88,
@@ -129,7 +130,7 @@ export const FRAME_MOUTH = {
   'happy-carry': [84, 41],
   'happy-walk1': [84, 44], 'happy-walk2': [84, 45], 'happy-walk3': [84, 45], 'happy-walk4': [84, 44],
   'happy-run1': [83, 49], 'happy-run2': [83, 61], 'happy-run3': [83, 59],
-  'happy-hold': [90, 55],   // v55: lying with the toy across his mouth
+  'happy-hold': [84, 49],   // lying with the toy across his mouth: the middle of Leonardo's bone (rebuild batch 5)
 };
 
 // The point of a held prop's frame that goes at his mouth (FRAME_MOUTH): the ball's middle, the toy's.
@@ -141,15 +142,18 @@ export const PROP_MID = { 'ball-air': BALL_CENTRE, 'toy-flat': [8, 12] };
 const PROP_ANCHOR = { 'toy-flat': [8, 15], 'toy-up': [7, 15], knot: [8, 9] };
 export const anchorOf = (frame) => PROP_ANCHOR[frame] ?? (frame.startsWith('short') ? [24, 24] : [BALL_CENTRE[0], 15]);
 
-// Where the toy stands between his paws as he chews, as the x of its middle in cell px (v55).
+// Where the toy stands between his paws as he chews, as the x of its middle in cell px (v55). Rebuild batch 5: the
+// toy is drawn under him, so it stands where its shaft clears his chest (Leonardo's bone middle is 90, his chest's front
+// 89), and it is lifted onto his paws (js/ziggy-play.js TOY_LIFT).
 export const FRAME_TOY = { 'happy-chew1': 92, 'happy-chew2': 92 };
 
 // Where the rope's knot is when it is in his mouth (or, nudge1, at his nose on the ground): its centre in cell px.
 // Only these frames may show him holding the rope (v55). The knot is unchanged by the smaller ball, so the walk's stay
 // where the 13-across ball's centre was; rebuild batch 4 re-read the carry's the same way (the 13-across ball's centre
-// with its top under his jaw) and nudge1's one past his nose's front, as v64's.
+// with its top under his jaw) and nudge1's one past his nose's front, as v64's. Rebuild batch 5: the tugs' are the
+// middle of Leonardo's rope where it is in his mouth (the knot he grips, under his muzzle).
 export const FRAME_KNOT = {
-  'happy-tug1': [95, 66], 'happy-tug2': [44, 42], 'happy-tug3': [80, 43], 'happy-carry': [84, 43], 'happy-nudge1': [93, 82],
+  'happy-tug1': [86, 61], 'happy-tug2': [34, 44], 'happy-tug3': [83, 38], 'happy-carry': [84, 43], 'happy-nudge1': [93, 82],
   'happy-walk1': [84, 46], 'happy-walk2': [84, 47], 'happy-walk3': [84, 47], 'happy-walk4': [84, 46],   // the walk's 13-across ball point
 };
 

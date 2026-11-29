@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SHEETS, FRAME_MOUTH, FRAME_BALL, FRAME_TOY, FRAME_KNOT } from '../js/ziggy-frames.js';
 import { steps } from '../js/ziggy-moves.js';
+import * as PLAY from '../js/ziggy-play.js';
 import { ACT_MIN, ACT_MAX, ACTIVITIES, GAITS, BALL_ROUTINES, CHEW_ROUTINES, TUG_ROUTINES, REST_ROUTINES, ROPE_FAR, ROPE_FAR_H, ropeSteps, POUNCE_ARC, pickActivity, planActivity, planMs, propPath, travelMs } from '../js/ziggy-play.js';
 
 const seeded = (seed = 7) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -306,6 +307,24 @@ test('he holds the toy only on frames with a mouth for it, the rope only where i
     }
     assert.equal(held, false, `${routine}: lets go`);
   }
+});
+
+// Rebuild batch 5 (the owner, 2026-11-29): the teen holds his head higher over the bone, so the standing toy stands on
+// his forepaws, its foot tucked behind them: TOY_LIFT px over the ground while he chews; the toy anywhere else (rolling,
+// flying, at rest, held) is unchanged.
+test('the standing toy is lifted TOY_LIFT (12) px onto his paws while he chews, and nowhere else', () => {
+  assert.equal(PLAY.TOY_LIFT, 12);
+  let upright = 0;
+  for (const { name, routine, room, plan } of playPlans()) {
+    if (name !== 'chew') continue;
+    for (const st of plan) {
+      const p = st.prop; if (!p || p.held) continue;
+      if (p.frame === 'toy-up') { upright++; assert.equal(p.lie?.h, PLAY.TOY_LIFT, `${routine} room ${room}: the standing toy's bottom`); }
+      else if (p.lie) assert.equal(p.lie.h, 0, `${routine} room ${room}: a lying toy is on the ground`);
+      for (const k of ['roll', 'fly']) if (p[k]) assert.notEqual(p[k].h, PLAY.TOY_LIFT, `${routine}: a ${k} is not lifted`);
+    }
+  }
+  assert.ok(upright > 0, 'the chew stands the toy up');
 });
 
 test('every chew and tug routine turns up, and the tug backs up without turning round', () => {
